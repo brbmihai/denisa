@@ -4,7 +4,7 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('primary-nav');
   var drops = document.querySelectorAll('.has-dropdown');
-  // Desktop nav breakpoint: keep in sync with --bp-nav / base.css (@media (min-width: 75em)).
+  // Desktop nav breakpoint: keep in sync with base.css (@media (min-width: 75em)).
   var DESKTOP = '(min-width:75em)';
   var FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -84,4 +84,69 @@
   syncExpanded();
   window.matchMedia(DESKTOP).addEventListener && window.matchMedia(DESKTOP).addEventListener('change', syncExpanded);
   if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a') && isOpen()) setMenu(false, false); });
+})();
+
+/* Cookie settings: footer buttons reopen Pressidium; the corner icon shows once a choice exists. */
+(function () {
+  var reopen = document.querySelector('[data-cookie-reopen]');
+
+  function choiceSaved() {
+    return document.cookie.indexOf('pressidium_cookie_consent=') !== -1;
+  }
+
+  function bannerOpen() {
+    var box = document.querySelector('#cm');
+    if (!box) {
+      return false;
+    }
+    var style = window.getComputedStyle(box);
+    return style.visibility !== 'hidden' && style.display !== 'none' && parseFloat(style.opacity) > 0.05;
+  }
+
+  function syncReopen() {
+    if (!reopen) {
+      return;
+    }
+    reopen.hidden = !choiceSaved() || bannerOpen();
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-pressidium-settings], [data-cc="c-settings"]');
+    if (!button || !window.pressidiumCookieConsent || typeof window.pressidiumCookieConsent.showSettings !== 'function') {
+      return;
+    }
+    event.preventDefault();
+    window.pressidiumCookieConsent.showSettings(0);
+  });
+
+  function revealWhenReady(tries) {
+    syncReopen();
+    if (reopen && reopen.hidden && choiceSaved() && tries > 0) {
+      window.setTimeout(function () { revealWhenReady(tries - 1); }, 150);
+    }
+  }
+
+  window.addEventListener('pressidium-cookie-consent-accepted', function () {
+    revealWhenReady(8);
+  });
+  window.addEventListener('pressidium-cookie-consent-changed', syncReopen);
+  window.addEventListener('load', syncReopen);
+  syncReopen();
+})();
+
+/* Back to top: the corner button appears after 320px of scroll. */
+(function () {
+  var top = document.querySelector('[data-back-top]');
+  if (!top) {
+    return;
+  }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync() {
+    top.hidden = (window.pageYOffset || document.documentElement.scrollTop) < 320;
+  }
+  top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
 })();

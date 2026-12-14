@@ -52,7 +52,7 @@ add_action( 'acf/init', 'academia_register_options_page' );
 
 /**
  * Grupul de câmpuri globale: tot ce apare în header și în subsol, pe fiecare
- * pagină. Valorile sunt cele confirmate de client în PAGE-CONTRACT.md §4.
+ * pagină.
  */
 function academia_register_global_fields() {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
@@ -144,7 +144,6 @@ function academia_register_global_fields() {
 					'name'          => 'academia_instagram',
 					'type'          => 'url',
 					'instructions'  => __( 'Contul Academiei. Al doilea grup din subsol.', 'academia' ),
-					'default_value' => 'https://www.instagram.com/academiadealergare_',
 				),
 				array(
 					'key'           => 'field_academia_brand_facebook',
@@ -152,7 +151,6 @@ function academia_register_global_fields() {
 					'name'          => 'academia_facebook',
 					'type'          => 'url',
 					'instructions'  => __( 'Pagina Academiei. Al doilea grup din subsol.', 'academia' ),
-					'default_value' => 'https://www.facebook.com/DragomirDenisaI/',
 				),
 				array(
 					'key'       => 'field_academia_tab_legal',
@@ -160,6 +158,48 @@ function academia_register_global_fields() {
 					'type'      => 'tab',
 					'name'      => '',
 					'placement' => 'top',
+				),
+				array(
+					'key'          => 'field_academia_footer_personal_title',
+					'label'        => __( 'Titlu - primul grup de rețele', 'academia' ),
+					'name'         => 'footer_personal_title',
+					'type'         => 'text',
+					'instructions' => __( 'Deasupra linkurilor personale (Instagram și Facebook ale Denisei).', 'academia' ),
+				),
+				array(
+					'key'          => 'field_academia_footer_brand_title',
+					'label'        => __( 'Titlu - al doilea grup de rețele', 'academia' ),
+					'name'         => 'footer_brand_title',
+					'type'         => 'text',
+					'instructions' => __( 'Deasupra linkurilor Academiei.', 'academia' ),
+				),
+				array(
+					'key'          => 'field_academia_footer_copyright',
+					'label'        => __( 'Rândul de copyright', 'academia' ),
+					'name'         => 'footer_copyright',
+					'type'         => 'text',
+					'instructions' => __( 'Semnul © și anul curent se adaugă automat în față.', 'academia' ),
+				),
+				array(
+					'key'          => 'field_academia_footer_sal_alt',
+					'label'        => __( 'Logo ANPC - text alternativ', 'academia' ),
+					'name'         => 'footer_sal_alt',
+					'type'         => 'text',
+					'instructions' => __( 'Descrierea logo-ului ANPC din subsol, pentru cititoarele de ecran. Linkurile din subsol se editează în Aspect → Meniuri.', 'academia' ),
+				),
+				array(
+					'key'       => 'field_academia_tab_seo',
+					'label'     => __( 'SEO', 'academia' ),
+					'type'      => 'tab',
+					'name'      => '',
+					'placement' => 'top',
+				),
+				array(
+					'key'          => 'field_academia_seo_title_suffix',
+					'label'        => __( 'Sufixul titlurilor', 'academia' ),
+					'name'         => 'seo_title_suffix',
+					'type'         => 'text',
+					'instructions' => __( 'Se adaugă după „ - ” în titlul paginilor fără titlu SEO propriu: articole, Jurnal, paginile legale.', 'academia' ),
 				),
 				array(
 					'key'          => 'field_academia_tab_analytics',
@@ -175,15 +215,6 @@ function academia_register_global_fields() {
 					'type'         => 'text',
 					'instructions' => __( 'Format GTM-XXXXXXX. Tag-urile (GA4, Ads, Meta) se pun în container. Consimțământul îl gestionează pluginul Pressidium.', 'academia' ),
 					'placeholder'  => 'GTM-XXXXXXX',
-					'default_value' => 'GTM-WCG5CJR2',
-				),
-				array(
-					'key'          => 'field_academia_ga_measurement_id',
-					'label'        => __( 'GA4 direct (doar dacă nu folosești GTM)', 'academia' ),
-					'name'         => 'ga_measurement_id',
-					'type'         => 'text',
-					'instructions' => __( 'Format G-XXXXXXXXXX. Lasă gol dacă GA4 rulează din GTM. Folosit doar când Container ID e gol.', 'academia' ),
-					'placeholder'  => 'G-XXXXXXXXXX',
 				),
 				array(
 					'key'       => 'field_academia_tab_turnstile',
@@ -215,10 +246,10 @@ add_action( 'acf/init', 'academia_register_global_fields' );
 /**
  * Încarcă toate grupurile de câmpuri per pagină din inc/fields/.
  *
- * Fiecare fișier definește grupul UNEI pagini și e proprietatea agentului care
- * a portat pagina respectivă. Vezi site-nou/WP-CONTRACT.md §1.
+ * Fiecare fișier definește grupul unei pagini.
  */
 function academia_load_field_groups() {
+	require_once ACADEMIA_DIR . '/inc/fields/_helpers.php';
 	foreach ( (array) glob( ACADEMIA_DIR . '/inc/fields/*.php' ) as $file ) {
 		require_once $file;
 	}

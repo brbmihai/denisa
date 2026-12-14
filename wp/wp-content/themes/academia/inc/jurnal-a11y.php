@@ -10,25 +10,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * După h1-ul articolului, titlurile din Gutenberg nu trebuie să sară la h4+.
+ * După h1-ul articolului, titlurile din corp încep de la h2. Articolele
+ * importate folosesc h4/h5; le urcăm pe toate cu același număr de niveluri,
+ * deci ierarhia dintre ele rămâne.
  *
  * @param string $block_content HTML randat.
  * @param array  $block         Blocul parsat.
  * @return string
  */
 function academia_a11y_post_heading_block( $block_content, $block ) {
+	static $top = array();
+
 	if ( ! is_singular( 'post' ) || 'core/heading' !== $block['blockName'] ) {
 		return $block_content;
 	}
 
-	$level = isset( $block['attrs']['level'] ) ? (int) $block['attrs']['level'] : 2;
+	$post_id = get_the_ID();
+	if ( ! isset( $top[ $post_id ] ) ) {
+		$levels = array( 6 );
+		foreach ( parse_blocks( get_post_field( 'post_content', $post_id ) ) as $parsed ) {
+			if ( 'core/heading' === $parsed['blockName'] ) {
+				$levels[] = isset( $parsed['attrs']['level'] ) ? (int) $parsed['attrs']['level'] : 2;
+			}
+		}
+		$top[ $post_id ] = min( $levels );
+	}
 
-	if ( $level <= 2 ) {
+	$level = isset( $block['attrs']['level'] ) ? (int) $block['attrs']['level'] : 2;
+	$new   = max( 2, $level - ( $top[ $post_id ] - 2 ) );
+
+	if ( $new === $level ) {
 		return $block_content;
 	}
 
-	$out = preg_replace( '/<h' . $level . '(\s|>)/', '<h2$1', $block_content, 1 );
-	$out = preg_replace( '/<\/h' . $level . '>/', '</h2>', $out, 1 );
+	$out = preg_replace( '/<h' . $level . '(\s|>)/', '<h' . $new . '$1', $block_content, 1 );
+	$out = preg_replace( '/<\/h' . $level . '>/', '</h' . $new . '>', $out, 1 );
 
 	return $out ? $out : $block_content;
 }

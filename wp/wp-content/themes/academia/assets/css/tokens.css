@@ -21,7 +21,7 @@
   --paper-sand:    #DAD3CA;  /* beginner "programs" band */
   --ink-body:      #3A3733;  /* body copy on light */
   --ink-muted:     #625C55;  /* captions on light */
-  --panel-dark:    #2F322C;  /* stat box bg */
+  --panel-dark:    #2F322C;  /* dark card / photo placeholder bg */
   --white:         #FFFFFF;
   --paper-card:    #F4EFE4;  /* polaroid / photo-card paper */
   --paper-note:    #F1EADB;  /* sticky note paper */
@@ -44,7 +44,6 @@
   --bg-forest:      var(--forest-night);
   --bg-paper:       var(--stone);
   --bg-paper-alt:   var(--paper-sand);
-  --bg-card-dark:   var(--panel-dark);
 
   --text-on-dark:        var(--stone);
   --text-on-dark-muted:  rgba(233, 226, 213, .78);
@@ -66,15 +65,17 @@
   --border-dark-strong: rgba(233, 226, 213, .7);
 
   --overlay-hero-top:   linear-gradient(180deg, rgba(13,13,11,.72) 0%, rgba(13,13,11,0) 20%);
-  --scrim:          rgba(13, 13, 11, .96);   /* lightbox backdrop */
+  --coal-glass:     rgba(13, 13, 11, .96);   /* coal panels over content: nav dropdown, sticky CTA */
+  --scrim:          var(--coal-glass);       /* lightbox / story popup backdrop */
+  --tape:           rgba(190, 150, 105, .62);/* masking tape on polaroids and form cards */
 
-  /* kind dots (path selector, event types): <span data-kind="trail"> */
-  --dot-start:      var(--alpine-moss);
-  --dot-goal:       var(--clay);
-  --dot-trail:      var(--burnt-orange);
-  --dot-online:     #5E7F86;
-  --dot-race:       var(--coal);
-  --dot-camp:       #8A6F2E;
+  /* Context colours for "open" components (no own surface). Paper here;
+     flipped for dark sections in §13. Cards that sit on any background
+     (.story-card, .quote-card, .journal-card …) do not use them. */
+  --text-strong:    var(--text-on-light);    /* values, current item */
+  --text-faint:     var(--text-muted);       /* labels, status, breadcrumbs */
+  --border:         var(--border-light);     /* hairlines */
+  --accent-text:    var(--accent-on-light);  /* small orange text (.section-label) */
 
   /* ---- 3. FONT FAMILIES ---- */
   --font-display: "Vollkorn", Georgia, "Times New Roman", serif;
@@ -116,7 +117,6 @@
      page by 20% without moving the exponent off the golden scale. */
   --h1-shrink:    .8;
   --fs-h1:        calc(var(--fs-base) * var(--r4) * var(--h1-shrink));   /* 33.5 */
-  --fs-h1-home:   calc(var(--fs-base) * var(--r4) * var(--h1-shrink));   /* 33.5 */
   --fs-quote:     calc(var(--fs-base) * var(--r2));   /* 25.9 */
   --fs-stat:      calc(var(--fs-base) * var(--r3));   /* 32.9 */
 
@@ -149,7 +149,7 @@
   /* static scale (names unchanged) */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
   --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
-  --space-9: 96px; --space-10: 128px;
+  --space-9: 96px;
 
   /* fluid section rhythm (padding-block).      375 / 768 / 1440 */
   --section-y-sm: clamp(48px, 32px + 4.4vw, 96px);    /* 48 / 66 / 96   bands, CTA strips */
@@ -178,7 +178,7 @@
 
   /* ---- 8. LAYOUT ----
      BREAKPOINTS (mobile-first, min-width, em). Custom properties cannot be used inside
-     @media, so write the literal values; the --bp-* vars below are for JS reading only.
+     @media, so every query writes the literal value below.
        base  (no query)  mobile 320-639
        sm    @media (min-width: 40em)   640   2-col card grids, inline buttons
        md    @media (min-width: 48em)   768   tablet: 2-col editorial splits
@@ -187,7 +187,6 @@
        nav   @media (min-width: 75em)  1200   DOCUMENTED EXCEPTION: inline header nav. 7 Romanian labels + CTA need ~1020px, so
              1024-1199 keeps the burger. 75-80em uses 12px tracked labels + compact CTA. main.js DESKTOP must match.
      Old max-width -> new: 480/560 base|sm, 640/700/760 -> 40em|48em, 900 -> 48em|64em, 1060 -> 64em. */
-  --bp-sm: 40em; --bp-md: 48em; --bp-lg: 64em; --bp-xl: 80em; --bp-nav: 75em;
 
   --container:       1200px;
   --container-wide:  1440px;
@@ -215,7 +214,6 @@
      --tex-paper-grain / --tex-dark-grain : feTurbulence noise tiles (260px)
      --tex-topo-light / --tex-topo-dark   : contour lines (600px tile)
      --mask-torn-a|b|c                    : ragged TOP edge masks (1440x40, opaque below the tear)
-     --mask-torn-right                    : ragged RIGHT edge mask (stretches to element)
      Tear profile follows the mockup: ~87-92% of columns flat, calm runs of 120-200px,
      amplitude 26-34px, plus detached flecks. First and last point share a y, so the mask
      TILES (repeat-x at --torn-w) instead of being squeezed on narrow viewports. */
@@ -226,11 +224,10 @@
   --mask-torn-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2040%20L0%2027.0%20L68%2028.2%20L83%2033.0%20L97%2032.4%20L110%2034.7%20L123%2035.2%20L135%2034.1%20L148%2034.6%20L160%2032.6%20L172%2028.5%20L184%2029.3%20L195%2026.5%20L207%2026.2%20L295%2026.0%20L341%2025.7%20L342%2025.7%20L364%2016.1%20L383%208.8%20L401%205.8%20L419%206.1%20L437%209.9%20L454%2015.0%20L471%2019.0%20L488%2023.2%20L505%2027.8%20L525%2026.9%20L537%2025.9%20L551%2018.8%20L563%2015.5%20L575%208.6%20L587%207.7%20L599%207.4%20L610%207.1%20L621%204.3%20L632%208.9%20L643%207.7%20L653%2012.3%20L664%2012.9%20L675%2018.7%20L685%2022.5%20L696%2022.8%20L706%2025.5%20L726%2026.9%20L809%2028.2%20L828%2030.3%20L846%2033.5%20L862%2034.7%20L879%2034.4%20L894%2034.2%20L910%2032.9%20L925%2030.1%20L941%2028.3%20L956%2028.6%20L974%2026.5%20L1040%2027.9%20L1056%2018.7%20L1071%2017.1%20L1085%2011.1%20L1099%2012.9%20L1112%2010.3%20L1125%209.0%20L1138%2011.5%20L1151%2015.7%20L1164%2013.8%20L1176%2020.1%20L1189%2022.4%20L1201%2026.5%20L1214%2026.1%20L1234%2027.8%20L1330%2026.1%20L1440%2027.0%20L1440%2040%20Z%20M523%2024.9%20L530%2024.2%20L528%2026.1%20L523%2025.4%20Z%20M284%2024.8%20L292%2023.8%20L291%2026.5%20L287%2026.0%20Z%20M794%2023.8%20L796%2023.3%20L795%2025.4%20L794%2024.4%20Z%20M446%209.5%20L453%209.2%20L450%2011.4%20L447%2010.8%20Z%20M429%204.5%20L433%204.0%20L432%205.8%20L430%205.3%20Z%20M731%2023.9%20L737%2023.3%20L736%2025.6%20L733%2025.5%20Z%20M229%2022.4%20L232%2021.4%20L232%2023.6%20L230%2023.5%20Z%20M1072%2015.0%20L1082%2014.3%20L1080%2016.0%20L1074%2015.9%20Z%20M725%2025.3%20L732%2025.2%20L730%2027.3%20L727%2026.5%20Z%20M520%2026.1%20L528%2025.3%20L528%2027.4%20L523%2026.7%20Z%20M1024%2024.7%20L1031%2024.6%20L1029%2026.2%20L1025%2026.1%20Z%20M411%203.0%20L419%202.0%20L417%204.2%20L412%203.6%20Z%27%20fill%3D%27%2523000%27%2F%3E%3C%2Fsvg%3E");
   --mask-torn-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2040%20L0%2027.0%20L42%2026.4%20L66%2027.4%20L82%2022.8%20L96%2017.0%20L109%2014.4%20L123%2015.7%20L135%2013.7%20L148%2015.0%20L161%2016.1%20L173%2017.2%20L185%2016.5%20L197%2019.7%20L210%2019.1%20L221%2024.3%20L233%2024.8%20L245%2025.2%20L265%2026.6%20L284%2027.7%20L296%2030.5%20L308%2033.6%20L318%2030.6%20L329%2033.3%20L339%2030.7%20L349%2033.8%20L358%2028.8%20L368%2026.7%20L378%2027.1%20L394%2026.0%20L457%2027.1%20L551%2029.1%20L568%2022.6%20L583%2016.9%20L597%2012.7%20L611%2014.2%20L625%2016.9%20L638%2016.0%20L652%2020.5%20L665%2024.1%20L678%2029.3%20L696%2027.9%20L752%2029.1%20L768%2020.4%20L783%2014.6%20L797%2012.8%20L810%208.9%20L823%2011.5%20L836%2011.8%20L849%2015.3%20L862%2014.6%20L875%2017.6%20L887%2022.3%20L899%2027.3%20L917%2026.3%20L997%2028.0%20L1048%2028.5%20L1049%2027.0%20L1059%2027.9%20L1068%2032.6%20L1076%2030.6%20L1085%2034.1%20L1093%2035.7%20L1101%2035.2%20L1108%2033.5%20L1116%2033.4%20L1124%2030.5%20L1132%2028.0%20L1139%2024.6%20L1156%2025.5%20L1266%2024.1%20L1311%2023.4%20L1330%2022.1%20L1440%2027.0%20L1440%2040%20Z%20M518%2027.3%20L524%2026.2%20L523%2028.2%20L520%2028.1%20Z%20M479%2025.1%20L488%2024.4%20L488%2026.9%20L479%2026.1%20Z%20M861%2010.5%20L870%2010.2%20L870%2011.7%20L862%2011.0%20Z%20M481%2024.7%20L489%2023.8%20L488%2025.9%20L481%2025.7%20Z%20M783%2010.7%20L791%2010.3%20L788%2011.9%20L785%2011.5%20Z%20M256%2023.3%20L258%2022.9%20L258%2024.4%20L256%2024.3%20Z%20M321%2027.5%20L328%2027.4%20L326%2028.5%20L322%2028.3%20Z%20M828%209.0%20L833%208.8%20L832%2010.5%20L829%209.9%20Z%20M73%2022.9%20L76%2022.0%20L75%2023.8%20L73%2023.8%20Z%27%20fill%3D%27%2523000%27%2F%3E%3C%2Fsvg%3E");
   --mask-torn-c: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2040%20L0%2027.0%20L73%2027.5%20L83%2028.5%20L97%2017.1%20L109%2014.4%20L121%2010.8%20L133%206.6%20L144%209.5%20L155%207.0%20L166%206.3%20L177%209.2%20L187%2010.0%20L198%2011.4%20L209%2012.8%20L219%2016.4%20L230%2022.2%20L240%2022.5%20L250%2027.7%20L267%2027.0%20L331%2026.8%20L345%2017.1%20L357%2010.9%20L368%206.1%20L380%203.4%20L391%207.0%20L402%205.8%20L413%205.1%20L423%205.0%20L434%2010.0%20L444%209.7%20L455%2011.4%20L465%2014.2%20L475%2018.8%20L486%2022.1%20L496%2025.5%20L510%2025.9%20L525%2018.4%20L538%2011.3%20L550%206.9%20L562%204.2%20L574%206.9%20L586%206.3%20L597%2012.6%20L609%2015.0%20L620%2016.2%20L631%2020.0%20L642%2027.5%20L659%2027.3%20L702%2029.1%20L719%2032.3%20L734%2031.9%20L748%2036.4%20L762%2038.0%20L776%2033.4%20L789%2035.5%20L802%2035.7%20L815%2032.1%20L828%2029.7%20L841%2024.8%20L852%2025.5%20L868%2027.3%20L879%2018.5%20L889%208.7%20L898%206.8%20L907%204.3%20L916%206.4%20L925%208.0%20L934%2011.6%20L943%2014.2%20L951%2020.4%20L960%2020.6%20L968%2025.5%20L978%2025.6%20L1071%2024.4%20L1094%2023.6%20L1110%2029.4%20L1125%2032.9%20L1139%2037.6%20L1152%2038.0%20L1166%2037.6%20L1179%2036.7%20L1192%2036.5%20L1204%2031.9%20L1217%2028.4%20L1230%2028.9%20L1242%2025.6%20L1259%2026.6%20L1330%2026.4%20L1440%2027.0%20L1440%2040%20Z%20M887%205.9%20L897%205.2%20L893%207.3%20L888%207.0%20Z%20M284%2022.5%20L292%2022.0%20L292%2023.5%20L285%2023.1%20Z%20M747%2034.1%20L753%2033.9%20L751%2035.4%20L747%2034.6%20Z%20M1243%2023.1%20L1252%2022.8%20L1251%2024.7%20L1244%2024.2%20Z%20M1207%2027.6%20L1210%2027.4%20L1210%2028.6%20L1208%2028.6%20Z%20M705%2027.1%20L711%2026.2%20L711%2028.5%20L707%2028.3%20Z%20M281%2023.1%20L286%2022.9%20L285%2024.6%20L282%2024.2%20Z%20M1257%2024.6%20L1261%2023.5%20L1260%2025.7%20L1257%2025.7%20Z%20M663%2024.1%20L668%2023.6%20L667%2026.1%20L664%2025.5%20Z%20M1123%2029.1%20L1132%2028.3%20L1132%2030.8%20L1123%2030.0%20Z%20M639%2022.1%20L644%2021.8%20L642%2024.2%20L639%2023.8%20Z%20M691%2026.5%20L699%2025.9%20L698%2028.1%20L693%2027.2%20Z%20M551%205.1%20L554%204.5%20L554%206.9%20L551%206.2%20Z%20M482%2018.4%20L489%2018.2%20L487%2020.3%20L483%2020.0%20Z%20M1243%2021.3%20L1251%2020.8%20L1249%2022.4%20L1243%2022.3%20Z%27%20fill%3D%27%2523000%27%2F%3E%3C%2Fsvg%3E");
-  --mask-torn-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L991.3 0 L987.6 22 L986.6 30 L988.6 44 L995.5 58 L984.0 88 L988.4 118 L996.0 132 L990.8 146 L984.2 160 L996.1 190 L996.8 198 L998.7 228 L987.3 236 L998.4 244 L988.6 258 L990.5 272 L999.1 294 L996.3 308 L1001.4 322 L990.5 336 L999.3 366 L996.9 388 L998.4 402 L996.7 424 L992.1 432 L998.3 454 L986.6 476 L987.0 506 L989.6 520 L995.3 534 L982.7 542 L984.3 564 L988.5 572 L991.9 602 L991.1 610 L989.3 624 L997.1 638 L986.5 652 L996.4 682 L989.9 704 L992.4 726 L995.2 734 L991.9 756 L997.9 764 L1001.1 772 L990.9 794 L999.3 816 L998.5 824 L997.6 846 L992.7 854 L986.3 876 L989.3 890 L985.1 898 L997.0 928 L985.1 950 L986.9 980 L995.2 994 L1000 1000 L0 1000Z' fill='%23000'/%3E%3C/svg%3E") ;
 
   /* ---- 12. FORM + CARD CONTEXT TOKENS (conversion components) ----
-     Default = paper context. Flipped for dark sections in the context blocks
-     after this :root (.bg-dark/.bg-coal/.bg-forest/.on-dark) and back with .on-paper. */
+     Default = paper context. Flipped for dark sections (.bg-dark/.bg-coal/.bg-forest)
+     in §13 after this :root. */
   --form-bg: rgba(255, 255, 255, .5);
   --form-bg-disabled: rgba(13, 13, 11, .05);
   --form-border: var(--border-light-strong);
@@ -245,7 +242,6 @@
   --form-error: #A32D1B;
   --form-error-bg: rgba(163, 45, 27, .07);
   --form-success: #3F5B3A;
-  --form-success-bg: rgba(63, 91, 58, .1);
   --form-radius: var(--radius-btn);
   --form-h: 52px;
   --form-check-size: 22px;
@@ -262,10 +258,15 @@
 /* desktop header height (literal 64em: see breakpoint note in section 8) */
 @media (min-width: 64em) { :root { --header-h: 90px; } }
 
-/* ---- 13. CONTEXT OVERRIDES (dark / paper) ----
+/* ---- 13. CONTEXT OVERRIDES (dark) ----
    Same specificity as the original component-file blocks; tokens.css loads first, so
-   component rules that set --cv-* locally (e.g. .pricing--featured) still win. */
-.bg-dark, .bg-coal, .bg-forest, .on-dark {
+   component rules that set --cv-* locally (e.g. .price-card--featured) still win.
+   The nearest dark ancestor flips every context token for everything inside it. */
+.bg-dark, .bg-coal, .bg-forest {
+  --text-strong: var(--text-on-dark);
+  --text-faint: var(--text-on-dark-faint);
+  --border: var(--border-dark);
+  --accent-text: var(--accent);
   --form-bg: rgba(233, 226, 213, .06);
   --form-bg-disabled: rgba(233, 226, 213, .04);
   --form-border: rgba(233, 226, 213, .5);
@@ -278,7 +279,6 @@
   --form-error: #F4A290;
   --form-error-bg: rgba(244, 162, 144, .1);
   --form-success: #A9C7A0;
-  --form-success-bg: rgba(169, 199, 160, .12);
   --cv-surface: var(--panel-dark);
   --cv-border: var(--border-dark);
   --cv-text: var(--text-on-dark);
@@ -286,20 +286,11 @@
   --cv-accent-text: var(--accent-hover);
   --cv-shadow: 0 10px 24px rgba(0, 0, 0, .35), 0 2px 4px rgba(0, 0, 0, .25);
 }
-.on-paper {
-  --form-bg: rgba(255, 255, 255, .5); --form-bg-disabled: rgba(13, 13, 11, .05); --form-border: var(--border-light-strong);
-  --form-border-hover: var(--text-body); --form-text: var(--text-on-light); --form-label: var(--text-on-light);
-  --form-placeholder: var(--text-muted); --form-help: var(--text-muted); --form-req: var(--accent-on-light);
-  --form-error: #A32D1B; --form-error-bg: rgba(163, 45, 27, .07); --form-success: #3F5B3A; --form-success-bg: rgba(63, 91, 58, .1);
-  --cv-surface: var(--paper-card); --cv-border: var(--border-light); --cv-text: var(--text-on-light); --cv-muted: var(--text-muted);
-  --cv-accent-text: var(--accent-on-light); --cv-shadow: 0 10px 24px rgba(13, 13, 11, .12), 0 2px 4px rgba(13, 13, 11, .08);
-}
 
 /* ---- TYPE SCALE STEPS (golden, min-width only) -------------------------
    Only --fs-base and the per-role exponent change. The ratio never does.
    Resulting sizes, rounded:
                  <48em   48em    64em    80em
-   h1-home        33.5   35.6    47.9    64.4   (× --h1-shrink .8)
    h1             33.5   35.6    47.9    64.4   (× --h1-shrink .8)
    h2             32.9   35.0    47.1    49.8
    h2-sm          25.9   27.5    37.0    39.1
@@ -320,7 +311,6 @@
   :root {
     --fs-base:    18px;
     --fs-h1:      calc(var(--fs-base) * var(--r5) * var(--h1-shrink));
-    --fs-h1-home: calc(var(--fs-base) * var(--r5) * var(--h1-shrink));
     --fs-h2:      calc(var(--fs-base) * var(--r4));
     --fs-h2-sm:   calc(var(--fs-base) * var(--r3));
     --fs-h3:      calc(var(--fs-base) * var(--r2));
@@ -332,6 +322,5 @@
   :root {
     --fs-base:    19px;
     --fs-h1:      calc(var(--fs-base) * var(--r6) * var(--h1-shrink));
-    --fs-h1-home: calc(var(--fs-base) * var(--r6) * var(--h1-shrink));
   }
 }

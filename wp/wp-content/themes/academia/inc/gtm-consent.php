@@ -30,32 +30,7 @@ function academia_gtm_container_id() {
 		$id = ACADEMIA_GTM_CONTAINER_DEFAULT;
 	}
 
-	if ( '' === $id ) {
-		return '';
-	}
-
 	if ( ! preg_match( '/^GTM-[A-Z0-9]+$/', $id ) ) {
-		return '';
-	}
-
-	return $id;
-}
-
-/**
- * GA4 direct - rezervă dacă nu există GTM. Nu se încarcă din temă:
- * măsurarea trece prin container, iar consimțământul prin Pressidium.
- *
- * @return string
- */
-function academia_ga_measurement_id() {
-	$id = academia_field( 'ga_measurement_id', academia_options_id() );
-	$id = is_string( $id ) ? strtoupper( trim( $id ) ) : '';
-
-	if ( '' === $id ) {
-		return '';
-	}
-
-	if ( ! preg_match( '/^G-[A-Z0-9]+$/', $id ) ) {
 		return '';
 	}
 

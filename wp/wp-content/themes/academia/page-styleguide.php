@@ -47,7 +47,7 @@ $sg_colors = array(
 	'paper-sand'      => 'Paper Sand - bandă „programe"',
 	'ink-body'        => 'Ink Body - corp de text pe hârtie',
 	'ink-muted'       => 'Ink Muted - legende pe hârtie',
-	'panel-dark'      => 'Panel Dark - casetă de statistici',
+	'panel-dark'      => 'Panel Dark - suprafețe întunecate, fundal foto',
 	'white'           => 'White - doar etichetă pe butonul portocaliu',
 	'paper-card'      => 'Paper Card - polaroid, note, carduri',
 	'paper-note'      => 'Paper Note - notă adezivă',
@@ -207,12 +207,11 @@ $sg_icons = array(
       <p>Raportul r = √φ = 1,2720 nu se schimbă niciodată; fiecare rând e randat la mărimea lui reală, iar scriptul citește <code>font-size</code> și <code>font-family</code> randate la lățimea curentă a ecranului.</p>
     </div>
     <div class="sg-fs-rows">
-      <div class="sg-fs-row"><p class="h1-home" data-sg-sample-fs>Alergăm împreună.</p><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h1-home</span><span data-sg-fs-meta>…</span></span></div>
-      <div class="sg-fs-row"><p class="h1" data-sg-sample-fs>Titlu h1 de probă.</p><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h1</span><span data-sg-fs-meta>…</span></span></div>
-      <div class="sg-fs-row"><p class="h2" data-sg-sample-fs>Titlu h2 de probă.</p><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h2</span><span data-sg-fs-meta>…</span></span></div>
-      <div class="sg-fs-row"><p class="h2 h2--sm" data-sg-sample-fs>Titlu h2--sm de probă.</p><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h2-sm</span><span data-sg-fs-meta>…</span></span></div>
-      <div class="sg-fs-row"><p class="h3" data-sg-sample-fs>Titlu h3 de probă.</p><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h3</span><span data-sg-fs-meta>…</span></span></div>
-      <div class="sg-fs-row"><p class="h4" data-sg-sample-fs>Titlu h4 de probă.</p><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h4</span><span data-sg-fs-meta>…</span></span></div>
+      <div class="sg-fs-row"><h1 data-sg-sample-fs>Titlu h1 de probă.</h1><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h1</span><span data-sg-fs-meta>…</span></span></div>
+      <div class="sg-fs-row"><h2 data-sg-sample-fs>Titlu h2 de probă.</h2><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h2</span><span data-sg-fs-meta>…</span></span></div>
+      <div class="sg-fs-row"><h2 class="util-next__title" data-sg-sample-fs>Titlu secundar de probă.</h2><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h2-sm</span><span data-sg-fs-meta>…</span></span></div>
+      <div class="sg-fs-row"><h3 data-sg-sample-fs>Titlu h3 de probă.</h3><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h3</span><span data-sg-fs-meta>…</span></span></div>
+      <div class="sg-fs-row"><h4 data-sg-sample-fs>Titlu h4 de probă.</h4><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-h4</span><span data-sg-fs-meta>…</span></span></div>
       <div class="sg-fs-row"><p class="lead" data-sg-sample-fs>Rândul lead, aceeași treaptă ca h4, dar în Inter.</p><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-lead</span><span data-sg-fs-meta>…</span></span></div>
       <div class="sg-fs-row"><blockquote class="quote-block" data-sg-sample-fs><p>Citat de probă, cu fs-quote.</p></blockquote><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-quote</span><span data-sg-fs-meta>…</span></span></div>
       <div class="sg-fs-row"><span class="stat-num" data-sg-sample-fs>128</span><span class="sg-fs-meta"><span class="sg-fs-meta__token">--fs-stat</span><span data-sg-fs-meta>…</span></span></div>

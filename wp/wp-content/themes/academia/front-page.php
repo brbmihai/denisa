@@ -2,10 +2,9 @@
 /**
  * Prima pagină (Acasă).
  *
- * Secțiunile sunt copii DIRECȚI ai <main> (deschis de header.php, închis de
- * footer.php) - reveal.js cere exact asta. Fiecare bloc e portat verbatim din
- * site-nou/htdocs/index.html, cu textul/imaginile înlocuite prin câmpurile din
- * inc/fields/home.php. Fallback-urile de mai jos sunt textul exact din static.
+ * Textele vin din câmpurile din inc/fields/home.php. header.php deschide
+ * <main id="main">, footer.php îl închide; secțiunile sunt copii direcți ai
+ * lui <main>, cum cere reveal.js.
  *
  * @package academia
  */
@@ -148,7 +147,6 @@ $path_targets = array(
 		<?php
 		foreach ( academia_rows('coaches') as $coach ) :
 			$coach_photo_override = isset( $coach['photo'] ) ? $coach['photo'] : '';
-			$coach_link_target    = isset( $coach['link_target'] ) && 'despre-denisa' === $coach['link_target'] ? 'despre-denisa' : 'despre-denisa';
 			?>
       <article class="coach-card">
         <figure class="coach-card__photo">
@@ -176,7 +174,7 @@ $path_targets = array(
             <li><span><?php echo esc_html( $credential['text'] ); ?></span></li>
 			<?php endforeach; ?>
           </ul>
-          <a class="link-arrow link-arrow--light" href="<?php echo esc_url( academia_page_url( $coach_link_target ) ); ?>"><?php echo esc_html( $coach['link_label'] ); ?> <?php academia_icon( 'arrow-long', 'icon link-arrow__icon' ); ?></a>
+          <a class="link-arrow link-arrow--light" href="<?php echo esc_url( academia_page_url( 'despre-denisa' ) ); ?>"><?php echo esc_html( $coach['link_label'] ); ?> <?php academia_icon( 'arrow-long', 'icon link-arrow__icon' ); ?></a>
         </div>
       </article>
 		<?php endforeach; ?>
@@ -371,57 +369,21 @@ $path_targets = array(
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
 <!-- 11. FAQ -->
-<section class="home-faq bg-paper-alt torn-top section" id="faq" aria-labelledby="faq-h">
-  <div class="container home-faq__grid">
-    <div class="section__head">
-      <?php if ( academia_field( 'faq_label' ) ) : ?>
-      <p class="section-label"><?php academia_text('faq_label'); ?></p>
-      <?php endif; ?>
-      <h2 id="faq-h"><?php academia_text('faq_title'); ?></h2>
-    </div>
-    <div class="faq" data-faq data-single>
-		<?php
-		$faq_i = 0;
-		foreach ( academia_rows('faq') as $faq_row ) :
-			++$faq_i;
-			// Legătura spre pagina de planuri, scrisă în text ca în static, e rezolvată real la randare.
-			$faq_answer = str_replace(
-				'planuri-de-antrenament.html',
-				esc_url( academia_page_url( 'planuri-de-antrenament' ) ),
-				$faq_row['answer']
-			);
-			?>
-      <details class="faq__item"<?php echo 1 === $faq_i ? ' open' : ''; ?>><summary class="faq__q"><?php echo esc_html( $faq_row['question'] ); ?></summary><div class="faq__a"><p><?php echo wp_kses(
-				$faq_answer,
-				array(
-					'a' => array(
-						'href'   => array(),
-						'rel'    => array(),
-						'target' => array(),
-						'class'  => array(),
-					),
-				)
-			); ?></p></div></details>
-		<?php endforeach; ?>
-    </div>
-  </div>
-</section>
+<?php
+get_template_part(
+	'template-parts/faq',
+	null,
+	array(
+		'section_class'   => 'home-faq bg-paper-alt torn-top section',
+		'container_class' => 'home-faq__grid',
+	)
+);
+?>
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
 <!-- 12. CTA FINAL -->
-<section class="cta-band bg-dark torn-top" aria-labelledby="final-h">
-  <div class="container cta-band__inner">
-    <div>
-      <?php if ( academia_field( 'final_label' ) ) : ?>
-      <p class="section-label"><?php academia_text('final_label'); ?></p>
-      <?php endif; ?>
-      <h2 id="final-h"><?php academia_text('final_title'); ?></h2>
-      <p class="lead"><?php academia_text('final_lead'); ?></p>
-    </div>
-    <div class="cta-band__actions"><a class="btn btn--primary btn--arrow" href="<?php echo esc_url( academia_page_url( 'contact' ) ); ?>"><span class="btn__label"><?php academia_text('final_cta'); ?></span><?php academia_icon( 'arrow-long' ); ?></a><?php if ( academia_field( 'final_hand' ) ) : ?><span class="hand hand--orange" aria-hidden="true"><?php academia_text('final_hand'); ?></span><?php endif; ?></div>
-  </div>
-</section>
+<?php get_template_part( 'template-parts/cta-band', null, array( 'bg' => 'bg-dark' ) ); ?>
 <?php endif; ?>
 
 <?php get_footer(); ?>

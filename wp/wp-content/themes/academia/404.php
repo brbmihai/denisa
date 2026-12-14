@@ -2,13 +2,9 @@
 /**
  * 404.
  *
- * Portat verbatim din site-nou/htdocs/404.html. header.php și footer.php
- * deschid/închid deja <main id="main">; acest șablon conține doar secțiunile,
- * copii direcți ai lui <main> (cerință reveal.js).
- *
- * Nu există o postare pentru 404, deci textele vin din grupul de câmpuri
- * „Pagina 404" de pe pagina de opțiuni (`academia_options_id()`), nu dintr-o
- * locație de tip pagină. Vezi inc/fields/utilitare.php.
+ * Nu există o postare pentru 404, deci textele vin din grupul „Pagina 404" de
+ * pe pagina de opțiuni (inc/fields/utilitare.php). Secțiunile sunt copii
+ * direcți ai lui <main>, cum cere reveal.js.
  *
  * @package academia
  */
@@ -37,7 +33,7 @@ $academia_404_opt = academia_options_id();
 <section class="section bg-paper torn-top" aria-labelledby="t404-links">
   <div class="container">
     <p class="section-label"><?php echo esc_html( academia_field( '404_links_label', $academia_404_opt ) ); ?></p>
-    <h2 id="t404-links" class="h2--sm util-next__title"><?php echo esc_html( academia_field( '404_links_title', $academia_404_opt ) ); ?></h2>
+    <h2 id="t404-links" class="util-next__title"><?php echo esc_html( academia_field( '404_links_title', $academia_404_opt ) ); ?></h2>
     <div class="link-list">
       <?php
 		foreach ( academia_rows( '404_links', $academia_404_opt ) as $link

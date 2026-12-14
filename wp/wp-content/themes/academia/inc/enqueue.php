@@ -1,11 +1,11 @@
 <?php
 /**
- * Straturile de CSS și JS, în ordinea exactă din <head>-ul staticului.
+ * Straturile de CSS și JS.
  *
  * Două reguli care nu se negociază:
- *  1. `reveal.js` se încarcă BLOCANT în <head> (nu defer, nu footer). Staticul îl
- *     încarcă așa pentru ca `html.reveal-on` să existe înainte de prima pictură;
- *     altfel secțiunile apar o clipă vizibile și abia apoi se ascund.
+ *  1. `reveal.js` se încarcă BLOCANT în <head> (nu defer, nu footer), ca
+ *     `html.reveal-on` să existe înainte de prima pictură; altfel secțiunile
+ *     apar o clipă vizibile și abia apoi se ascund.
  *  2. Ordinea stylesheet-urilor e tokens → base → reveal → componente → pagină.
  *     E o cascadă reală, nu o convenție.
  *
@@ -65,7 +65,7 @@ function academia_dequeue_block_styles() {
 add_action( 'wp_enqueue_scripts', 'academia_dequeue_block_styles', 100 );
 
 /**
- * Preconnect către Google Fonts, exact ca în static.
+ * Preconnect către Google Fonts.
  *
  * @param array  $urls          URL-urile pentru tipul cerut.
  * @param string $relation_type Tipul de resource hint.
@@ -110,15 +110,27 @@ function academia_favicon_ico() {
 add_action( 'do_faviconico', 'academia_favicon_ico' );
 
 /**
+ * Versiunea unui asset = data ultimei modificări, ca browserul să ia fișierul
+ * nou după fiecare urcare, fără un număr de versiune bătut de mână.
+ *
+ * @param string $path Calea relativă la assets/.
+ * @return string|null
+ */
+function academia_asset_version( $path ) {
+	$file = ACADEMIA_DIR . '/assets/' . $path;
+
+	return file_exists( $file ) ? (string) filemtime( $file ) : null;
+}
+
+/**
  * Încărcarea pe straturi, după profilul paginii curente.
  */
 function academia_enqueue_assets() {
 	$profile = academia_current_profile();
 	$css     = ACADEMIA_URI . '/assets/css/';
 	$js      = ACADEMIA_URI . '/assets/js/';
-	$ver     = ACADEMIA_VERSION;
 
-	// --- Fonturi: aceeași cerere ca în static, cu aceeași listă de familii. ---
+	// --- Fonturi. ---
 	wp_enqueue_style(
 		'academia-fonts',
 		'https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@300;400;500;600&family=Vollkorn:ital,wght@0,400..700;1,400..700&display=swap',
@@ -127,46 +139,40 @@ function academia_enqueue_assets() {
 	);
 
 	// --- Cascada: tokens → base → reveal → componente → pagină. ---
-	wp_enqueue_style( 'academia-tokens', $css . 'tokens.css', array( 'academia-fonts' ), $ver );
-	wp_enqueue_style( 'academia-base', $css . 'base.css', array( 'academia-tokens' ), $ver );
-	wp_enqueue_style( 'academia-reveal', $css . 'components/reveal.css', array( 'academia-base' ), $ver );
+	wp_enqueue_style( 'academia-tokens', $css . 'tokens.css', array( 'academia-fonts' ), academia_asset_version( 'css/tokens.css' ) );
+	wp_enqueue_style( 'academia-base', $css . 'base.css', array( 'academia-tokens' ), academia_asset_version( 'css/base.css' ) );
+	wp_enqueue_style( 'academia-reveal', $css . 'components/reveal.css', array( 'academia-base' ), academia_asset_version( 'css/components/reveal.css' ) );
 
 	$previous = 'academia-reveal';
 
 	foreach ( (array) $profile['components'] as $component ) {
 		$handle = 'academia-' . $component;
-		wp_enqueue_style( $handle, $css . 'components/' . $component . '.css', array( $previous ), $ver );
+		wp_enqueue_style( $handle, $css . 'components/' . $component . '.css', array( $previous ), academia_asset_version( 'css/components/' . $component . '.css' ) );
 		$previous = $handle;
 	}
 
 	if ( ! empty( $profile['page_css'] ) ) {
-		$file = ACADEMIA_DIR . '/assets/css/pages/' . $profile['page_css'] . '.css';
+		$path = 'css/pages/' . $profile['page_css'] . '.css';
+		$ver  = academia_asset_version( $path );
 
-		if ( file_exists( $file ) ) {
-			wp_enqueue_style(
-				'academia-page-' . $profile['page_css'],
-				$css . 'pages/' . $profile['page_css'] . '.css',
-				array( $previous ),
-				$ver
-			);
+		if ( $ver ) {
+			wp_enqueue_style( 'academia-page-' . $profile['page_css'], ACADEMIA_URI . '/assets/' . $path, array( $previous ), $ver );
 		}
 	}
 
 	// --- reveal.js: blocant, în <head>. Vezi nota din capul fișierului. ---
-	wp_enqueue_script( 'academia-reveal-js', $js . 'reveal.js', array(), $ver, false );
+	wp_enqueue_script( 'academia-reveal-js', $js . 'reveal.js', array(), academia_asset_version( 'js/reveal.js' ), false );
 
-	// --- Restul scripturilor: defer, în <head>, în ordinea din static. ---
+	// --- Restul scripturilor: defer, în <head>, în ordinea din profil. ---
 	foreach ( (array) $profile['js'] as $script ) {
-		$file = ACADEMIA_DIR . '/assets/js/' . $script . '.js';
+		$ver = academia_asset_version( 'js/' . $script . '.js' );
 
-		if ( ! file_exists( $file ) ) {
+		if ( ! $ver ) {
 			continue;
 		}
 
-		$handle = 'academia-' . $script . '-js';
-
 		wp_enqueue_script(
-			$handle,
+			'academia-' . $script . '-js',
 			$js . $script . '.js',
 			array(),
 			$ver,
@@ -194,7 +200,7 @@ function academia_enqueue_assets() {
 
 	/* Bannerul Pressidium e pe fiecare pagină. Variabilele lui (--cc-*) sunt
 	   rescrise aici, după CSS-ul paginii, ca să ia tokenii din tokens.css. */
-	wp_enqueue_style( 'academia-cookie', $css . 'components/cookie.css', array( 'academia-base' ), $ver );
+	wp_enqueue_style( 'academia-cookie', $css . 'components/cookie.css', array( 'academia-base' ), academia_asset_version( 'css/components/cookie.css' ) );
 }
 add_action( 'wp_enqueue_scripts', 'academia_enqueue_assets', 5 );
 

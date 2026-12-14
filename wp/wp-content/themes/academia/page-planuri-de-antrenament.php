@@ -1,12 +1,10 @@
 <?php
 /**
- * Șablon: Planuri de antrenament.
+ * Planuri de antrenament.
  *
- * Portat din site-nou/htdocs/planuri-de-antrenament.html. `get_header()` deschide
- * deja <main id="main">, `get_footer()` îl închide - fișierul conține doar
- * secțiunile, copii direcți ai <main>, în ordinea din static.
- *
- * Proprietate: agent „planuri" (site-nou/WP-CONTRACT.md §1).
+ * Textele vin din câmpurile din inc/fields/planuri.php. header.php deschide
+ * <main id="main">, footer.php îl închide; secțiunile sunt copii direcți ai
+ * lui <main>, cum cere reveal.js.
  *
  * @package academia
  */
@@ -80,21 +78,7 @@ get_header();
       <blockquote class="quote-card__quote">
         <p><?php academia_text('story_quote'); ?></p>
       </blockquote>
-      <figcaption class="quote-card__cite"><?php
-        academia_picture(
-          array(
-            'slug'      => 'comunitate-andrada',
-            'alt'       => academia_field('story_avatar_alt'),
-            'sizes'     => '72px',
-            'width'     => 128,
-            'height'    => 128,
-            'class'     => 'quote-card__avatar',
-            'widths'    => array( 96, 128 ),
-            'src_width' => 128,
-            'override'  => academia_field('story_avatar_img'),
-          )
-        );
-      ?><span class="quote-card__who"><span class="quote-card__name"><?php academia_text('story_name'); ?></span><span class="quote-card__caption"><?php academia_text('story_caption'); ?></span></span></figcaption>
+      <?php get_template_part( 'template-parts/quote-cite', null, array( 'slug' => 'comunitate-andrada' ) ); ?>
     </figure>
   </div>
 </section>
@@ -135,40 +119,21 @@ get_header();
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
 <!-- 6. FAQ -->
-<section class="section bg-paper-alt torn-top" id="faq" aria-labelledby="faq-h">
-  <div class="container">
-    <div class="section__head">
-      <p class="section-label"><?php academia_text('faq_label'); ?></p>
-      <h2 id="faq-h"><?php academia_text('faq_title'); ?></h2>
-    </div>
-    <div class="faq" data-faq data-single>
-      <?php foreach ( academia_rows('faq') as $academia_j => $academia_qa ) : ?>
-      <details class="faq__item"<?php echo 0 === $academia_j ? ' open' : ''; ?>><summary class="faq__q"><?php echo esc_html( $academia_qa['faq_question'] ?? '' ); ?></summary><div class="faq__a"><p><?php echo wp_kses( $academia_qa['faq_answer'] ?? '', array(
-        'span' => array( 'class' => array() ),
-        'a'    => array(
-          'href'   => array(),
-          'rel'    => array(),
-          'target' => array(),
-          'class'  => array(),
-        ),
-      ) ); ?></p></div></details>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
+<?php
+get_template_part(
+	'template-parts/faq',
+	null,
+	array(
+		'question' => 'faq_question',
+		'answer'   => 'faq_answer',
+	)
+);
+?>
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
 <!-- 7. CTA FINAL -->
-<section class="cta-band bg-coal torn-top" aria-labelledby="final-h">
-  <div class="container cta-band__inner">
-    <div>
-      <p class="section-label"><?php academia_text('final_label'); ?></p>
-      <h2 id="final-h"><?php academia_text('final_title'); ?></h2>
-    </div>
-    <div class="cta-band__actions"><a class="btn btn--primary btn--arrow" href="<?php echo esc_url( academia_page_url( 'contact' ) ); ?>"><span class="btn__label"><?php academia_text('final_cta_label'); ?></span><?php academia_icon( 'arrow-long' ); ?></a></div>
-  </div>
-</section>
+<?php get_template_part( 'template-parts/cta-band', null, array( 'cta' => 'final_cta_label' ) ); ?>
 <?php endif; ?>
 
 <?php

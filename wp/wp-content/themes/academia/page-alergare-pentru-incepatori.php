@@ -2,14 +2,12 @@
 /**
  * Alergare pentru începători.
  *
- * Șablon static, cu text editabil prin câmpurile din inc/fields/incepatori.php.
- * Fiecare helper are fallback-ul exact din site-nou/htdocs/alergare-pentru-incepatori.html,
- * ca pagina să randeze identic cu baza de date golită sau cu SCF dezactivat.
+ * Textele vin din câmpurile din inc/fields/incepatori.php. header.php deschide
+ * <main id="main">, footer.php îl închide; secțiunile sunt copii direcți ai
+ * lui <main>, cum cere reveal.js.
  *
  * Tariful vechi BEGINNERS (250 lei) rămâne în afara site-ului. FAQ-ul poate
  * spune că planurile pornesc de la 350 lei/lună și leagă pagina de planuri.
- *
- * get_header() a deschis deja <main id="main">; get_footer() îl închide.
  *
  * @package academia
  */
@@ -85,8 +83,8 @@ get_header();
             'sizes'     => '(min-width: 48em) 420px, 87vw',
             'width'     => 800,
             'height'    => 1000,
-            'widths'    => array( 420, 440, 628, 640, 680, 800 ),
-            'src_width' => 628,
+            'widths'    => array( 420, 640, 800 ),
+            'src_width' => 640,
             'override'  => academia_field('goals_photo'),
         ) );
         ?>
@@ -148,8 +146,8 @@ get_header();
             'sizes'     => '(min-width: 48em) 420px, 87vw',
             'width'     => 800,
             'height'    => 1000,
-            'widths'    => array( 420, 440, 628, 640, 680, 800 ),
-            'src_width' => 628,
+            'widths'    => array( 420, 640, 800 ),
+            'src_width' => 640,
             'override'  => academia_field('change_photo'),
         ) );
         ?>
@@ -179,19 +177,7 @@ get_header();
           <p><?php echo wp_kses_post( academia_field('story_p2') ); ?></p>
           <p><?php echo wp_kses_post( academia_field('story_p3') ); ?></p>
         </blockquote>
-        <figcaption class="quote-card__cite"><?php
-        academia_picture( array(
-            'slug'      => 'comunitate-adina',
-            'alt'       => academia_field('story_avatar_alt'),
-            'sizes'     => '72px',
-            'width'     => 128,
-            'height'    => 128,
-            'class'     => 'quote-card__avatar',
-            'widths'    => array( 96, 128 ),
-            'src_width' => 128,
-            'override'  => academia_field('story_avatar_img'),
-        ) );
-        ?><span class="quote-card__who"><span class="quote-card__name"><?php academia_text('story_name'); ?></span><span class="quote-card__caption"><?php academia_text('story_caption'); ?></span></span></figcaption>
+        <?php get_template_part( 'template-parts/quote-cite', null, array( 'slug' => 'comunitate-adina' ) ); ?>
       </figure>
     </div>
   </section>
@@ -199,44 +185,34 @@ get_header();
 
   <?php if ( academia_section_on( 'faq' ) ) : ?>
   <!-- FAQ -->
-  <section class="section bg-paper" aria-labelledby="faq-title">
-    <div class="container">
-      <div class="section__head">
-        <p class="section-label"><?php academia_text('faq_label'); ?></p>
-        <h2 id="faq-title"><?php academia_text('faq_title'); ?></h2>
-      </div>
-      <div class="faq" data-faq>
-        <?php
-        foreach ( academia_rows('faq') as $academia_faq_item ) :
-            $academia_faq_answer = str_replace(
-                'planuri-de-antrenament.html',
-                esc_url( academia_page_url( 'planuri-de-antrenament' ) ),
-                $academia_faq_item['answer']
-            );
-        ?>
-        <details class="faq__item">
-          <summary class="faq__q"><?php echo esc_html( $academia_faq_item['question'] ); ?></summary>
-          <div class="faq__a"><p><?php echo wp_kses( $academia_faq_answer, array( 'span' => array( 'class' => array() ), 'strong' => array(), 'em' => array(), 'br' => array(), 'a' => array( 'href' => array(), 'rel' => array(), 'target' => array() ) ) ); ?></p></div>
-        </details>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
+  <?php
+	get_template_part(
+		'template-parts/faq',
+		null,
+		array(
+			'section_class' => 'section bg-paper',
+			'section_id'    => '',
+			'heading_id'    => 'faq-title',
+			'single'        => false,
+		)
+	);
+	?>
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'cta' ) ) : ?>
   <!-- CTA FINAL -->
-  <section class="cta-band bg-coal torn-top" aria-labelledby="cta-final-title">
-    <div class="container cta-band__inner">
-      <div>
-        <p class="section-label"><?php academia_text('cta_label'); ?></p>
-        <h2 id="cta-final-title"><?php academia_text('cta_title'); ?></h2>
-      </div>
-      <div class="cta-band__actions">
-        <a class="btn btn--primary btn--arrow" href="<?php echo esc_url( academia_page_url( 'contact', array( 'drum' => 'incepator' ) ) ); ?>"><?php academia_text('cta_button_label'); ?> <?php academia_icon( 'arrow-long' ); ?></a>
-      </div>
-    </div>
-  </section>
+  <?php
+	get_template_part(
+		'template-parts/cta-band',
+		null,
+		array(
+			'prefix'     => 'cta',
+			'cta'        => 'cta_button_label',
+			'drum'       => 'incepator',
+			'heading_id' => 'cta-final-title',
+		)
+	);
+	?>
   <?php endif; ?>
 
 <?php

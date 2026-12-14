@@ -28,9 +28,9 @@ structură, rescrie-l sau rulează `.scripts/wpn rewrite flush --hard`.
   numele intern al vreunui singleton (Astra le schimbă între versiuni; un `remove_action` scris
   pe un singleton inexistent aruncă fatal error).
 - `header.php` / `footer.php` nu apelează nicio acțiune Astra, deci markup-ul ei nu se randează.
-- `page.php` și `singular.php` există **doar** ca să nu câștige ierarhia șabloanele Astra: WordPress
-  preferă `page.php` din părinte în locul lui `index.php` din copil, iar al Astrei deschide un al
-  doilea `<main id="main">` peste al nostru.
+- `page.php` există ca să nu câștige `page.php` din Astra (WordPress îl preferă în locul lui
+  `index.php` din copil, iar al Astrei deschide un al doilea `<main id="main">`). Randează paginile
+  legale și orice pagină nouă din admin, din editorul de blocuri.
 - `global-styles` (presetările din theme.json-ul Astrei, 15 KB) e dezactivat pe cele 9 pagini de
   design și păstrat pe jurnal, unde articolele chiar folosesc blocuri.
 
@@ -57,12 +57,31 @@ modificată din admin**: clientul schimbă conținut, nu layout.
 
 10 grupuri, 328 de câmpuri. Conținutul de marketing stă în baza de date (meta SCF); șabloanele
 citesc doar prin `academia_field()` / `academia_text()` / `academia_rich()` / `academia_rows()`.
-La un mediu nou: importă un dump din `.docs/backups/` sau rulează `wp academia seed` doar dacă
-în cod mai există `default_value` pe câmpuri.
+Câmpurile nu au text implicit în cod (doar comutatoarele de secțiune au `default_value`).
+La un mediu nou: importă un dump din `.docs/Backups/`.
 
-Datele comune (CTA din header, email, telefon, oraș, rețele, rândul de copyright, ID-ul GTM,
-pagina 404) stau pe pagina de opțiuni **Date generale**, nu pe fiecare pagină. Textele bannerului
-de cookie-uri stau în **Pressidium Cookie Consent**.
+Câmpurile se definesc cu helperii din `inc/fields/` (secțiune + comutator, text, imagine + alt).
+Cheile câmpurilor (`field_academia_…`) nu se schimbă: meta salvată le referă.
+
+Datele comune (CTA din header, email, telefon, oraș, rețele, titlurile și rândul de copyright din
+subsol, sufixul titlurilor SEO, ID-ul GTM, pagina 404 cu titlul și descrierea ei) stau pe pagina de
+opțiuni **Date generale**, nu pe fiecare pagină. Textele bannerului de cookie-uri stau în
+**Pressidium Cookie Consent**.
+
+**Meniuri:** linkurile din subsol sunt trei meniuri WordPress (Aspect → Meniuri), pe locațiile
+`footer_programs` („Programe”), `footer_academia` („Academia”) și `footer_legal` („Informații
+legale”). Numele meniului e și eticheta de accesibilitate a listei.
+
+**Pagini legale:** politica de confidențialitate și termenii sunt conținut de blocuri, editabil în
+admin. Tabelul de cookie-uri din politică trebuie ținut identic cu lista din Pressidium.
+`/politica-de-cookie-uri/` e 301 spre `#cookie-uri` din politică (harta din `inc/seo.php`).
+
+**Jurnal:** titlul și introducerea de pe `/blog/` sunt câmpuri pe pagina Jurnal; numele categoriilor
+sunt numele termenilor din WordPress; biografia din caseta de autor e descrierea utilizatorului
+Denisa Dragomir. Cardul, interogările și galeria sunt în `inc/jurnal.php`.
+
+**Versiunea fișierelor CSS/JS** e data modificării fișierului (`academia_asset_version()`), deci nu
+se mai crește manual un număr de versiune.
 
 **Consimțământ:** pluginul **Pressidium Cookie Consent** (banner, jurnal, Consent Mode v2). „Setări cookie” din subsol redeschide panoul. **GTM:** container `GTM-WCG5CJR2`, snippet în `inc/gtm-consent.php`, după consimțământul implicit refuzat.
 
@@ -133,8 +152,6 @@ Slug-ul `cum-imi-pot-imbunatati-coborarile__trashed` a fost reparat; cel vechi a
 ## Ce NU e făcut
 
 - **Deploy pe live.** Nu e legat. `.scripts/deploy-old*` sunt pentru `old/` și nu se folosesc pentru `wp/`.
-- **Politica de confidențialitate** — text în `page-politica-de-confidentialitate.php`; verifică
-  slug-ul paginii în WP și că footerul linkuiește corect.
 - **SEO dincolo de title + meta description.** Fără JSON-LD, fără sitemap, fără Open Graph.
 - **Placeholdere `[… — de confirmat]`** rămase în câmpuri (politică, membri, echipament, durate,
   reguli de plată în avans). Se completează din admin.

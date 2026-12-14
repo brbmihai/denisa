@@ -7,8 +7,8 @@
  * șablonul Astra deschide un al doilea <main id="main"> peste al nostru și
  * adaugă clase `ast-*` în markup.
  *
- * Paginile din design au fiecare `page-{slug}.php`. Acesta prinde doar paginile
- * noi, create de client din admin.
+ * Paginile din design au fiecare `page-{slug}.php`. Acesta randează paginile
+ * legale și orice pagină nouă creată din admin, din editorul de blocuri.
  *
  * @package academia
  */

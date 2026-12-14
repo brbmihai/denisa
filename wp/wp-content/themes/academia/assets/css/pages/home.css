@@ -6,8 +6,7 @@
      .home-goal      text & image split (copy + 3 benefits + photo column)
      .coach-grid > .coach-card   REPEATABLE coach card; add more <article class="coach-card"> for a team
      .plan-sheet     notebook-style SAMPLE weekly plan card (rows Luni–Duminică)
-     .price-band     single "de la X lei / lună" anchor band + guarantee line
-     .fit            two-column "pentru cine este / nu este"
+     .price-band     single "de la X lei / lună" anchor band
    ========================================================================== */
 
 /* ---- 1. Hero ---- */
@@ -47,7 +46,6 @@
 .coach-card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .coach-card__body { display: grid; gap: var(--stack-text); justify-items: start; }
 .coach-card__body > * { margin: 0; }
-.coach-card__role { font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--accent); }
 .coach-card__name { font-size: var(--fs-h2-sm); }
 .coach-card__line { font-family: var(--font-display); font-size: var(--fs-lead); line-height: var(--lh-snug); color: var(--text-on-dark); }
 .coach-card__creds { display: grid; gap: var(--space-3); width: 100%; padding: var(--space-4) 0; border-block: 1px solid var(--border-dark); }
@@ -84,7 +82,6 @@
 .home-community__top { display: grid; gap: var(--stack-block); }
 .home-community__banner { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-card); box-shadow: var(--shadow-paper); }
 .home-community__banner img { width: 100%; height: 100%; object-fit: cover; }
-.home-community__sub { margin: var(--stack-block) 0 var(--stack-heading); font-size: var(--fs-h3); }
 
 /* ---- 10. Price band ---- */
 .home-price__grid { display: grid; gap: var(--stack-block); align-items: center; }
@@ -92,27 +89,14 @@
 .price-band { display: grid; justify-items: start; gap: var(--space-3); padding: var(--card-pad-lg); background: var(--paper-card);
   color: var(--text-on-light); border-radius: var(--radius-card); box-shadow: var(--shadow-paper); }
 .price-band > * { margin: 0; }
-.price-band__from { font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--accent-on-light); }
 .price-band__amount { font-family: var(--font-display); font-size: var(--fs-display-num); line-height: 1; color: var(--text-on-light); }
 .price-band__unit { font-family: var(--font-body); font-size: var(--fs-body); color: var(--text-muted); }
 .price-band__note { color: var(--text-muted); margin-top: calc(-1 * var(--space-1)); }
 .price-band__list { display: grid; gap: var(--space-2); margin: var(--space-2) 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-body); }
 .price-band__list li { display: flex; gap: var(--space-2); align-items: center; }
-.price-band__guarantee { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3); width: 100%; border: 1px dashed var(--accent-on-light);
-  border-radius: var(--radius-card); font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-body); }
 .price-band__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: 100%; margin-top: var(--space-2); }
 .price-band__actions .btn { width: 100%; margin-top: 0; white-space: normal; }
 .price-band { min-width: 0; }
-
-/* ---- 10b. For whom ---- */
-.fit { display: grid; gap: var(--card-gap); }
-.fit__col { padding: var(--card-pad); border-radius: var(--radius-card); border: 1px solid var(--border-light); background: var(--paper-card); }
-.fit__col h3 { margin: 0 0 var(--stack-heading); font-size: var(--fs-h3); }
-.fit__col ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-body); }
-.fit__col li { position: relative; padding-left: var(--space-5); }
-.fit__col li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 2px; background: var(--accent-on-light); }
-.fit__col--no li::before { background: var(--text-muted); }
-.fit__col--yes { border-color: var(--accent-on-light); }
 
 /* ---- 11. FAQ ---- */
 .home-faq__grid { display: grid; gap: var(--stack-block); }
@@ -125,7 +109,6 @@
   .home-numbers .stat { padding-block: 0; padding-inline: var(--space-4); border-top: 0; border-left: 1px solid var(--border-light); }
   .home-numbers .stat:first-child { border-left: 0; }
   .coach-card__creds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-grid--home .story-card:last-child { grid-column: 1 / -1; }
 }

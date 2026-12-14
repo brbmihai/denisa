@@ -9,7 +9,7 @@ get_header();
 
 $academia_plan = isset( $_GET['plan'] ) ? sanitize_key( wp_unslash( $_GET['plan'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $academia_drum = isset( $_GET['drum'] ) ? sanitize_key( wp_unslash( $_GET['drum'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-$academia_turnstile_key = academia_turnstile_site_key();
+$academia_turnstile_key = academia_turnstile_keys()['site'];
 $academia_error = isset( $_GET['eroare'] ) ? academia_discussion_message( sanitize_key( wp_unslash( $_GET['eroare'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 ?>
 
@@ -121,14 +121,13 @@ $academia_error = isset( $_GET['eroare'] ) ? academia_discussion_message( saniti
       <h2 class="contact-info__title" id="contact-info-h"><?php academia_text('contact_info_title'); ?></h2>
       <ul class="contact-info__list">
         <li><a href="<?php echo esc_attr( 'mailto:' . academia_global_field( 'email' ) ); ?>"><svg class="icon" aria-hidden="true" data-icon="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span><?php echo esc_html( academia_global_field( 'email' ) ); ?></span></a></li>
-        <li><a href="<?php echo esc_attr( 'tel:' . academia_phone_tel_href() ); ?>"><?php academia_icon( 'phone' ); ?><span><?php echo esc_html( academia_phone_display() ); ?></span></a></li>
-        <li><a href="<?php echo esc_url( 'https://wa.me/' . ltrim( academia_phone_tel_href(), '+' ) ); ?>" rel="noopener"><svg class="icon" aria-hidden="true" data-icon="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-5.1A7.5 7.5 0 1 1 20.5 11.5z"/></svg><span>WhatsApp: <?php echo esc_html( academia_phone_display() ); ?></span></a></li>
+        <li><a href="<?php echo esc_attr( 'tel:' . academia_global_field( 'phone_href' ) ); ?>"><?php academia_icon( 'phone' ); ?><span><?php echo esc_html( academia_global_field( 'phone' ) ); ?></span></a></li>
+        <li><a href="<?php echo esc_url( 'https://wa.me/' . ltrim( academia_global_field( 'phone_href' ), '+' ) ); ?>" rel="noopener"><svg class="icon" aria-hidden="true" data-icon="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-5.1A7.5 7.5 0 1 1 20.5 11.5z"/></svg><span>WhatsApp: <?php echo esc_html( academia_global_field( 'phone' ) ); ?></span></a></li>
       </ul>
       <div class="contact-info__social">
         <a href="<?php echo esc_url( academia_global_field( 'instagram' ) ); ?>" aria-label="Instagram" rel="noopener"><?php academia_icon( 'instagram' ); ?></a>
         <a href="<?php echo esc_url( academia_global_field( 'facebook' ) ); ?>" aria-label="Facebook" rel="noopener"><?php academia_icon( 'facebook' ); ?></a>
       </div>
-      <!-- FOTO (opțională, foto-mapping.md - contact-portret-cald) -->
       <figure class="contact-info__photo">
         <?php
 		academia_picture(

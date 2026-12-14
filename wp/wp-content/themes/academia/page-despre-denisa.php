@@ -1,11 +1,10 @@
 <?php
 /**
- * Pagina: Despre Denisa.
+ * Despre Denisa.
  *
- * Portat din site-nou/htdocs/despre-denisa.html. `get_header()` deschide deja
- * `<main id="main">`; `get_footer()` îl închide. Secțiunile de mai jos sunt
- * copii direcți ai lui <main>, în ordinea din static - vezi WP-CONTRACT.md §2
- * pentru ce cere reveal.js.
+ * Textele vin din câmpurile din inc/fields/despre.php. header.php deschide
+ * <main id="main">, footer.php îl închide; secțiunile sunt copii direcți ai
+ * lui <main>, cum cere reveal.js.
  *
  * @package academia
  */
@@ -123,10 +122,7 @@ get_header();
     </div>
     <figure class="about-return__photo">
       <?php
-		$academia_return_alt = trim( (string) academia_field( 'return_photo_alt' ) );
-		if ( '' === $academia_return_alt ) {
-			$academia_return_alt = 'Denisa Dragomir, în siluetă, cu capul aplecat, luminată din spate într-o încăpere';
-		}
+		$academia_return_alt = academia_field( 'return_photo_alt' );
 		academia_picture(
 			array(
 				'slug'      => 'despre-revenire',

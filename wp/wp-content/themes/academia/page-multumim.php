@@ -2,15 +2,12 @@
 /**
  * Mulțumim.
  *
- * Portat verbatim din site-nou/htdocs/multumim.html. header.php și footer.php
- * deschid/închid deja <main id="main">; acest șablon conține doar secțiunile,
- * copii direcți ai lui <main> (cerință reveal.js).
+ * Textele vin din câmpurile din inc/fields/utilitare.php. header.php deschide
+ * <main id="main">, footer.php îl închide; secțiunile sunt copii direcți ai
+ * lui <main>, cum cere reveal.js.
  *
- * Decizie client (PAGE-CONTRACT.md §10, 2026-12-08): nu se publică logistica
- * primei discuții - fără durată, fără format, fără cine răspunde, fără timp de
- * răspuns. Vezi raportul agentului „utilitare" pentru textele din static care
- * ating această regulă și au fost portate totuși, verbatim, din decizia
- * orchestratorului.
+ * Decizie client (2026-12-08): nu se publică logistica primei discuții - fără
+ * durată, fără format, fără cine răspunde, fără timp de răspuns.
  *
  * @package academia
  */
@@ -35,7 +32,7 @@ get_header();
 <section class="section bg-paper torn-top" aria-labelledby="tty-next">
   <div class="container">
     <p class="section-label"><?php academia_text('next_label'); ?></p>
-    <h2 id="tty-next" class="h2--sm util-next__title"><?php academia_text('next_title'); ?></h2>
+    <h2 id="tty-next" class="util-next__title"><?php academia_text('next_title'); ?></h2>
     <ol class="steps-next">
       <?php
 		foreach ( academia_rows('steps') as $step
@@ -48,9 +45,9 @@ get_header();
 </section>
 <?php endif; ?>
 <?php if ( academia_section_on( 'read' ) ) : ?>
-<section class="section bg-paper-alt" aria-labelledby="tty-read">
+<section class="section bg-paper-alt util-read" aria-labelledby="tty-read">
   <div class="container">
-    <h2 id="tty-read" class="h2--sm"><?php academia_text('read_title'); ?></h2>
+    <h2 id="tty-read"><?php academia_text('read_title'); ?></h2>
     <div class="cta-row">
       <?php
 		foreach ( academia_rows('links') as $link

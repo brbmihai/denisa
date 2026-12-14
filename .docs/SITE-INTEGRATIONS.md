@@ -28,9 +28,6 @@ if ( function_exists( 'update_field' ) ) {
   if ( getenv( 'GTM_CONTAINER_ID' ) ) {
     update_field( 'gtm_container_id', getenv( 'GTM_CONTAINER_ID' ), 'academia_options' );
   }
-  if ( getenv( 'GA4_MEASUREMENT_ID' ) ) {
-    update_field( 'ga_measurement_id', getenv( 'GA4_MEASUREMENT_ID' ), 'academia_options' );
-  }
   echo 'ok';
 }
 "
@@ -73,7 +70,7 @@ Politica de confidențialitate (inclusiv cookie-uri) e în șablonul temei; cons
 2. Tema tipărește snippet-ul `gtm.js` la finalul `<head>` (fără iframe `noscript`).
 3. După alegere, Pressidium apelează `gtag('consent', 'update', …)`. Tag-urile din container pornesc doar pentru categoriile acceptate.
 
-Câmpul **GA4 direct** (`G-…`) nu se încarcă din temă. În producție: doar GTM, GA4/Ads/Meta configurate în [tagmanager.google.com](https://tagmanager.google.com/).
+GA4, Ads și Meta se configurează doar în GTM ([tagmanager.google.com](https://tagmanager.google.com/)); tema nu are câmp GA4 direct.
 
 ### În containerul GTM (tu / agenție)
 
@@ -124,7 +121,7 @@ Erori utilizator: `?eroare=turnstile` pe contact (mesaj în română).
 
 | Integrare | Fișiere |
 |-----------|---------|
-| Cookie | Plugin `pressidium-cookie-consent`; redeschidere în `footer.php` |
+| Cookie | Plugin `pressidium-cookie-consent`; butoanele de redeschidere în `footer.php`, comportamentul în `assets/js/main.js` |
 | GTM | `inc/gtm-consent.php` |
 | Formular + Turnstile | `inc/form-handler.php`, `page-contact.php` (markup de bază) |
 | Reguli proiect | `.cursor/rules/project.mdc`, `.docs/RUNBOOK-wp.md` |

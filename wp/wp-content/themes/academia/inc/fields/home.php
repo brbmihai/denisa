@@ -2,10 +2,7 @@
 /**
  * Câmpurile paginii Acasă (front-page.php).
  *
- * Fiecare `tab` corespunde unei secțiuni din site-nou/htdocs/index.html, în
- * ordinea din pagină, numit după comentariul HTML al secțiunii. Fiecare câmp
- * are `default_value` egal cu textul exact din static - vezi fallback-urile
- * din front-page.php, care trebuie să rămână identice.
+ * Fiecare `tab` corespunde unei secțiuni din pagină, în ordinea în care apar.
  *
  * @package academia
  */
@@ -14,27 +11,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Înregistrează grupul de câmpuri al paginii Acasă.
+ */
 function academia_register_home_fields() {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
 		return;
 	}
 
-	$page    = get_page_by_path( 'acasa' );
-	$page_id = $page ? $page->ID : 0;
-
 	acf_add_local_field_group(
 		array(
-			'key'      => 'group_academia_home',
-			'title'    => __( 'Pagina: Acasă', 'academia' ),
-			'location' => array(
-				array(
-					array(
-						'param'    => 'page',
-						'operator' => '==',
-						'value'    => $page_id,
-					),
-				),
-			),
+			'key'        => 'group_academia_home',
+			'title'      => __( 'Pagina: Acasă', 'academia' ),
+			'location'   => academia_field_page_location( 'acasa' ),
 			'menu_order' => 0,
 			'position'   => 'normal',
 			'style'      => 'default',
@@ -43,109 +32,20 @@ function academia_register_home_fields() {
 				/* ---------------------------------------------------------
 				 * 1. HERO
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_hero',
-					'label'     => __( '1. Hero', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_hero_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_hero_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_hero_eyebrow',
-					'label'        => __( 'Eyebrow (text mic, de mână)', 'academia' ),
-					'name'         => 'hero_eyebrow',
-					'type'         => 'text',
-					'instructions' => __( 'Apare deasupra titlului principal, cu scris de mână portocaliu.', 'academia' ),
-					
-				),
-				array(
-					'key'          => 'field_academia_home_hero_title',
-					'label'        => __( 'Titlu principal (H1)', 'academia' ),
-					'name'         => 'hero_title',
-					'type'         => 'text',
-					'instructions' => __( 'Singurul H1 al paginii. Ține-l scurt, e primul lucru citit.', 'academia' ),
-					
-				),
-				array(
-					'key'          => 'field_academia_home_hero_lead',
-					'label'        => __( 'Text sub titlu', 'academia' ),
-					'name'         => 'hero_lead',
-					'type'         => 'textarea',
-					'rows'         => 2,
-					
-				),
-				array(
-					'key'          => 'field_academia_home_hero_cta',
-					'label'        => __( 'Text buton CTA', 'academia' ),
-					'name'         => 'hero_cta',
-					'type'         => 'text',
-					'instructions' => __( 'Butonul principal din hero, duce la pagina de contact.', 'academia' ),
-					
-				),
-				array(
-					'key'          => 'field_academia_home_hero_trust',
-					'label'        => __( 'Linie de încredere, sub buton', 'academia' ),
-					'name'         => 'hero_trust',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_hero_alt',
-					'label'        => __( 'Fotografie - text alternativ', 'academia' ),
-					'name'         => 'hero_alt',
-					'type'         => 'text',
-					'instructions' => __( 'Descrierea fotografiei de fundal, pentru cititoarele de ecran.', 'academia' ),
-					
-				),
-				array(
-					'key'           => 'field_academia_home_hero_photo',
-					'label'         => __( 'Fotografie - înlocuire', 'academia' ),
-					'name'          => 'hero_photo',
-					'type'          => 'image',
-					'instructions'  => __( 'Opțional. Dacă încarci o fotografie, ea înlocuiește fotografia implicită de temă. Las-o goală ca să rămână fotografia aprobată.', 'academia' ),
-					'return_format' => 'id',
-					'preview_size'  => 'medium',
-				),
+				...academia_field_section( 'home', 'hero', __( '1. Hero', 'academia' ) ),
+				academia_field_text( 'home', 'hero_eyebrow', __( 'Eyebrow (text mic, de mână)', 'academia' ), __( 'Apare deasupra titlului principal, cu scris de mână portocaliu.', 'academia' ) ),
+				academia_field_text( 'home', 'hero_title', __( 'Titlu principal (H1)', 'academia' ), __( 'Singurul H1 al paginii. Ține-l scurt, e primul lucru citit.', 'academia' ) ),
+				academia_field_textarea( 'home', 'hero_lead', __( 'Text sub titlu', 'academia' ), 2 ),
+				academia_field_text( 'home', 'hero_cta', __( 'Text buton CTA', 'academia' ), __( 'Butonul principal din hero, duce la pagina de contact.', 'academia' ) ),
+				academia_field_text( 'home', 'hero_trust', __( 'Linie de încredere, sub buton', 'academia' ) ),
+				academia_field_text( 'home', 'hero_alt', __( 'Fotografie - text alternativ', 'academia' ), __( 'Descrierea fotografiei de fundal, pentru cititoarele de ecran.', 'academia' ) ),
+				academia_field_image( 'home', 'hero_photo', __( 'Fotografie - înlocuire', 'academia' ), __( 'Opțional. Dacă încarci o fotografie, ea înlocuiește fotografia implicită de temă. Las-o goală ca să rămână fotografia aprobată.', 'academia' ), array( 'library' => null ) ),
 
 				/* ---------------------------------------------------------
 				 * 2. CIFRE / DOVEZI RAPIDE
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_numbers',
-					'label'     => __( '2. Cifre', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_numbers_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_numbers_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_numbers_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'numbers_label',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'numbers', __( '2. Cifre', 'academia' ) ),
+				academia_field_text( 'home', 'numbers_label', __( 'Etichetă secțiune', 'academia' ) ),
 				array(
 					'key'           => 'field_academia_home_stats',
 					'label'         => __( 'Cifre', 'academia' ),
@@ -157,66 +57,18 @@ function academia_register_home_fields() {
 					'max'           => 3,
 					'instructions'  => __( 'Exact 3 cifre, afișate pe un rând. Valoarea poate conține "<small>…</small>" pentru sufixul mic (ex. "ani").', 'academia' ),
 					'sub_fields'    => array(
-						array(
-							'key'          => 'field_academia_home_stat_value',
-							'label'        => __( 'Valoare', 'academia' ),
-							'name'         => 'value',
-							'type'         => 'text',
-							'instructions' => __( 'Ex.: 100+ sau 10<small>ani</small>.', 'academia' ),
-						),
-						array(
-							'key'   => 'field_academia_home_stat_label',
-							'label' => __( 'Etichetă', 'academia' ),
-							'name'  => 'label',
-							'type'  => 'text',
-						),
+						academia_field_text( 'home_stat', 'value', __( 'Valoare', 'academia' ), __( 'Ex.: 100+ sau 10<small>ani</small>.', 'academia' ) ),
+						academia_field_text( 'home_stat', 'label', __( 'Etichetă', 'academia' ) ),
 					),
-					
 				),
 
 				/* ---------------------------------------------------------
 				 * 3. OBIECTIVUL TĂU
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_goal',
-					'label'     => __( '3. Obiectivul tău', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_goal_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_goal_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_goal_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'goal_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_goal_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'goal_title',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_goal_intro',
-					'label'        => __( 'Paragraf introductiv', 'academia' ),
-					'name'         => 'goal_intro',
-					'type'         => 'textarea',
-					'rows'         => 2,
-					
-				),
+				...academia_field_section( 'home', 'goal', __( '3. Obiectivul tău', 'academia' ) ),
+				academia_field_text( 'home', 'goal_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'goal_title', __( 'Titlu (H2)', 'academia' ) ),
+				academia_field_textarea( 'home', 'goal_intro', __( 'Paragraf introductiv', 'academia' ), 2 ),
 				array(
 					'key'          => 'field_academia_home_goal_items',
 					'label'        => __( 'Motive (listă)', 'academia' ),
@@ -227,80 +79,20 @@ function academia_register_home_fields() {
 					'min'          => 3,
 					'max'          => 3,
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_goal_item_title',
-							'label' => __( 'Titlu (bold)', 'academia' ),
-							'name'  => 'title',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_goal_item_text',
-							'label' => __( 'Text', 'academia' ),
-							'name'  => 'text',
-							'type'  => 'text',
-						),
+						academia_field_text( 'home_goal_item', 'title', __( 'Titlu (bold)', 'academia' ) ),
+						academia_field_text( 'home_goal_item', 'text', __( 'Text', 'academia' ) ),
 					),
-					
 				),
-				array(
-					'key'          => 'field_academia_home_goal_hand',
-					'label'        => __( 'Notă de mână', 'academia' ),
-					'name'         => 'goal_hand',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_goal_alt',
-					'label'        => __( 'Fotografie - text alternativ', 'academia' ),
-					'name'         => 'goal_alt',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'           => 'field_academia_home_goal_photo',
-					'label'         => __( 'Fotografie - înlocuire', 'academia' ),
-					'name'          => 'goal_photo',
-					'type'          => 'image',
-					'instructions'  => __( 'Opțional. Las-o goală ca să rămână fotografia aprobată.', 'academia' ),
-					'return_format' => 'id',
-					'preview_size'  => 'medium',
-				),
+				academia_field_text( 'home', 'goal_hand', __( 'Notă de mână', 'academia' ) ),
+				academia_field_text( 'home', 'goal_alt', __( 'Fotografie - text alternativ', 'academia' ) ),
+				academia_field_image( 'home', 'goal_photo', __( 'Fotografie - înlocuire', 'academia' ), __( 'Opțional. Las-o goală ca să rămână fotografia aprobată.', 'academia' ), array( 'library' => null ) ),
 
 				/* ---------------------------------------------------------
 				 * 4. ALEGE-ȚI DRUMUL
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_paths',
-					'label'     => __( '4. Alege-ți drumul', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_paths_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_paths_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_paths_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'paths_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_paths_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'paths_title',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'paths', __( '4. Alege-ți drumul', 'academia' ) ),
+				academia_field_text( 'home', 'paths_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'paths_title', __( 'Titlu (H2)', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_paths',
 					'label'        => __( 'Cele 3 drumuri', 'academia' ),
@@ -311,24 +103,9 @@ function academia_register_home_fields() {
 					'min'          => 3,
 					'max'          => 3,
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_path_title',
-							'label' => __( 'Titlu', 'academia' ),
-							'name'  => 'title',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_path_text',
-							'label' => __( 'Descriere', 'academia' ),
-							'name'  => 'text',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_path_cta_label',
-							'label' => __( 'Text link', 'academia' ),
-							'name'  => 'cta_label',
-							'type'  => 'text',
-						),
+						academia_field_text( 'home_path', 'title', __( 'Titlu', 'academia' ) ),
+						academia_field_text( 'home_path', 'text', __( 'Descriere', 'academia' ) ),
+						academia_field_text( 'home_path', 'cta_label', __( 'Text link', 'academia' ) ),
 						array(
 							'key'          => 'field_academia_home_path_target',
 							'label'        => __( 'Pagina spre care duce linkul', 'academia' ),
@@ -343,44 +120,14 @@ function academia_register_home_fields() {
 							),
 						),
 					),
-					
 				),
 
 				/* ---------------------------------------------------------
 				 * 5. ANTRENOAREA
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_coach',
-					'label'     => __( '5. Antrenoarea', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_coach_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_coach_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_coach_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'coach_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_coach_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'coach_title',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'coach', __( '5. Antrenoarea', 'academia' ) ),
+				academia_field_text( 'home', 'coach_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'coach_title', __( 'Titlu (H2)', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_coaches',
 					'label'        => __( 'Antrenori', 'academia' ),
@@ -391,40 +138,11 @@ function academia_register_home_fields() {
 					'min'          => 1,
 					'instructions' => __( 'Azi e un singur card (Denisa). Gridul suportă oricâți - adaugă altul doar dacă echipa crește.', 'academia' ),
 					'sub_fields'   => array(
-						array(
-							'key'           => 'field_academia_home_coach_photo',
-							'label'         => __( 'Fotografie - înlocuire', 'academia' ),
-							'name'          => 'photo',
-							'type'          => 'image',
-							'instructions'  => __( 'Opțional pentru primul rând (rămâne fotografia aprobată a Denisei). Obligatorie pentru orice rând nou.', 'academia' ),
-							'return_format' => 'id',
-							'preview_size'  => 'medium',
-						),
-						array(
-							'key'   => 'field_academia_home_coach_photo_alt',
-							'label' => __( 'Fotografie - text alternativ', 'academia' ),
-							'name'  => 'photo_alt',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_coach_name',
-							'label' => __( 'Nume', 'academia' ),
-							'name'  => 'name',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_coach_line',
-							'label' => __( 'Linie scurtă, sub nume', 'academia' ),
-							'name'  => 'line',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_coach_bio',
-							'label' => __( 'Bio', 'academia' ),
-							'name'  => 'bio',
-							'type'  => 'textarea',
-							'rows'  => 3,
-						),
+						academia_field_image( 'home_coach', 'photo', __( 'Fotografie - înlocuire', 'academia' ), __( 'Opțional pentru primul rând (rămâne fotografia aprobată a Denisei). Obligatorie pentru orice rând nou.', 'academia' ), array( 'library' => null ) ),
+						academia_field_text( 'home_coach', 'photo_alt', __( 'Fotografie - text alternativ', 'academia' ) ),
+						academia_field_text( 'home_coach', 'name', __( 'Nume', 'academia' ) ),
+						academia_field_text( 'home_coach', 'line', __( 'Linie scurtă, sub nume', 'academia' ) ),
+						academia_field_textarea( 'home_coach', 'bio', __( 'Bio', 'academia' ), 3 ),
 						array(
 							'key'          => 'field_academia_home_coach_credentials',
 							'label'        => __( 'Repere (acreditări)', 'academia' ),
@@ -434,75 +152,20 @@ function academia_register_home_fields() {
 							'button_label' => __( 'Adaugă un reper', 'academia' ),
 							'min'          => 1,
 							'sub_fields'   => array(
-								array(
-									'key'   => 'field_academia_home_coach_credential_text',
-									'label' => __( 'Text', 'academia' ),
-									'name'  => 'text',
-									'type'  => 'text',
-								),
+								academia_field_text( 'home_coach_credential', 'text', __( 'Text', 'academia' ) ),
 							),
 						),
-						array(
-							'key'   => 'field_academia_home_coach_link_label',
-							'label' => __( 'Text link', 'academia' ),
-							'name'  => 'link_label',
-							'type'  => 'text',
-						),
-						array(
-							'key'          => 'field_academia_home_coach_link_target',
-							'label'        => __( 'Pagina spre care duce linkul', 'academia' ),
-							'name'         => 'link_target',
-							'type'         => 'select',
-							'choices'      => array(
-								'despre-denisa' => __( 'Despre Denisa', 'academia' ),
-							),
-						),
+						academia_field_text( 'home_coach', 'link_label', __( 'Text link', 'academia' ) ),
 					),
-					
 				),
 
 				/* ---------------------------------------------------------
 				 * 6. CUM FUNCȚIONEAZĂ
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_steps',
-					'label'     => __( '6. Cum funcționează', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_steps_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_steps_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_steps_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'steps_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_steps_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'steps_title',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_steps_intro',
-					'label'        => __( 'Paragraf introductiv', 'academia' ),
-					'name'         => 'steps_intro',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'steps', __( '6. Cum funcționează', 'academia' ) ),
+				academia_field_text( 'home', 'steps_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'steps_title', __( 'Titlu (H2)', 'academia' ) ),
+				academia_field_text( 'home', 'steps_intro', __( 'Paragraf introductiv', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_steps',
 					'label'        => __( 'Pași', 'academia' ),
@@ -514,71 +177,19 @@ function academia_register_home_fields() {
 					'max'          => 4,
 					'instructions' => __( 'Numărul (01, 02…) e generat automat din poziție, nu e un câmp.', 'academia' ),
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_step_title',
-							'label' => __( 'Titlu', 'academia' ),
-							'name'  => 'title',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_step_text',
-							'label' => __( 'Text', 'academia' ),
-							'name'  => 'text',
-							'type'  => 'text',
-						),
+						academia_field_text( 'home_step', 'title', __( 'Titlu', 'academia' ) ),
+						academia_field_text( 'home_step', 'text', __( 'Text', 'academia' ) ),
 					),
-					
 				),
-				array(
-					'key'          => 'field_academia_home_steps_cta',
-					'label'        => __( 'Text buton CTA', 'academia' ),
-					'name'         => 'steps_cta',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_steps_note',
-					'label'        => __( 'Text mic, lângă buton', 'academia' ),
-					'name'         => 'steps_note',
-					'type'         => 'text',
-					
-				),
+				academia_field_text( 'home', 'steps_cta', __( 'Text buton CTA', 'academia' ) ),
+				academia_field_text( 'home', 'steps_note', __( 'Text mic, lângă buton', 'academia' ) ),
 
 				/* ---------------------------------------------------------
 				 * 7. CE PRIMEȘTI + PLAN EXEMPLU
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_offer',
-					'label'     => __( '7. Ce primești + plan exemplu', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_offer_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_offer_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_offer_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'offer_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_offer_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'offer_title',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'offer', __( '7. Ce primești + plan exemplu', 'academia' ) ),
+				academia_field_text( 'home', 'offer_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'offer_title', __( 'Titlu (H2)', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_offer_items',
 					'label'        => __( 'Ce include (listă)', 'academia' ),
@@ -589,49 +200,14 @@ function academia_register_home_fields() {
 					'min'          => 4,
 					'max'          => 4,
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_offer_item_title',
-							'label' => __( 'Titlu', 'academia' ),
-							'name'  => 'title',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_offer_item_text',
-							'label' => __( 'Explicație, text mic', 'academia' ),
-							'name'  => 'text',
-							'type'  => 'text',
-						),
+						academia_field_text( 'home_offer_item', 'title', __( 'Titlu', 'academia' ) ),
+						academia_field_text( 'home_offer_item', 'text', __( 'Explicație, text mic', 'academia' ) ),
 					),
-					
 				),
-				array(
-					'key'          => 'field_academia_home_offer_cta',
-					'label'        => __( 'Text buton CTA', 'academia' ),
-					'name'         => 'offer_cta',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_plan_badge',
-					'label'        => __( 'Fișa planului - insignă', 'academia' ),
-					'name'         => 'plan_badge',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_plan_title',
-					'label'        => __( 'Fișa planului - titlu', 'academia' ),
-					'name'         => 'plan_title',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_plan_meta',
-					'label'        => __( 'Fișa planului - rândul de sub titlu', 'academia' ),
-					'name'         => 'plan_meta',
-					'type'         => 'text',
-					
-				),
+				academia_field_text( 'home', 'offer_cta', __( 'Text buton CTA', 'academia' ) ),
+				academia_field_text( 'home', 'plan_badge', __( 'Fișa planului - insignă', 'academia' ) ),
+				academia_field_text( 'home', 'plan_title', __( 'Fișa planului - titlu', 'academia' ) ),
+				academia_field_text( 'home', 'plan_meta', __( 'Fișa planului - rândul de sub titlu', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_plan_rows',
 					'label'        => __( 'Fișa planului - zilele săptămânii', 'academia' ),
@@ -643,24 +219,9 @@ function academia_register_home_fields() {
 					'max'          => 7,
 					'instructions' => __( 'Exact 7 rânduri, Luni–Duminică, în ordine. Nu adăuga sau șterge zile.', 'academia' ),
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_plan_row_day',
-							'label' => __( 'Zi', 'academia' ),
-							'name'  => 'day',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_plan_row_activity',
-							'label' => __( 'Activitate', 'academia' ),
-							'name'  => 'activity',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'field_academia_home_plan_row_duration',
-							'label' => __( 'Durată', 'academia' ),
-							'name'  => 'duration',
-							'type'  => 'text',
-						),
+						academia_field_text( 'home_plan_row', 'day', __( 'Zi', 'academia' ) ),
+						academia_field_text( 'home_plan_row', 'activity', __( 'Activitate', 'academia' ) ),
+						academia_field_text( 'home_plan_row', 'duration', __( 'Durată', 'academia' ) ),
 						array(
 							'key'          => 'field_academia_home_plan_row_rest',
 							'label'        => __( 'Zi de odihnă?', 'academia' ),
@@ -670,60 +231,16 @@ function academia_register_home_fields() {
 							'instructions' => __( 'Marchează doar ziua de odihnă - are stil vizual diferit.', 'academia' ),
 						),
 					),
-					
 				),
-				array(
-					'key'          => 'field_academia_home_plan_note',
-					'label'        => __( 'Fișa planului - notă', 'academia' ),
-					'name'         => 'plan_note',
-					'type'         => 'textarea',
-					'rows'         => 2,
-					'instructions' => __( 'DE COMPLETAT ÎNAINTE DE LANSARE: locul marcat [...] trebuie înlocuit cu un plan real, anonimizat. Nu șterge placeholderul.', 'academia' ),
-					
-				),
+				academia_field_textarea( 'home', 'plan_note', __( 'Fișa planului - notă', 'academia' ), 2, __( 'DE COMPLETAT ÎNAINTE DE LANSARE: locul marcat [...] trebuie înlocuit cu un plan real, anonimizat. Nu șterge placeholderul.', 'academia' ) ),
 
 				/* ---------------------------------------------------------
 				 * 8. POVEȘTILE ALERGĂTORILOR
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_stories',
-					'label'     => __( '8. Poveștile alergătorilor', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_stories_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_stories_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_stories_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'stories_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_stories_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'stories_title',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_stories_intro',
-					'label'        => __( 'Paragraf introductiv', 'academia' ),
-					'name'         => 'stories_intro',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'stories', __( '8. Poveștile alergătorilor', 'academia' ) ),
+				academia_field_text( 'home', 'stories_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'stories_title', __( 'Titlu (H2)', 'academia' ) ),
+				academia_field_text( 'home', 'stories_intro', __( 'Paragraf introductiv', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_stories',
 					'label'        => __( 'Mărturii', 'academia' ),
@@ -735,176 +252,35 @@ function academia_register_home_fields() {
 					'max'          => 3,
 					'instructions' => __( 'CITATE VERBATIM - sursa: academia-de-alergare/comunitate-alergatori/*.txt. Nu corecta greșeli, nu adaugă diacritice, nu scurta, nu scoate emoji. Sunt cuvintele unor oameni reali.', 'academia' ),
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_story_quote',
-							'label' => __( 'Citat (verbatim)', 'academia' ),
-							'name'  => 'quote',
-							'type'  => 'textarea',
-							'rows'  => 4,
-						),
-						array(
-							'key'   => 'field_academia_home_story_name',
-							'label' => __( 'Nume', 'academia' ),
-							'name'  => 'name',
-							'type'  => 'text',
-						),
+						academia_field_textarea( 'home_story', 'quote', __( 'Citat (verbatim)', 'academia' ), 4 ),
+						academia_field_text( 'home_story', 'name', __( 'Nume', 'academia' ) ),
 					),
-					
 				),
-				array(
-					'key'          => 'field_academia_home_stories_cta',
-					'label'        => __( 'Text buton CTA', 'academia' ),
-					'name'         => 'stories_cta',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_stories_link_label',
-					'label'        => __( 'Text link spre comunitate', 'academia' ),
-					'name'         => 'stories_link_label',
-					'type'         => 'text',
-					
-				),
+				academia_field_text( 'home', 'stories_cta', __( 'Text buton CTA', 'academia' ) ),
+				academia_field_text( 'home', 'stories_link_label', __( 'Text link spre comunitate', 'academia' ) ),
 
 				/* ---------------------------------------------------------
 				 * 9. COMUNITATEA
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_community',
-					'label'     => __( '9. Comunitatea', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_community_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_community_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_community_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'community_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_community_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'community_title',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_community_text',
-					'label'        => __( 'Paragraf', 'academia' ),
-					'name'         => 'community_text',
-					'type'         => 'textarea',
-					'rows'         => 2,
-					'instructions' => __( 'Câteva propoziții despre comunitate. Fără ieșiri de grup programate și fără WhatsApp.', 'academia' ),
-					
-				),
-				array(
-					'key'          => 'field_academia_home_community_alt',
-					'label'        => __( 'Banner - text alternativ', 'academia' ),
-					'name'         => 'community_alt',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'           => 'field_academia_home_community_photo',
-					'label'         => __( 'Banner - fotografie, înlocuire', 'academia' ),
-					'name'          => 'community_photo',
-					'type'          => 'image',
-					'instructions'  => __( 'Opțional. Las-o goală ca să rămână fotografia aprobată.', 'academia' ),
-					'return_format' => 'id',
-					'preview_size'  => 'medium',
-				),
-				array(
-					'key'          => 'field_academia_home_community_link_label',
-					'label'        => __( 'Text link spre comunitate', 'academia' ),
-					'name'         => 'community_link_label',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'community', __( '9. Comunitatea', 'academia' ) ),
+				academia_field_text( 'home', 'community_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'community_title', __( 'Titlu (H2)', 'academia' ) ),
+				academia_field_textarea( 'home', 'community_text', __( 'Paragraf', 'academia' ), 2, __( 'Câteva propoziții despre comunitate. Fără ieșiri de grup programate și fără WhatsApp.', 'academia' ) ),
+				academia_field_text( 'home', 'community_alt', __( 'Banner - text alternativ', 'academia' ) ),
+				academia_field_image( 'home', 'community_photo', __( 'Banner - fotografie, înlocuire', 'academia' ), __( 'Opțional. Las-o goală ca să rămână fotografia aprobată.', 'academia' ), array( 'library' => null ) ),
+				academia_field_text( 'home', 'community_link_label', __( 'Text link spre comunitate', 'academia' ) ),
 
 				/* ---------------------------------------------------------
 				 * 10. PREȚ ȘI GARANȚIE
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_price',
-					'label'     => __( '10. Preț și garanție', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_price_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_price_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_price_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'price_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_price_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'price_title',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_price_intro',
-					'label'        => __( 'Paragraf', 'academia' ),
-					'name'         => 'price_intro',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_price_from',
-					'label'        => __( 'Notă sub preț', 'academia' ),
-					'name'         => 'price_from',
-					'type'         => 'text',
-					'instructions' => __( 'Opțional. Ex.: *la plata în avans pe 12 luni', 'academia' ),
-				),
-				array(
-					'key'          => 'field_academia_home_price_lead',
-					'label'        => __( 'Înaintea sumei', 'academia' ),
-					'name'         => 'price_lead',
-					'type'         => 'text',
-					'instructions' => __( 'Opțional. Apare înaintea cifrei, la aceeași mărime cu unitatea. Ex.: De la', 'academia' ),
-				),
-				array(
-					'key'          => 'field_academia_home_price_amount',
-					'label'        => __( 'Preț - sumă', 'academia' ),
-					'name'         => 'price_amount',
-					'type'         => 'text',
-					'instructions' => __( 'Doar cifra afișată lângă unitate.', 'academia' ),
-					
-				),
-				array(
-					'key'          => 'field_academia_home_price_unit',
-					'label'        => __( 'Preț - unitate', 'academia' ),
-					'name'         => 'price_unit',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'price', __( '10. Preț și garanție', 'academia' ) ),
+				academia_field_text( 'home', 'price_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'price_title', __( 'Titlu (H2)', 'academia' ) ),
+				academia_field_text( 'home', 'price_intro', __( 'Paragraf', 'academia' ) ),
+				academia_field_text( 'home', 'price_from', __( 'Notă sub preț', 'academia' ), __( 'Opțional. Ex.: *la plata în avans pe 12 luni', 'academia' ) ),
+				academia_field_text( 'home', 'price_lead', __( 'Înaintea sumei', 'academia' ), __( 'Opțional. Apare înaintea cifrei, la aceeași mărime cu unitatea. Ex.: De la', 'academia' ) ),
+				academia_field_text( 'home', 'price_amount', __( 'Preț - sumă', 'academia' ), __( 'Doar cifra afișată lângă unitate.', 'academia' ) ),
+				academia_field_text( 'home', 'price_unit', __( 'Preț - unitate', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_price_items',
 					'label'        => __( 'Ce include (listă)', 'academia' ),
@@ -915,65 +291,18 @@ function academia_register_home_fields() {
 					'min'          => 3,
 					'max'          => 3,
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_price_item_text',
-							'label' => __( 'Text', 'academia' ),
-							'name'  => 'text',
-							'type'  => 'text',
-						),
+						academia_field_text( 'home_price_item', 'text', __( 'Text', 'academia' ) ),
 					),
-					
 				),
-				array(
-					'key'          => 'field_academia_home_price_cta',
-					'label'        => __( 'Text buton principal (planuri)', 'academia' ),
-					'name'         => 'price_cta',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_price_more_label',
-					'label'        => __( 'Text link alternativ (contact)', 'academia' ),
-					'name'         => 'price_more_label',
-					'type'         => 'text',
-					
-				),
+				academia_field_text( 'home', 'price_cta', __( 'Text buton principal (planuri)', 'academia' ) ),
+				academia_field_text( 'home', 'price_more_label', __( 'Text link alternativ (contact)', 'academia' ) ),
 
 				/* ---------------------------------------------------------
 				 * 11. FAQ
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_faq',
-					'label'     => __( '11. FAQ', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_faq_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_faq_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_faq_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'faq_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_faq_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'faq_title',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'faq', __( '11. FAQ', 'academia' ) ),
+				academia_field_text( 'home', 'faq_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'faq_title', __( 'Titlu (H2)', 'academia' ) ),
 				array(
 					'key'          => 'field_academia_home_faq',
 					'label'        => __( 'Întrebări și răspunsuri', 'academia' ),
@@ -985,81 +314,20 @@ function academia_register_home_fields() {
 					'max'          => 6,
 					'instructions' => __( 'Prima întrebare rămâne deschisă implicit pe pagină. Nu publica logistica primei discuții (durată, format, cine răspunde) - decizie client, 2026-12-08.', 'academia' ),
 					'sub_fields'   => array(
-						array(
-							'key'   => 'field_academia_home_faq_question',
-							'label' => __( 'Întrebare', 'academia' ),
-							'name'  => 'question',
-							'type'  => 'text',
-						),
-						array(
-							'key'          => 'field_academia_home_faq_answer',
-							'label'        => __( 'Răspuns', 'academia' ),
-							'name'         => 'answer',
-							'type'         => 'textarea',
-							'rows'         => 3,
-							'instructions' => __( 'Poți folosi "planuri-de-antrenament.html" ca text de link către pagina de planuri - e înlocuit automat cu adresa reală.', 'academia' ),
-						),
+						academia_field_text( 'home_faq', 'question', __( 'Întrebare', 'academia' ) ),
+						academia_field_textarea( 'home_faq', 'answer', __( 'Răspuns', 'academia' ), 3, __( 'Pentru un link către pagina de planuri scrie <a href="/planuri-de-antrenament/">…</a>.', 'academia' ) ),
 					),
-					
 				),
 
 				/* ---------------------------------------------------------
 				 * 12. CTA FINAL
 				 * ------------------------------------------------------- */
-				array(
-					'key'       => 'field_academia_home_tab_final',
-					'label'     => __( '12. CTA final', 'academia' ),
-					'type'      => 'tab',
-					'name'      => '',
-					'placement' => 'top',
-				),
-				array(
-					'key'           => 'field_academia_home_section_final_on',
-					'label'         => __( 'Afișează secțiunea', 'academia' ),
-					'name'          => 'section_final_on',
-					'type'          => 'true_false',
-					'instructions'  => __( 'Oprit = secțiunea nu apare pe site. Textele rămân salvate.', 'academia' ),
-					'ui'            => 1,
-					'ui_on_text'    => __( 'Publicată', 'academia' ),
-					'ui_off_text'   => __( 'Ascunsă', 'academia' ),
-					'default_value' => 1,
-				),
-				array(
-					'key'          => 'field_academia_home_final_label',
-					'label'        => __( 'Etichetă secțiune', 'academia' ),
-					'name'         => 'final_label',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_final_title',
-					'label'        => __( 'Titlu (H2)', 'academia' ),
-					'name'         => 'final_title',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_final_lead',
-					'label'        => __( 'Text sub titlu', 'academia' ),
-					'name'         => 'final_lead',
-					'type'         => 'textarea',
-					'rows'         => 2,
-					
-				),
-				array(
-					'key'          => 'field_academia_home_final_cta',
-					'label'        => __( 'Text buton CTA', 'academia' ),
-					'name'         => 'final_cta',
-					'type'         => 'text',
-					
-				),
-				array(
-					'key'          => 'field_academia_home_final_hand',
-					'label'        => __( 'Notă de mână, lângă buton', 'academia' ),
-					'name'         => 'final_hand',
-					'type'         => 'text',
-					
-				),
+				...academia_field_section( 'home', 'final', __( '12. CTA final', 'academia' ) ),
+				academia_field_text( 'home', 'final_label', __( 'Etichetă secțiune', 'academia' ) ),
+				academia_field_text( 'home', 'final_title', __( 'Titlu (H2)', 'academia' ) ),
+				academia_field_textarea( 'home', 'final_lead', __( 'Text sub titlu', 'academia' ), 2 ),
+				academia_field_text( 'home', 'final_cta', __( 'Text buton CTA', 'academia' ) ),
+				academia_field_text( 'home', 'final_hand', __( 'Notă de mână, lângă buton', 'academia' ) ),
 			),
 		)
 	);

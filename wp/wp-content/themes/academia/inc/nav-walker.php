@@ -1,6 +1,6 @@
 <?php
 /**
- * Walker-ul de meniu care reproduce exact markup-ul din assets/_header.html.
+ * Walker-ul meniului principal, cu markup-ul pe care îl cere main.js.
  *
  * Contractul pe care se agață main.js (dacă se abate, nav-ul mobil și dropdown-ul
  * nu mai fac nimic, FĂRĂ eroare în consolă):
@@ -155,28 +155,57 @@ class Academia_Nav_Walker extends Walker_Nav_Menu {
 }
 
 /**
- * Meniul de subsol: o listă plată de <a>, fără <ul>, exact ca în
- * assets/_footer.html.
+ * Un meniu de subsol: linkuri plate, fără clasele WordPress. Fără `$wrap`,
+ * linkurile stau într-un <nav> etichetat cu numele meniului; cu `$wrap`
+ * (ex. '<li>%s</li>'), fiecare link e învelit și containerul e al șablonului.
  *
+ * @param string $location Locația de meniu.
+ * @param string $wrap     Format sprintf pentru fiecare link.
  * @return void
  */
-function academia_footer_nav() {
-	$items = wp_get_nav_menu_items( academia_menu_id( 'footer' ) );
+function academia_footer_nav( $location, $wrap = '' ) {
+	$items = wp_get_nav_menu_items( academia_menu_id( $location ) );
 
 	if ( empty( $items ) ) {
 		return;
 	}
 
 	$current = ( is_404() || is_search() ) ? 0 : get_queried_object_id();
+	$links   = '';
 
 	foreach ( $items as $item ) {
-		printf(
+		$link = sprintf(
 			'<a href="%s"%s>%s</a>',
 			esc_url( $item->url ),
 			(int) $item->object_id === (int) $current ? ' aria-current="page"' : '',
 			esc_html( $item->title )
 		);
+
+		$links .= $wrap ? sprintf( $wrap, $link ) : $link;
 	}
+
+	if ( $wrap ) {
+		echo $links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		return;
+	}
+
+	printf(
+		'<nav class="site-footer__nav" aria-label="%s">%s</nav>',
+		esc_attr( academia_menu_name( $location ) ),
+		$links // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	);
+}
+
+/**
+ * Numele meniului atribuit unei locații (folosit ca aria-label).
+ *
+ * @param string $location Locația de meniu.
+ * @return string
+ */
+function academia_menu_name( $location ) {
+	$menu = wp_get_nav_menu_object( academia_menu_id( $location ) );
+
+	return $menu ? $menu->name : '';
 }
 
 /**

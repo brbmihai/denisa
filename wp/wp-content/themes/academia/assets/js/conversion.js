@@ -2,7 +2,6 @@
    Load with <script src="js/conversion.js" defer></script>.
    - Forms [data-form]: validare în browser, preselectare și feedback la trimitere
    - FAQ [data-faq][data-single]: only one <details> open at a time
-   - Cookie banner [data-cookie]: choice in localStorage ("cookie-consent"), event "cookie-consent"
    - Sticky mobile CTA [data-sticky-cta]: show after scroll, hide near footer
    Integrarea poate seta detail.submit la o funcție care întoarce o promisiune. */
 (function () {
@@ -23,9 +22,6 @@
 
   function qs(s, r) { return (r || document).querySelector(s); }
   function qsa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function store(op, key, val) {
-    try { return op === 'get' ? window.localStorage.getItem(key) : op === 'set' ? window.localStorage.setItem(key, val) : window.localStorage.removeItem(key); } catch (e) { return null; }
-  }
 
   /* ------------------------------------------------------------------ FORMS */
   function digits(s) { return (s.match(/\d/g) || []).length; }
@@ -36,7 +32,6 @@
     qsa('input, select, textarea, fieldset[data-group]', form).forEach(function (el) {
       if (el.type === 'hidden' || el.type === 'submit' || el.disabled) return;
       if (el.tagName === 'INPUT' && el.type === 'radio') return; // handled via group
-      if (el.tagName === 'INPUT' && el.type === 'radio') return;
       var key = el.name || el.id || ('u' + (uid++));
       if (el.tagName === 'FIELDSET') { out.push(el); return; }
       if (seen[key]) return; seen[key] = 1; out.push(el);
@@ -46,7 +41,7 @@
 
   function fieldOf(el) { return el.closest('.field') || el.parentNode; }
 
-  function message(el, form) {
+  function message(el) {
     var d = el.dataset, v;
     if (el.tagName === 'FIELDSET') {
       var radios = qsa('input[type="radio"]', el);
@@ -58,14 +53,7 @@
     if (type === 'checkbox') {
       return el.required && !el.checked ? (d.msgRequired || (el.closest('.choice--consent') ? RO.consent : RO.required)) : '';
     }
-    var required = el.required;
-    if (!required && d.requiredIf) { // data-required-if="contact=telefon,whatsapp"
-      var parts = d.requiredIf.split('='), other = form.elements[parts[0]];
-      var cur = other && (other.value !== undefined ? other.value : '');
-      if (other && other.length) { cur = ''; qsa('input[name="' + parts[0] + '"]', form).forEach(function (r) { if (r.checked) cur = r.value; }); }
-      required = parts[1].split(',').indexOf(cur) !== -1;
-    }
-    if (required && !val) return d.msgRequired || (el.tagName === 'SELECT' ? RO.select : RO.required);
+    if (el.required && !val) return d.msgRequired || (el.tagName === 'SELECT' ? RO.select : RO.required);
     if (!val) return '';
     if (type === 'email') {
       v = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
@@ -99,11 +87,11 @@
       if (ids.length) t.setAttribute('aria-describedby', ids.join(' ')); else t.removeAttribute('aria-describedby');
     });
     f.classList.toggle('is-invalid', !!msg);
-    f.classList.toggle('is-valid', !msg && !isGroup && el.type !== 'checkbox' && !!(el.value || '').trim() && (el.required || el.dataset.requiredIf !== undefined || el.type === 'email' || el.type === 'tel'));
+    f.classList.toggle('is-valid', !msg && !isGroup && el.type !== 'checkbox' && !!(el.value || '').trim() && (el.required || el.type === 'email' || el.type === 'tel'));
     err.textContent = msg; err.hidden = !msg;
   }
 
-  function validateOne(el, form) { var m = message(el, form); setState(el, m, form); return !m; }
+  function validateOne(el, form) { var m = message(el); setState(el, m, form); return !m; }
 
   function focusTarget(el) { return el.tagName === 'FIELDSET' ? (qs('input:checked', el) || qs('input', el)) : el; }
 
@@ -153,8 +141,6 @@
       var t = e.target;
       if (t.type === 'radio') {
         var g = t.closest('fieldset[data-group]'); if (g && g.getAttribute('aria-invalid') === 'true') validateOne(g, form);
-        // contact preference can make phone mandatory
-        var dep = qs('[data-required-if]', form); if (dep && touched) validateOne(dep, form);
       } else if (t.matches('select, input[type="checkbox"]') && (touched || t.dataset.dirty)) validateOne(t, form);
     });
 
@@ -248,39 +234,6 @@
     });
   }
 
-  /* ----------------------------------------------------------------- COOKIES */
-  var CK = 'cookie-consent';
-  function readConsent() { var r = store('get', CK); try { return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-  function saveConsent(banner, analytics, marketing) {
-    var c = { v: 1, necessary: true, analytics: !!analytics, marketing: !!marketing, ts: new Date().toISOString() };
-    store('set', CK, JSON.stringify(c));
-    banner.hidden = true;
-    document.documentElement.style.removeProperty('--cookie-open');
-    document.dispatchEvent(new CustomEvent('cookie-consent', { detail: c }));
-  }
-  function initCookie(banner) {
-    var settings = qs('.cookie__settings', banner), toggle = qs('[data-cookie-settings]', banner);
-    var an = qs('[name="cookie-analytics"]', banner), mk = qs('[name="cookie-marketing"]', banner);
-    function openSettings(open) {
-      if (!settings || !toggle) return;
-      settings.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? 'Salvează alegerile' : 'Setări';
-      toggle.dataset.mode = open ? 'save' : 'open';
-    }
-    function show() { banner.hidden = false; openSettings(false); }
-    qsa('[data-cookie-accept]', banner).forEach(function (b) { b.addEventListener('click', function () { saveConsent(banner, true, true); }); });
-    qsa('[data-cookie-refuse]', banner).forEach(function (b) { b.addEventListener('click', function () { saveConsent(banner, false, false); }); });
-    if (toggle) toggle.addEventListener('click', function () {
-      if (toggle.dataset.mode === 'save') saveConsent(banner, an && an.checked, mk && mk.checked);
-      else { openSettings(true); if (an) an.focus(); }
-    });
-    banner.addEventListener('keydown', function (e) { if (e.key === 'Escape' && settings && !settings.hidden) { openSettings(false); toggle.focus(); } });
-    // reopen from anywhere: <button data-cookie-open>
-    qsa('[data-cookie-open]').forEach(function (b) { b.addEventListener('click', function () { show(); var f = qs('button', banner); if (f) f.focus(); }); });
-    qsa('[data-cookie-reset]').forEach(function (b) { b.addEventListener('click', function () { store('remove', CK); show(); }); });
-    if (banner.getAttribute('data-cookie-auto') !== 'false' && !readConsent()) show();
-  }
-
   /* -------------------------------------------------------------- STICKY CTA */
   function initSticky(bar) {
     bar.setAttribute('data-enhanced', '');
@@ -305,7 +258,6 @@
   function init() {
     qsa('form[data-form]').forEach(initForm);
     qsa('[data-faq]').forEach(initFaq);
-    qsa('[data-cookie]').forEach(initCookie);
     qsa('[data-sticky-cta]').forEach(initSticky);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

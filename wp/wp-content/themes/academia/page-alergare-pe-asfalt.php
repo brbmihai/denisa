@@ -147,27 +147,7 @@ foreach ( academia_rows('examples') as $academia_example ) {
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
 <!-- 6. FAQ -->
-<section class="section bg-paper-alt torn-top" id="faq" aria-labelledby="faq-h">
-  <div class="container">
-    <div class="section__head">
-      <p class="section-label"><?php academia_text('faq_label'); ?></p>
-      <h2 id="faq-h"><?php academia_text('faq_title'); ?></h2>
-    </div>
-    <div class="faq" data-faq data-single>
-      <?php foreach ( academia_rows('faq') as $academia_j => $academia_qa ) : ?>
-      <details class="faq__item"<?php echo 0 === $academia_j ? ' open' : ''; ?>><summary class="faq__q"><?php echo esc_html( $academia_qa['question'] ?? '' ); ?></summary><div class="faq__a"><p><?php echo wp_kses( $academia_qa['answer'] ?? '', array(
-        'span' => array( 'class' => array() ),
-        'a'    => array(
-          'href'   => array(),
-          'rel'    => array(),
-          'target' => array(),
-          'class'  => array(),
-        ),
-      ) ); ?></p></div></details>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
+<?php get_template_part( 'template-parts/faq' ); ?>
 <?php endif; ?>
 
 <?php if ( academia_field( 'plans_intro' ) ) : ?>
@@ -184,17 +164,7 @@ foreach ( academia_rows('examples') as $academia_example ) {
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
 <!-- 7. CTA FINAL -->
-<section class="cta-band bg-coal torn-top" aria-labelledby="final-h">
-  <div class="container cta-band__inner">
-    <div>
-      <p class="section-label"><?php academia_text('final_label'); ?></p>
-      <h2 id="final-h"><?php academia_text('final_title'); ?></h2>
-    </div>
-    <div class="cta-band__actions">
-      <a class="btn btn--primary btn--arrow" href="<?php echo esc_url( academia_page_url( 'contact', array( 'drum' => 'obiectiv' ) ) ); ?>"><span class="btn__label"><?php academia_text('final_cta'); ?></span><?php academia_icon( 'arrow-long' ); ?></a>
-    </div>
-  </div>
-</section>
+<?php get_template_part( 'template-parts/cta-band', null, array( 'drum' => 'obiectiv' ) ); ?>
 <?php endif; ?>
 
 <?php

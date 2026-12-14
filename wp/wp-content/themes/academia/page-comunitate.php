@@ -2,24 +2,20 @@
 /**
  * Comunitate.
  *
- * Portat verbatim din site-nou/htdocs/comunitate.html. header.php și footer.php
- * deschid/închid deja <main id="main">; acest șablon conține doar secțiunile,
- * copii direcți ai lui <main> (cerință reveal.js) - cu o singură excepție
- * documentată: separatorul (`.c-sep`) e un `<div>`, nu un `<section>`, pentru
- * că a înlocuit tab-urile de filtrare prin decizia clientului (vezi comentariul
- * de mai jos) și nu are nevoie de animația de reveal.
+ * Textele vin din câmpurile din inc/fields/comunitate.php. header.php deschide
+ * <main id="main">, footer.php îl închide; secțiunile sunt copii direcți ai
+ * lui <main>, cum cere reveal.js.
  *
- * Cele 9 panouri de poveste (`.story`) stau ca frați DUPĂ `<section class="c-stories">`,
- * nu în interiorul ei - exact ca în static - pentru ca `position: fixed` din
- * comunitate.css să le scoată din flux fără să afecteze reveal.js, care nu le
- * vede pentru că nu sunt `section`.
+ * Excepții: separatorul `.c-sep` e un <div>, nu o secțiune, și nu are nevoie de
+ * reveal. Cele 9 panouri de poveste (`.story`) stau ca frați DUPĂ
+ * `<section class="c-stories">`, ca `position: fixed` din comunitate.css să le
+ * scoată din flux fără să afecteze reveal.js.
  *
- * Cardurile `.member` păstrează `style="--x:…%;--y:…%"` inline: e singura
- * excepție documentată din WP-CONTRACT.md §7.6. Harta de traseu presupune
- * exact 9 carduri, de aceea repeaterul `members` e blocat la min/max 9.
+ * Cardurile `.member` păstrează `style="--x:…%;--y:…%"` inline: harta de traseu
+ * presupune exact 9 carduri, de aceea repeaterul `members` e blocat la 9.
  *
- * Citatele celor 9 membri sunt VERBATIM - sursa e
- * academia-de-alergare/comunitate-alergatori/*.txt (PAGE-CONTRACT.md §5).
+ * Citatele celor 9 membri sunt verbatim, din
+ * academia-de-alergare/comunitate-alergatori/*.txt.
  *
  * @package academia
  */

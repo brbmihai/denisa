@@ -2,34 +2,14 @@
 /**
  * Helperii folosiți de toate șabloanele.
  *
- * Conținutul editabil vine din baza de date (SCF). După `wp academia seed`,
- * nu mai există text de rezervă în șabloane. Câmpul gol salvat în admin
- * rămâne gol la randare.
+ * Conținutul editabil vine din baza de date (SCF); șabloanele nu au text de
+ * rezervă. Câmpul gol salvat în admin rămâne gol la randare.
  *
  * @package academia
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
-}
-
-/**
- * Câmpul a fost salvat cel puțin o dată în SCF (inclusiv gol, la salvare).
- *
- * @param string       $name    Numele câmpului.
- * @param int|string|null $post_id Postarea, ID opțiuni sau null = curentă.
- * @return bool
- */
-function academia_field_is_saved( $name, $post_id = null ) {
-	if ( ! function_exists( 'acf_get_reference' ) ) {
-		return false;
-	}
-
-	if ( null === $post_id ) {
-		$post_id = get_the_ID();
-	}
-
-	return (bool) acf_get_reference( $name, $post_id );
 }
 
 /**
@@ -57,24 +37,6 @@ function academia_field( $name, $post_id = null ) {
  */
 function academia_global_field( $name ) {
 	return academia_field( $name, academia_options_id() );
-}
-
-/**
- * Telefon afișat și link de apelare (Date generale), cu fallback.
- *
- * @return string
- */
-function academia_phone_display() {
-	$phone = academia_global_field( 'phone' );
-	return ( is_string( $phone ) && '' !== $phone ) ? $phone : '0762 605 372';
-}
-
-/**
- * @return string
- */
-function academia_phone_tel_href() {
-	$href = academia_global_field( 'phone_href' );
-	return ( is_string( $href ) && '' !== $href ) ? $href : '+40762605372';
 }
 
 /**
@@ -148,9 +110,8 @@ function academia_rich( $name, $post_id = null ) {
 }
 
 /**
- * URL-ul unei pagini după slug. Înlocuiește legăturile relative din static
- * (`contact.html` → `/contact/`), inclusiv parametrii de query pe care îi
- * citesc conversion.js și contact.js.
+ * URL-ul unei pagini după slug, cu parametrii de query pe care îi citesc
+ * conversion.js și contact.js.
  *
  * @param string $slug  Slug-ul paginii, sau 'home' pentru prima pagină.
  * @param array  $query Parametri de query (drum, plan).
@@ -204,9 +165,9 @@ function academia_community_member( $name ) {
 /**
  * URL-ul unui asset de temă (fotografie de brand, SVG decorativ).
  *
- * Fotografiile de brand (160 de derivate) rămân assets de temă, nu intră în
- * biblioteca media: sunt fixe, iar `srcset`-ul lor e scris de mână în șabloane
- * ca să fie byte-identic cu staticul. Doar media de jurnal trece prin WordPress.
+ * Fotografiile de brand rămân assets de temă, decupate pe cutia în care apar,
+ * cu `srcset`-ul scris în șabloane. Fiecare are un câmp de înlocuire în admin.
+ * Doar media de jurnal trece integral prin WordPress.
  *
  * @param string $path Calea relativă la assets/, ex. 'img/hero-home-1200.jpg'.
  * @return string
@@ -246,8 +207,7 @@ function academia_attachment_id( $value ) {
 }
 
 /**
- * Un `<picture>` cu WebP + fallback JPG și srcset la 800/1200/1600, exact în
- * forma din static.
+ * Un `<picture>` cu WebP + fallback JPG și srcset pe lățimile date.
  *
  * @param array $args {
  *     @type string $slug          Baza numelui, ex. 'hero-home'. Obligatoriu.
@@ -411,9 +371,9 @@ function academia_img( $file, $alt = '', array $attrs = array(), $override = nul
 }
 
 /**
- * O iconiță inline din setul staticului.
+ * O iconiță inline din setul temei.
  *
- * Staticul scrie SVG-urile inline, nu prin <use>, pentru că `currentColor` și
+ * SVG-urile sunt inline, nu prin <use>, pentru că `currentColor` și
  * dimensiunile vin din CSS. Le ținem într-un tabel ca să nu se abată niciun
  * șablon de la forma exactă.
  *

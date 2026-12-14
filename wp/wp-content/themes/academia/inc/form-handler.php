@@ -43,41 +43,26 @@ add_action( 'init', 'academia_register_lead_cpt' );
 const ACADEMIA_DISCUSSION_ACTION = 'academia_discussion';
 
 /**
- * Turnstile e activ doar când ambele chei sunt setate în Date generale.
+ * Cheile Turnstile din Date generale. Verificarea e activă doar când sunt
+ * completate amândouă; altfel ambele sunt ''.
+ *
+ * @return array{site: string, secret: string}
  */
-function academia_turnstile_enabled() {
-	$opt  = academia_options_id();
-	$site = academia_field( 'turnstile_site_key', $opt );
-	$secret = academia_field( 'turnstile_secret_key', $opt );
+function academia_turnstile_keys() {
+	$site   = trim( (string) academia_global_field( 'turnstile_site_key' ) );
+	$secret = trim( (string) academia_global_field( 'turnstile_secret_key' ) );
 
-	return is_string( $site ) && '' !== trim( $site )
-		&& is_string( $secret ) && '' !== trim( $secret );
-}
-
-/**
- * @return string
- */
-function academia_turnstile_site_key() {
-	if ( ! academia_turnstile_enabled() ) {
-		return '';
+	if ( '' === $site || '' === $secret ) {
+		return array(
+			'site'   => '',
+			'secret' => '',
+		);
 	}
 
-	$key = academia_field( 'turnstile_site_key', academia_options_id() );
-
-	return is_string( $key ) ? trim( $key ) : '';
-}
-
-/**
- * @return string
- */
-function academia_turnstile_secret_key() {
-	if ( ! academia_turnstile_enabled() ) {
-		return '';
-	}
-
-	$key = academia_field( 'turnstile_secret_key', academia_options_id() );
-
-	return is_string( $key ) ? trim( $key ) : '';
+	return array(
+		'site'   => $site,
+		'secret' => $secret,
+	);
 }
 
 /**
@@ -87,7 +72,9 @@ function academia_turnstile_secret_key() {
  * @return bool
  */
 function academia_turnstile_verify_token( $token ) {
-	if ( ! academia_turnstile_enabled() ) {
+	$secret = academia_turnstile_keys()['secret'];
+
+	if ( '' === $secret ) {
 		return true;
 	}
 
@@ -102,7 +89,7 @@ function academia_turnstile_verify_token( $token ) {
 		array(
 			'timeout' => 12,
 			'body'    => array(
-				'secret'   => academia_turnstile_secret_key(),
+				'secret'   => $secret,
 				'response' => $token,
 			),
 		)
@@ -127,6 +114,8 @@ function academia_turnstile_verify_token( $token ) {
 function academia_discussion_nocache_contact() {
 	if ( is_page( 'contact' ) ) {
 		nocache_headers();
+		// LiteSpeed Cache ignoră antetele de mai sus; fără asta ar servi un nonce expirat.
+		do_action( 'litespeed_control_set_nocache', 'contact form nonce' );
 	}
 }
 add_action( 'template_redirect', 'academia_discussion_nocache_contact' );

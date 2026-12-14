@@ -2,9 +2,9 @@
 /**
  * Trail și ultra.
  *
- * Portat verbatim din site-nou/htdocs/trail-si-ultra.html. header.php și
- * footer.php deschid/închid deja <main id="main">; acest șablon conține doar
- * secțiunile, copii direcți ai lui <main> (cerință reveal.js).
+ * Textele vin din câmpurile din inc/fields/trail.php. header.php deschide
+ * <main id="main">, footer.php îl închide; secțiunile sunt copii direcți ai
+ * lui <main>, cum cere reveal.js.
  *
  * @package academia
  */
@@ -85,7 +85,7 @@ get_header();
 					'sizes'     => '(min-width: 64em) 400px, (min-width: 40em) 42vw, 80vw',
 					'width'     => 800,
 					'height'    => 600,
-					'widths'    => array( 400, 480, 600, 640, 800 ),
+					'widths'    => array( 400, 640, 800 ),
 					'src_width' => 640,
 					'override'  => academia_field('demands_photo_1'),
 				)
@@ -101,7 +101,7 @@ get_header();
 					'sizes'     => '(min-width: 64em) 400px, (min-width: 40em) 42vw, 80vw',
 					'width'     => 800,
 					'height'    => 600,
-					'widths'    => array( 400, 480, 600, 640, 800 ),
+					'widths'    => array( 400, 640, 800 ),
 					'src_width' => 640,
 					'override'  => academia_field('demands_photo_2'),
 				)
@@ -167,21 +167,7 @@ get_header();
         <p><?php echo esc_html( $paragraph['text'] ); ?></p>
         <?php endforeach; ?>
       </blockquote>
-    <figcaption class="quote-card__cite"><?php
-		academia_picture(
-			array(
-				'slug'      => 'comunitate-laurentiu',
-				'alt'       => academia_field('story_avatar_alt'),
-				'sizes'     => '72px',
-				'width'     => 128,
-				'height'    => 128,
-				'class'     => 'quote-card__avatar',
-				'widths'    => array( 96, 128 ),
-				'src_width' => 128,
-				'override'  => academia_field('story_avatar_img'),
-			)
-		);
-	?><span class="quote-card__who"><span class="quote-card__name"><?php academia_text('story_name'); ?></span><span class="quote-card__caption"><?php academia_text('story_caption'); ?></span></span></figcaption>
+    <?php get_template_part( 'template-parts/quote-cite', null, array( 'slug' => 'comunitate-laurentiu' ) ); ?>
     </figure>
   </div>
 </section>
@@ -189,37 +175,21 @@ get_header();
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
 <!-- 6. FAQ -->
-<section class="trail-faq bg-paper-alt torn-top section" id="faq" aria-labelledby="faq-h">
-  <div class="container">
-    <div class="section__head">
-      <p class="section-label"><?php academia_text('faq_label'); ?></p>
-      <h2 id="faq-h"><?php academia_text('faq_title'); ?></h2>
-    </div>
-    <div class="faq" data-faq data-single>
-      <?php
-		foreach ( academia_rows('faq') as $i => $item
-		) :
-		?>
-      <details class="faq__item"<?php echo 0 === $i ? ' open' : ''; ?>><summary class="faq__q"><?php echo esc_html( $item['question'] ); ?></summary><div class="faq__a"><p><?php echo wp_kses( $item['answer'], array( 'span' => array( 'class' => array() ) ) ); ?></p></div></details>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
+<?php get_template_part( 'template-parts/faq', null, array( 'section_class' => 'trail-faq bg-paper-alt torn-top section' ) ); ?>
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
 <!-- 7. CTA FINAL -->
-<section class="cta-band bg-dark torn-top" aria-labelledby="final-h">
-  <div class="container cta-band__inner">
-    <div>
-      <p class="section-label"><?php academia_text('final_label'); ?></p>
-      <h2 id="final-h"><?php academia_text('final_title'); ?></h2>
-    </div>
-    <div class="cta-band__actions">
-      <a class="btn btn--primary btn--arrow" href="<?php echo esc_url( academia_page_url( 'contact', array( 'drum' => 'trail' ) ) ); ?>"><span class="btn__label"><?php academia_text('final_cta'); ?></span><?php academia_icon( 'arrow-long' ); ?></a>
-    </div>
-  </div>
-</section>
+<?php
+get_template_part(
+	'template-parts/cta-band',
+	null,
+	array(
+		'drum' => 'trail',
+		'bg'   => 'bg-dark',
+	)
+);
+?>
 <?php endif; ?>
 
 <?php

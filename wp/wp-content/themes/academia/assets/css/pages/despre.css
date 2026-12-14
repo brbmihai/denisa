@@ -26,7 +26,6 @@
 .about-return__photo { margin: 0; }
 .about-return__photo img { width: 100%; height: auto; border-radius: var(--radius-photo); display: block; aspect-ratio: 4 / 5; object-fit: cover; }
 .about-return__inner > :first-child { margin-top: 0; }
-.about-return__inner h2 { color: var(--text-on-dark); }
 .about-return__quote { position: relative; margin-block: var(--space-3); padding-left: var(--space-6); border-left: 2px solid var(--accent); }
 .about-return__quote p { font-family: var(--font-display); font-size: var(--fs-quote); line-height: 1.45; color: var(--text-on-dark); }
 .about-return__quote { --quote-mark-color: var(--accent); } /* ghilimelele: base.css §14 */

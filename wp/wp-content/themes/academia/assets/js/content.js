@@ -1,94 +1,13 @@
 /* Content components - progressive enhancement. Load with <script src="js/content.js" defer>.
-   Without JS: tabs show every panel, slider is a scrollable snap row, filter chips stay hidden
-   (all articles visible), gallery links open the image, counters show their final value. */
+   Without JS: filter chips stay hidden (all articles visible), gallery links open the image. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ICON = {
     prev: '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
     next: '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>'
   };
-
-  /* ---------- Tabs: .event-tabs (role=tablist / tab / tabpanel) ---------- */
-  $$('[data-tabs]').forEach(function (root, n) {
-    var list = $('[role="tablist"]', root);
-    var tabs = $$('[role="tab"]', list);
-    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    if (!list || !tabs.length) return;
-    function select(i, focus) {
-      tabs.forEach(function (t, j) {
-        var on = i === j;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        if (panels[j]) panels[j].hidden = !on;
-      });
-      if (focus) tabs[i].focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(i); });
-      t.addEventListener('keydown', function (e) {
-        var k = e.key, j = null;
-        if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % tabs.length;
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + tabs.length) % tabs.length;
-        else if (k === 'Home') j = 0;
-        else if (k === 'End') j = tabs.length - 1;
-        if (j !== null) { e.preventDefault(); select(j, true); }
-      });
-    });
-    var start = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
-    select(start < 0 ? 0 : start);
-  });
-
-  /* ---------- Slider: .t-slider (scroll-snap row + buttons + live status) ---------- */
-  $$('.t-slider').forEach(function (root) {
-    var vp = $('.t-slider__viewport', root);
-    var slides = $$('.t-slider__slide', root);
-    var controls = $('.t-slider__controls', root);
-    if (!vp || slides.length < 2 || !controls) return;
-    var prev = $('[data-prev]', controls), next = $('[data-next]', controls), status = $('.t-slider__status', controls);
-    var dotsBox = $('.t-slider__dots', controls);
-    var dots = [];
-    controls.hidden = false;
-    slides.forEach(function (s, i) {
-      s.setAttribute('role', 'group');
-      s.setAttribute('aria-roledescription', 'slide');
-      s.setAttribute('aria-label', (i + 1) + ' din ' + slides.length);
-      if (dotsBox) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 't-slider__dot';
-        b.setAttribute('aria-label', 'Mergi la mărturia ' + (i + 1));
-        b.addEventListener('click', function () { go(i); });
-        dotsBox.appendChild(b); dots.push(b);
-      }
-    });
-    var current = 0;
-    function go(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      vp.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-    }
-    function update() {
-      var x = vp.scrollLeft, best = 0, d = Infinity;
-      slides.forEach(function (s, i) { var dd = Math.abs(s.offsetLeft - slides[0].offsetLeft - x); if (dd < d) { d = dd; best = i; } });
-      if (vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4) best = slides.length - 1;
-      current = best;
-      if (status) status.textContent = 'Mărturia ' + (best + 1) + ' din ' + slides.length;
-      if (prev) prev.disabled = best === 0;
-      if (next) next.disabled = best === slides.length - 1;
-      dots.forEach(function (b, i) { if (i === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    }
-    var raf;
-    vp.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener('resize', update);
-    if (prev) prev.addEventListener('click', function () { go(current - 1); });
-    if (next) next.addEventListener('click', function () { go(current + 1); });
-    vp.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
-    });
-    update();
-  });
 
   /* ---------- Journal filter: [data-filter] chips + [data-filter-target] grid ---------- */
   $$('[data-filter]').forEach(function (root) {
@@ -113,29 +32,6 @@
     chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.getAttribute('data-cat')); }); });
     apply('toate');
   });
-
-  /* ---------- Counters: [data-count] ---------- */
-  var counters = $$('[data-count]');
-  function fmt(n) { return n.toLocaleString('ro-RO'); }
-  function run(el) {
-    var end = parseFloat(el.getAttribute('data-count')), pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
-    if (isNaN(end)) return;
-    if (reduce) { el.textContent = pre + fmt(end) + suf; return; }
-    var t0 = null, dur = 1400;
-    function tick(t) {
-      if (t0 === null) t0 = t;
-      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + fmt(Math.round(end * e)) + suf;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  if (counters.length && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
-    }, { threshold: .4 });
-    counters.forEach(function (c) { io.observe(c); });
-  }
 
   /* ---------- Share: copy link ---------- */
   $$('[data-copy-link]').forEach(function (b) {

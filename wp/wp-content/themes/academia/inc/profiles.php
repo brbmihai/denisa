@@ -2,10 +2,8 @@
 /**
  * Profilul fiecărei pagini: clasa de pe <body>, straturile de CSS și scripturile.
  *
- * Ordinea din tabelul de mai jos reproduce exact ordinea din <head>-ul fișierelor
- * statice. Nu o schimba fără să compari din nou cu site-nou/htdocs - paritatea
- * vizuală depinde de ea (cascada CSS) și animațiile depind de `reveal.js` care
- * trebuie să ruleze NEDEFERIT, în <head>, înaintea randării.
+ * Ordinea componentelor e o cascadă CSS reală; nu o schimba fără să verifici
+ * paginile afectate. `reveal.js` e global și se încarcă separat (inc/enqueue.php).
  *
  * @package academia
  */
@@ -21,7 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - `page_css`    fișierul din assets/css/pages/ (fără extensie), sau null
  * - `components`  componentele din assets/css/components/, în ordine
  * - `js`          scripturile din assets/js/, în ordine, fără `reveal` (global)
- * - `source`      fișierul static corespondent, pentru verificarea de paritate
  * - `hero`        secțiunea SCF a hero-ului întunecat de sub header (cheia din
  *                 academia_section_on()), `true` dacă e mereu acolo, sau null
  *                 dacă pagina începe pe hârtie; vezi academia_header_is_light()
@@ -40,40 +37,35 @@ function academia_page_profiles() {
 			'body_class' => 'page-home',
 			'page_css'   => 'home',
 			'components' => array( 'conversion', 'content' ),
-			'js'         => array( 'main', 'conversion', 'content' ),
-			'source'     => 'index.html',
+			'js'         => array( 'main', 'conversion' ),
 			'hero'       => 'hero',
 		),
 		'planuri-de-antrenament' => array(
 			'body_class' => 'page-planuri',
 			'page_css'   => 'planuri',
 			'components' => array( 'conversion', 'content' ),
-			'js'         => array( 'main', 'conversion', 'content' ),
-			'source'     => 'planuri-de-antrenament.html',
+			'js'         => array( 'main', 'conversion' ),
 			'hero'       => 'hero',
 		),
 		'alergare-pentru-incepatori' => array(
 			'body_class' => 'page-incepatori',
 			'page_css'   => 'incepatori',
 			'components' => array( 'conversion', 'content' ),
-			'js'         => array( 'main', 'conversion', 'content' ),
-			'source'     => 'alergare-pentru-incepatori.html',
+			'js'         => array( 'main', 'conversion' ),
 			'hero'       => 'hero',
 		),
 		'trail-si-ultra' => array(
 			'body_class' => 'page-trail',
 			'page_css'   => 'trail',
 			'components' => array( 'conversion', 'content' ),
-			'js'         => array( 'main', 'conversion', 'content' ),
-			'source'     => 'trail-si-ultra.html',
+			'js'         => array( 'main', 'conversion' ),
 			'hero'       => 'hero',
 		),
 		'alergare-pe-asfalt' => array(
 			'body_class' => 'page-asfalt',
 			'page_css'   => 'asfalt',
 			'components' => array( 'conversion', 'content' ),
-			'js'         => array( 'main', 'conversion', 'content' ),
-			'source'     => null,
+			'js'         => array( 'main', 'conversion' ),
 			'hero'       => 'hero',
 		),
 		'comunitate' => array(
@@ -81,7 +73,6 @@ function academia_page_profiles() {
 			'page_css'   => 'comunitate',
 			'components' => array( 'content' ),
 			'js'         => array( 'main', 'comunitate' ),
-			'source'     => 'comunitate.html',
 			'hero'       => 'hero',
 		),
 		'despre-denisa' => array(
@@ -89,7 +80,6 @@ function academia_page_profiles() {
 			'page_css'   => 'despre',
 			'components' => array(),
 			'js'         => array( 'main' ),
-			'source'     => 'despre-denisa.html',
 			'hero'       => 'hero',
 		),
 		'sponsori' => array(
@@ -97,31 +87,27 @@ function academia_page_profiles() {
 			'page_css'   => 'sponsori',
 			'components' => array(),
 			'js'         => array( 'main' ),
-			'source'     => null,
 			'hero'       => 'hero',
 		),
 		'contact' => array(
 			'body_class' => 'page-contact',
 			'page_css'   => 'contact',
 			'components' => array( 'conversion', 'content' ),
-			'js'         => array( 'main', 'conversion', 'content', 'contact' ),
-			'source'     => 'contact.html',
+			'js'         => array( 'main', 'conversion', 'contact' ),
 			'hero'       => 'hero',
 		),
 		'multumim' => array(
 			'body_class' => '',
 			'page_css'   => null,
 			'components' => array( 'content' ),
-			'js'         => array( 'main', 'content' ),
-			'source'     => 'multumim.html',
+			'js'         => array( 'main' ),
 			'hero'       => 'hero',
 		),
 		'__404' => array(
 			'body_class' => '',
 			'page_css'   => null,
 			'components' => array( 'content' ),
-			'js'         => array( 'main', 'content' ),
-			'source'     => '404.html',
+			'js'         => array( 'main' ),
 			'hero'       => '404_hero',
 		),
 		// Jurnalul nu există în static; folosește componentele deja desenate
@@ -132,7 +118,6 @@ function academia_page_profiles() {
 			'page_css'   => 'jurnal',
 			'components' => array( 'content' ),
 			'js'         => array( 'main', 'content' ),
-			'source'     => null,
 			'hero'       => null,
 		),
 		'__single' => array(
@@ -140,7 +125,6 @@ function academia_page_profiles() {
 			'page_css'   => 'jurnal',
 			'components' => array( 'content' ),
 			'js'         => array( 'main', 'content' ),
-			'source'     => null,
 			'hero'       => null,
 		),
 		'__styleguide' => array(
@@ -148,7 +132,6 @@ function academia_page_profiles() {
 			'page_css'   => 'styleguide',
 			'components' => array( 'conversion', 'content' ),
 			'js'         => array( 'main', 'conversion', 'content' ),
-			'source'     => null,
 			'hero'       => true,
 		),
 	);
@@ -197,7 +180,6 @@ function academia_current_profile() {
 			'page_css'   => null,
 			'components' => array( 'content' ),
 			'js'         => array( 'main', 'content' ),
-			'source'     => null,
 			'hero'       => null,
 		);
 

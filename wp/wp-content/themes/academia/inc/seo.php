@@ -3,11 +3,7 @@
  * Titluri, meta description, câmpurile SCF pentru ele și harta de redirecturi
  * de pe vechiul site.
  *
- * PROPRIETAR: agentul „forms-seo" (Val 2).
- *
- * PAGE-CONTRACT.md §7 / WP-CONTRACT.md: SEO minimal pentru acest pas - titlu
- * și meta description, nimic altceva. Fără JSON-LD, fără sitemap, fără
- * Open Graph; nu le adăugăm aici.
+ * SEO minimal: titlu și meta description. Fără JSON-LD și fără Open Graph.
  *
  * @package academia
  */
@@ -17,134 +13,84 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /* -------------------------------------------------------------------------
- * 1. Textul static, pagină cu pagină - unica sursă de adevăr pentru fallback
- *    și pentru default_value-urile câmpurilor SCF. Copiat exact din
- *    <head>-ul fiecărui fișier din site-nou/htdocs/.
+ * 1. Câmpurile SCF meta_title / meta_description, pe paginile de design.
  * ---------------------------------------------------------------------- */
 
 /**
- * Titlul și meta description exacte din static, cheie = slug-ul paginii.
+ * Paginile cu titlu și descriere proprii, editabile în admin.
  *
- * @return array<string, array{title: string, description: string}>
+ * @return string[] Slug-urile paginilor.
  */
-function academia_seo_page_defaults() {
+function academia_seo_pages() {
 	return array(
-		'acasa'                      => array(
-			'title'       => 'Academia de alergare cu Denisa Dragomir',
-			'description' => 'Plan de alergare ajustat pentru tine, urmărire săptămânală și o comunitate care te susține. Prima discuție este gratuită.',
-		),
-		'planuri-de-antrenament'     => array(
-			'title'       => 'Planuri de antrenament - Academia de alergare',
-			'description' => 'Planuri de antrenament personalizate: Basic, Advanced și Pro. Plan săptămânal adaptat ție, urmărire în TrainingPeaks și sprijin constant.',
-		),
-		'alergare-pentru-incepatori' => array(
-			'title'       => 'Alergare pentru începători - Academia de alergare',
-			'description' => 'Începi să alergi de la zero, cu un plan pe nivelul tău și cu cineva care îți răspunde la întrebări. Prima discuție e gratuită.',
-		),
-		'trail-si-ultra'             => array(
-			'title'       => 'Trail și ultra - Academia de alergare',
-			'description' => 'Pregătire pentru trail, ultra și competiții montane: urcări, coborâri, teren tehnic și strategie de cursă.',
-		),
-		'alergare-pe-asfalt'         => array(
-			'title'       => 'Alergare pe asfalt - Academia de alergare',
-			'description' => 'Pregătire pentru 5 km, 10 km, semimaraton și maraton, cu antrenamente adaptate nivelului tău, timpului disponibil și cursei tale.',
-		),
-		'comunitate'                 => array(
-			'title'       => 'Comunitatea Academiei de alergare',
-			'description' => 'Alergătorii care se antrenează cu Denisa Dragomir, în cuvintele lor. Povești reale despre progres, răbdare și încredere.',
-		),
-		'despre-denisa'              => array(
-			'title'       => 'Despre Denisa Dragomir - Academia de alergare',
-			'description' => 'Antrenoarea Academiei de alergare: cine este Denisa și cum lucrează cu alergătorii, de la primii pași până la maraton, trail sau ultra.',
-		),
-		'sponsori'                   => array(
-			'title'       => 'Sponsori - Denisa Dragomir',
-			'description' => 'Denisa Dragomir aleargă pe munte ca sportivă Red Bull.',
-		),
-		'contact'                    => array(
-			'title'       => 'Programează o discuție - Academia de alergare',
-			'description' => 'Programează o discuție gratuită cu Denisa Dragomir. Vorbim despre obiectivul tău și despre planul care ți se potrivește.',
-		),
-		'multumim'                   => array(
-			'title'       => 'Mulțumim - Academia de alergare',
-			'description' => 'Mesajul tău a fost trimis.',
-		),
+		'acasa',
+		'planuri-de-antrenament',
+		'alergare-pentru-incepatori',
+		'trail-si-ultra',
+		'alergare-pe-asfalt',
+		'comunitate',
+		'despre-denisa',
+		'sponsori',
+		'contact',
+		'multumim',
 	);
 }
-
-/** Titlul și descrierea paginii 404, din site-nou/htdocs/404.html. */
-function academia_seo_404_defaults() {
-	return array(
-		'title'       => 'Pagina nu a fost găsită - Academia de alergare',
-		'description' => 'Pagina căutată nu există sau a fost mutată. Continuă spre pagina principală sau spre o discuție.',
-	);
-}
-
-/* -------------------------------------------------------------------------
- * 2. Câmpurile SCF: meta_title / meta_description, editabile, cu
- *    default_value = textul static de mai sus. Un grup mic per pagină, ca
- *    fiecare să aibă propriul default_value (ACF nu permite default_value
- *    diferit per pagină într-un singur grup cu locații multiple).
- * ---------------------------------------------------------------------- */
 
 /**
- * Înregistrează câte un grup de câmpuri SEO pentru fiecare dintre cele 9
- * pagini statice. Rezolvăm ID-ul după slug, ca să funcționeze și după un
- * reimport (WP-CONTRACT.md §4).
+ * Un grup SEO pe fiecare pagină de design, legat după slug ca să supraviețuiască
+ * unui reimport.
  */
 function academia_register_seo_fields() {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
 		return;
 	}
 
-	foreach ( academia_seo_page_defaults() as $slug => $defaults ) {
-		$page = academia_get_page( $slug );
-		$id   = $page ? $page->ID : 0;
-
-		acf_add_local_field_group(
-			array(
-				'key'        => 'group_academia_seo_' . $slug,
-				'title'      => sprintf( __( 'SEO - %s', 'academia' ), $defaults['title'] ),
-				'location'   => array(
-					array(
-						array(
-							'param'    => 'page',
-							'operator' => '==',
-							'value'    => $id,
-						),
-					),
+	$ids = array();
+	foreach ( academia_seo_pages() as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( $page ) {
+			$ids[] = array(
+				array(
+					'param'    => 'page',
+					'operator' => '==',
+					'value'    => $page->ID,
 				),
-				'position'   => 'side',
-				'menu_order' => 99,
-				'fields'     => array(
-					array(
-						'key'           => 'field_academia_seo_title_' . $slug,
-						'label'         => __( 'Titlul paginii (tab browser, Google)', 'academia' ),
-						'name'          => 'meta_title',
-						'type'          => 'text',
-						'instructions'  => __( 'Apare în tab-ul browserului și ca titlu în rezultatele Google. Dacă îl lași gol, rămâne textul de mai jos.', 'academia' ),
-						
-					),
-					array(
-						'key'           => 'field_academia_seo_desc_' . $slug,
-						'label'         => __( 'Descriere pentru Google', 'academia' ),
-						'name'          => 'meta_description',
-						'type'          => 'textarea',
-						'rows'          => 3,
-						'instructions'  => __( 'Rândul de sub titlu în rezultatele Google. Ideal 120–160 de caractere. Dacă îl lași gol, rămâne textul de mai jos.', 'academia' ),
-						
-					),
-				),
-			)
-		);
+			);
+		}
 	}
+
+	acf_add_local_field_group(
+		array(
+			'key'        => 'group_academia_seo',
+			'title'      => __( 'SEO', 'academia' ),
+			'location'   => $ids,
+			'position'   => 'side',
+			'menu_order' => 99,
+			'fields'     => array(
+				array(
+					'key'          => 'field_academia_seo_title',
+					'label'        => __( 'Titlul paginii (tab browser, Google)', 'academia' ),
+					'name'         => 'meta_title',
+					'type'         => 'text',
+					'instructions' => __( 'Apare în tab-ul browserului și ca titlu în rezultatele Google.', 'academia' ),
+				),
+				array(
+					'key'          => 'field_academia_seo_desc',
+					'label'        => __( 'Descriere pentru Google', 'academia' ),
+					'name'         => 'meta_description',
+					'type'         => 'textarea',
+					'rows'         => 3,
+					'instructions' => __( 'Rândul de sub titlu în rezultatele Google. Ideal 120–160 de caractere. Gol = extrasul paginii.', 'academia' ),
+				),
+			),
+		)
+	);
 }
 add_action( 'acf/init', 'academia_register_seo_fields' );
 
 /* -------------------------------------------------------------------------
- * 3. Titlul <title>, prin pre_get_document_title - ocolește asamblarea
- *    implicită (nu vrem „Titlu - Nume site", staticul nu are sufixul ăsta).
- *    add_theme_support('title-tag') e deja activ (functions.php).
+ * 2. Titlul <title>. Paginile de design și 404 au titlul întreg din câmp;
+ *    restul primesc „{Titlu} - {sufix din Date generale}”.
  * ---------------------------------------------------------------------- */
 
 /**
@@ -153,26 +99,20 @@ add_action( 'acf/init', 'academia_register_seo_fields' );
  */
 function academia_pre_get_document_title( $title ) {
 	if ( is_404() ) {
-		return academia_seo_404_defaults()['title'];
+		return (string) academia_global_field( '404_meta_title' );
 	}
 
-	if ( is_singular( 'page' ) ) {
-		$slug     = get_post_field( 'post_name', get_queried_object_id() );
-		$defaults = academia_seo_page_defaults();
-
-		if ( isset( $defaults[ $slug ] ) ) {
-			return (string) academia_field('meta_title');
-		}
+	if ( is_singular( 'page' ) && in_array( get_post_field( 'post_name', get_queried_object_id() ), academia_seo_pages(), true ) ) {
+		return (string) academia_field( 'meta_title' );
 	}
 
 	return $title;
 }
 add_filter( 'pre_get_document_title', 'academia_pre_get_document_title' );
 
-/**
- * Titlurile asamblate de WordPress (pagini legale, Jurnal, articole):
- * „{Titlu} - Academia de alergare”, ca la paginile cu titlu din SCF.
- */
+// Titlurile SEO folosesc cratima simplă; wptexturize ar face din ea „–”.
+remove_filter( 'document_title', 'wptexturize' );
+
 add_filter(
 	'document_title_separator',
 	static function () {
@@ -183,40 +123,28 @@ add_filter(
 	'document_title_parts',
 	static function ( $parts ) {
 		if ( isset( $parts['site'] ) ) {
-			$parts['site'] = 'Academia de alergare';
+			$parts['site'] = academia_global_field( 'seo_title_suffix' );
 		}
 		return $parts;
 	}
 );
 
 /* -------------------------------------------------------------------------
- * 4. Meta description.
+ * 3. Meta description: câmpul paginii, altfel extrasul; 404 din Date generale.
  * ---------------------------------------------------------------------- */
 
-/**
- * Meta description per pagină, din câmpul SCF `meta_description`, cu fallback
- * la textul exact din static. Pentru cele 14 articole de blog, cădem pe
- * extras (PAGE-CONTRACT.md §7 / instrucțiunile acestui val).
- */
 function academia_meta_description() {
 	$description = '';
 
 	if ( is_404() ) {
-		$description = academia_seo_404_defaults()['description'];
-	} elseif ( is_singular( 'page' ) ) {
-		$description = (string) academia_field( 'meta_description' );
-
-		if ( '' === $description ) {
-			$description = get_the_excerpt();
-		}
+		$description = (string) academia_global_field( '404_meta_description' );
 	} elseif ( is_singular() ) {
-		// Cele 14 articole de blog: nu au un text static de carat - extrasul.
-		$description = (string) academia_field('meta_description');
+		$description = is_page() ? (string) academia_field( 'meta_description' ) : '';
 
 		if ( '' === $description ) {
 			$description = get_the_excerpt();
 		}
-	} elseif ( is_home() || is_front_page() ) {
+	} elseif ( is_home() ) {
 		$description = get_bloginfo( 'description' );
 	}
 
@@ -231,8 +159,39 @@ function academia_meta_description() {
 }
 add_action( 'wp_head', 'academia_meta_description', 3 );
 
+/**
+ * Pagina de mulțumire nu se indexează și nu intră în sitemap.
+ *
+ * @param array $robots Directivele robots.
+ * @return array
+ */
+function academia_noindex_utility_pages( $robots ) {
+	if ( is_page( 'multumim' ) ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+
+	return $robots;
+}
+add_filter( 'wp_robots', 'academia_noindex_utility_pages' );
+
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	static function ( $args, $post_type ) {
+		if ( 'page' === $post_type ) {
+			$page = get_page_by_path( 'multumim' );
+			if ( $page ) {
+				$args['post__not_in'] = array_merge( $args['post__not_in'] ?? array(), array( $page->ID ) );
+			}
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
 /* -------------------------------------------------------------------------
- * 5. Harta de 301 a URL-urilor vechi.
+ * 4. Harta de 301 a URL-urilor vechi.
  *
  * Inventar făcut pe vechiul site (.scripts/wpo, read-only):
  * - `post list --post_type=page`: 14 pagini. `blog`, `contact`,
@@ -250,7 +209,7 @@ add_action( 'wp_head', 'academia_meta_description', 3 );
  *   „/concurs/" (verificat cu wp eval). Nu există echivalent 1:1 pe noul
  *   site - sunt pagini despre competiții la care a participat Denisa, deci
  *   conținutul lor e azi absorbit în palmaresul de pe despre-denisa (§10 din
- *   PAGE-CONTRACT.md, tabelul „Realizări" de pe Wikipedia). Alegem 301 spre
+ *   tabelul „Realizări" de pe Wikipedia). Alegem 301 spre
  *   despre-denisa, nu 410: e același raționament ca la /rezultate/,
  *   /aparitii-media/ - un 410 ar arunca o
  *   valoare SEO reală pentru niște URL-uri despre rezultatele ei sportive.
@@ -268,7 +227,7 @@ add_action( 'wp_head', 'academia_meta_description', 3 );
 
 /**
  * Cheia e calea veche (fără slash la început/sfârșit); valoarea e slug-ul
- * noii pagini, sau '' pentru rădăcină.
+ * noii pagini (opțional cu #ancoră), sau '' pentru rădăcină.
  *
  * @return array<string, string>
  */
@@ -278,6 +237,9 @@ function academia_legacy_redirect_map() {
 		'despre-mine'  => 'despre-denisa',
 		'testimoniale' => 'comunitate',
 		'home'         => '',
+
+		// Politica de cookie-uri stă în politica de confidențialitate.
+		'politica-de-cookie-uri' => 'politica-de-confidentialitate#cookie-uri',
 
 		// --- Paginile de plan nu mai există. Adresa de la rădăcină și cea
 		// ierarhică ajung amândouă la listă, într-o singură săritură.
@@ -345,8 +307,12 @@ function academia_legacy_redirects() {
 		return;
 	}
 
-	$target = $map[ $path ];
-	$url    = ( '' === $target ) ? home_url( '/' ) : academia_page_url( $target );
+	list( $target, $fragment ) = array_pad( explode( '#', $map[ $path ], 2 ), 2, '' );
+
+	$url = ( '' === $target ) ? home_url( '/' ) : academia_page_url( $target );
+	if ( '' !== $fragment ) {
+		$url .= '#' . $fragment;
+	}
 
 	wp_safe_redirect( $url, 301 );
 	exit;
