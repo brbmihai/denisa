@@ -29,7 +29,7 @@ Coloana `source` spune unde se scrie:
 | `option` | Date generale sau 404. Cheia este deja `academia_options_…` |
 | `pressidium` | bannerul de cookie-uri. Calea e în coloana `key` |
 | `post` / `page` | titlu, extras sau corp de articol (Jurnal) |
-| `menu` | eticheta din meniul principal |
+| `menu` | eticheta dintr-un meniu (principal sau subsol) |
 | `php` | text scris în șablon. Doar acolo editezi fișierul |
 
 Dacă aceeași propoziție apare și la `php` (un `default_value` din `inc/fields/`) și la `postmeta`, valoarea live este `postmeta`. Șablonul care face `academia_text()`, `academia_rich()`, `academia_field()` sau `academia_global_field()` nu conține textul afișat.
@@ -48,8 +48,8 @@ ID-urile de mai jos sunt cele din baza locală. Înainte de o scriere, confirmă
 | Mulțumim | `multumim` | 13 | `page-multumim.php` | `inc/fields/utilitare.php` |
 | Jurnal | `blog` | 6 | `home.php` | articole, nu SCF |
 | 404 | — | opțiuni | `404.php` | `academia_options_404_*` |
-| Politică | `politica-de-confidentialitate` | 3 | `page-politica-de-confidentialitate.php` | text în șablon |
-| Termeni | `termeni-si-conditii` | 23107 | `page-termeni-si-conditii.php` | text în șablon |
+| Politică | `politica-de-confidentialitate` | 3 | `page.php` | blocuri, în editorul paginii |
+| Termeni | `termeni-si-conditii` | 23107 | `page.php` | blocuri, în editorul paginii |
 | Cookie-uri (URL vechi) | `politica-de-cookie-uri` | 23106 | redirect 301 către politica, `#cookie-uri` | — |
 
 Titlul din tab și descrierea Google, pe paginile de design, sunt meta `meta_title` și `meta_description` pe același post. Titlul din tab la 404 este în `academia_seo_404_defaults()` din `inc/seo.php`; H1-ul din pagină este opțiunea `404_title`.
@@ -63,7 +63,7 @@ Pune textul exact într-un fișier (ghilimele românești „ ” și diacritice
 .scripts/wpn eval-file .agents/skills/wp-page-content/scripts/write-field.php option header_cta /path/valoare.txt
 ```
 
-La opțiuni dă numele câmpului (`header_cta`, `email`, `phone`, `phone_href`, `city`, `instagram`, `facebook`, `academia_instagram`, `academia_facebook`) sau cheia întreagă `academia_options_header_cta`. Pentru o celulă de repeater, cheia este `{repeater}_{index}_{subcamp}`, de exemplu `members_0_name` pe postarea 10. Indexul se verifică înainte, nu se ghicește:
+La opțiuni dă numele câmpului (`header_cta`, `email`, `phone`, `phone_href`, `instagram`, `facebook`, `academia_instagram`, `academia_facebook`) sau cheia întreagă `academia_options_header_cta`. Pentru o celulă de repeater, cheia este `{repeater}_{index}_{subcamp}`, de exemplu `members_0_name` pe postarea 10. Indexul se verifică înainte, nu se ghicește:
 
 ```bash
 .scripts/wpn db query "SELECT meta_key, meta_value FROM wpa_postmeta WHERE post_id=10 AND meta_key LIKE 'members\_%\_name'"
@@ -100,13 +100,13 @@ O fotografie SCF goală păstrează crop-ul din temă. Valoarea salvată este ID
 .scripts/wpn post update 22312 --post_excerpt='Extrasul nou'
 ```
 
-Eticheta românească de pe card (Alergare, Recuperare, Povești, Personal) nu este numele termenului din WordPress (Running, Recovery, Stories, Personal). Harta este copiată în `academia_jurnal_category_label()` din `home.php`, `single.php`, `category.php`, `search.php` și `archive.php`. O schimbare de etichetă se face în toate cele cinci.
+Eticheta românească de pe card (Alergare, Recuperare, Povești, Personal) nu este numele termenului din WordPress (Running, Recovery, Stories, Personal). Harta este în `academia_jurnal_category_label()` din `inc/jurnal.php`. O schimbare de etichetă se face doar acolo.
 
 **Meniul din header** este meniul „Principal”. Eticheta se schimbă cu `.scripts/wpn menu item update DB_ID --title='Text'`. `DB_ID` este coloana `id` de la `source=menu` din căutare.
 
-**Linkurile din subsol** (Planuri, Începători, Trail, Comunitate, Despre, Contact, Jurnal, Politică, Termeni) sunt scrise în `footer.php`, nu în meniul WordPress. Locația `footer` nu are un meniu atașat.
+**Linkurile din subsol** sunt trei meniuri WordPress, pe locațiile `footer_programs`, `footer_academia` și `footer_legal`. Eticheta se schimbă la fel ca la meniul din header; numele meniului este și eticheta de accesibilitate a listei.
 
-**Paginile legale** se editează în șablonul lor. Editorul de blocuri nu este folosit: un paragraf salvat acolo nu apare.
+**Paginile legale** (politica, ID 3; termenii, ID 23107) sunt conținut de blocuri și se editează în editorul paginii (`post_content`). Tabelul de cookie-uri din politică se ține identic cu lista din Pressidium.
 
 **Bannerul de cookie-uri** este opțiunea serializată `pressidium_cookie_consent_settings`, limba `ro`. Titlul și descrierea bannerului sunt `languages.ro.consent_modal.title` și `.description`; butoanele, la fel, sub `consent_modal` și `settings_modal`. Categoriile sunt `languages.ro.settings_modal.blocks.{n}.title` și `.description`. Citește opțiunea, schimbă doar calea găsită, scrie înapoi cu `update_option`. Opțiunile `academia_options_cookie_text` și `academia_options_cookie_title` nu sunt afișate.
 

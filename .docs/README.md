@@ -1,23 +1,18 @@
-# Documentație — site-ul WordPress
+# Documentație - site-ul WordPress `wp/`
 
-Site-ul este **`wp/`**. Local: `https://wp.denisadragomir.ro`. Tema: `wp/wp-content/themes/academia/`.
+Regulile pentru agenți: `.cursor/rules/project.mdc`.
 
 | Fișier | Rol |
 |--------|-----|
 | [RUNBOOK-wp.md](RUNBOOK-wp.md) | Cum e construită tema, câmpurile, blogul, ce mai lipsește înainte de lansare |
-| [deploy.md](deploy.md) | Fișiere de temă / `wp/` modificate de agenți și încă neurcate |
-| [SITE-INTEGRATIONS.md](SITE-INTEGRATIONS.md) | Banner cookie, GTM `GTM-WCG5CJR2`, Turnstile pe contact |
-| [wp-integrations.env.example](wp-integrations.env.example) | Șablon pentru cheile Turnstile / GA4 (copia reală e `wp-integrations.env`, gitignored) |
-| [.env.example](.env.example) | Șablon pentru baza de date și constante. `.env` nu se comite și nu se tipărește |
+| [SITE-INTEGRATIONS.md](SITE-INTEGRATIONS.md) | Pressidium Cookie Consent, GTM `GTM-WCG5CJR2`, Turnstile pe contact |
+| [deploy.md](deploy.md) | Fișiere de temă / `wp/` modificate și încă neurcate |
+| [redirects.md](redirects.md) | Redirecturile 301 de la URL-urile vechi |
+| [CHECKLIST-continut.md](CHECKLIST-continut.md) | Revizia textelor de pe site, cu stadiul fiecărei propuneri |
+| [CHECKLIST-pagini-legale.md](CHECKLIST-pagini-legale.md) | Deciziile pentru politica de confidențialitate și termeni |
+| [marketing/](marketing/) | Brand, ton, public, fapte verificate, decizii, conversie |
+| [handoff-design-academia.md](handoff-design-academia.md) | Predarea auditului vizual și a demo-urilor din `prototip-design-alergare/` și `prototip-fundal-comunitate/` |
+| [wp-integrations.env.example](wp-integrations.env.example) | Șablon pentru cheile Turnstile și ID-ul GTM (copia reală, `wp-integrations.env`, nu se comite) |
+| [.env.example](.env.example), [live-import.env.example](live-import.env.example) | Șabloane pentru baza de date și constante. Copiile reale nu se comit și nu se tipăresc |
 
-Regulile scurte pentru agenți: `.cursor/rules/project.mdc`.
-
-## În afara documentației active
-
-| Path | Ce este |
-|------|---------|
-| `old/` | Site-ul WordPress anterior. Conținutul necesar e deja în `wp/`. Nu se editează și nu se urcă |
-| `site-nou/` | HTML generat ca idee. Nu e designul și nu e țintă de paritate |
-| `academia-de-alergare/` | Trecerea de design din noiembrie. Pozele originale și cele 7 testimoniale rămân acolo. Galeria generată e descrisă în `htdocs/README-components.md` |
-
-Scripturile `.scripts/deploy-old*` și `.scripts/wpo` sunt pentru site-ul din `old/`. Nu le îndrepta spre `wp/`.
+`Backups/` (dump-uri SQL) și `wp-config.dev-reference.php` sunt locale și ignorate de git.

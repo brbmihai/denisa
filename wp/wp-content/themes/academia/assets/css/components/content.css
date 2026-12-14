@@ -47,7 +47,7 @@
 :is(.bg-dark, .bg-coal, .bg-forest) .chips .tag[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--white); }
 
 /* ---------- 2. BREADCRUMBS ----------
-   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Acasă</a></li><li><a href="#">Jurnal</a></li><li aria-current="page">Titlu</li></ol></nav> */
+   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Acasă</a></li><li><a href="#">Jurnal</a></li><li aria-current="page">Titlu</li></ol></nav> */
 .breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0; font-size: var(--fs-label); font-weight: var(--fw-medium); letter-spacing: var(--ls-label-tight); text-transform: uppercase; color: var(--text-faint); }
 .breadcrumbs li { display: inline-flex; align-items: center; }
 .breadcrumbs li + li::before { content: ""; width: 5px; height: 5px; margin: 0 12px 1px 10px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); opacity: .7; }
@@ -110,7 +110,7 @@
 
    Default: one card among several (masonry or grid). --featured: a single standalone
    testimonial on a landing page, wider and one step up in size.
-   Quotes are VERBATIM (PAGE-CONTRACT §5); the caption is our own sentence, so it stays
+   Quotes are verbatim; the caption is our own sentence, so it stays
    visually distinct from the person's words. */
 .quote-card { display: block; padding: var(--card-pad); }
 .quote-card__quote { font-size: var(--fs-small); line-height: var(--lh-body); color: var(--text-body); }

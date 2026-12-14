@@ -16,7 +16,7 @@ get_header();
 ?>
 
 <?php if ( academia_section_on( 'hero' ) ) : ?>
-<!-- 1. HERO -->
+<?php /* 1. HERO */ ?>
 <section class="plans-hero bg-coal" aria-labelledby="hero-h">
   <div class="container plans-hero__inner">
     <p class="section-label"><?php academia_text('hero_label'); ?></p>
@@ -33,7 +33,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'distances' ) ) : ?>
-<!-- 2. DISTANȚELE -->
+<?php /* 2. DISTANȚELE */ ?>
 <section class="section bg-paper torn-top" aria-labelledby="distances-h">
   <div class="container">
     <div class="section__head">
@@ -62,7 +62,7 @@ foreach ( academia_rows('examples') as $academia_example ) {
 }
 ?>
 <?php if ( $academia_examples && academia_section_on( 'examples' ) ) : ?>
-<!-- 3. EXEMPLE REALE -->
+<?php /* 3. EXEMPLE REALE */ ?>
 <section class="asphalt-examples section bg-paper-alt torn-top" aria-labelledby="examples-h">
   <div class="container">
     <div class="section__head">
@@ -104,7 +104,7 @@ foreach ( academia_rows('examples') as $academia_example ) {
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'steps' ) ) : ?>
-<!-- 4. PROCESUL -->
+<?php /* 4. PROCESUL */ ?>
 <section class="section bg-dark torn-top" id="cum-lucram" aria-labelledby="steps-h">
   <div class="container">
     <div class="section__head">
@@ -124,7 +124,7 @@ foreach ( academia_rows('examples') as $academia_example ) {
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'plans' ) ) : ?>
-<!-- 5. PLANURI RELEVANTE -->
+<?php /* 5. PLANURI RELEVANTE */ ?>
 <section class="section bg-paper torn-top" id="planuri" aria-labelledby="plans-h">
   <div class="container">
     <div class="section__head">
@@ -146,12 +146,12 @@ foreach ( academia_rows('examples') as $academia_example ) {
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
-<!-- 6. FAQ -->
+<?php /* 6. FAQ */ ?>
 <?php get_template_part( 'template-parts/faq' ); ?>
 <?php endif; ?>
 
 <?php if ( academia_field( 'plans_intro' ) ) : ?>
-<!-- Recomandarea de plan, deasupra CTA-ului final -->
+<?php /* Recomandarea de plan, deasupra CTA-ului final */ ?>
 <section class="section bg-paper torn-top asphalt-plan-pointer" aria-label="Planuri de antrenament">
   <div class="container">
     <p><?php academia_text('plans_intro'); ?></p>
@@ -163,7 +163,7 @@ foreach ( academia_rows('examples') as $academia_example ) {
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
-<!-- 7. CTA FINAL -->
+<?php /* 7. CTA FINAL */ ?>
 <?php get_template_part( 'template-parts/cta-band', null, array( 'drum' => 'obiectiv' ) ); ?>
 <?php endif; ?>
 

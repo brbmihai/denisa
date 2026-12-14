@@ -14,7 +14,7 @@ get_header();
 ?>
 
 <?php if ( academia_section_on( 'hero' ) ) : ?>
-<!-- 1. HERO -->
+<?php /* 1. HERO */ ?>
 <section class="plans-hero bg-coal" aria-labelledby="hero-h">
   <div class="container plans-hero__inner">
     <h1 id="hero-h"><?php academia_text('hero_title'); ?></h1>
@@ -24,7 +24,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'pricing' ) ) : ?>
-<!-- 2. CARDURILE DE PLAN -->
+<?php /* 2. CARDURILE DE PLAN */ ?>
 <section class="plans-pricing bg-paper torn-top section" id="planuri"<?php echo academia_field( 'pricing_title' ) ? ' aria-labelledby="pricing-h"' : ''; ?>>
   <div class="container">
     <?php if ( academia_field( 'pricing_label' ) || academia_field( 'pricing_title' ) ) : ?>
@@ -47,7 +47,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'included' ) ) : ?>
-<!-- 3. CE PRIMEȘTI ÎN FIECARE PLAN -->
+<?php /* 3. CE PRIMEȘTI ÎN FIECARE PLAN */ ?>
 <section class="bg-paper-alt torn-top section" id="ce-include" aria-labelledby="included-h">
   <div class="container">
     <div class="section__head">
@@ -67,7 +67,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'story' ) ) : ?>
-<!-- 3b. O POVESTE REALĂ -->
+<?php /* 3b. O POVESTE REALĂ */ ?>
 <section class="section bg-paper torn-top" aria-labelledby="story-h">
   <div class="container container--narrow">
     <div class="section__head">
@@ -85,7 +85,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'steps' ) ) : ?>
-<!-- 4. CUM LUCRĂM ÎMPREUNĂ -->
+<?php /* 4. CUM LUCRĂM ÎMPREUNĂ */ ?>
 <section class="section bg-dark torn-top" id="cum-lucram" aria-labelledby="steps-h">
   <div class="container">
     <div class="section__head">
@@ -105,7 +105,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'garantie' ) ) : ?>
-<!-- 5. GARANȚIE -->
+<?php /* 5. GARANȚIE */ ?>
 <section class="section--sm bg-paper torn-top" id="garantie" aria-labelledby="garantie-h">
   <div class="container">
     <div class="section__head">
@@ -118,7 +118,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
-<!-- 6. FAQ -->
+<?php /* 6. FAQ */ ?>
 <?php
 get_template_part(
 	'template-parts/faq',
@@ -132,7 +132,7 @@ get_template_part(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
-<!-- 7. CTA FINAL -->
+<?php /* 7. CTA FINAL */ ?>
 <?php get_template_part( 'template-parts/cta-band', null, array( 'cta' => 'final_cta_label' ) ); ?>
 <?php endif; ?>
 

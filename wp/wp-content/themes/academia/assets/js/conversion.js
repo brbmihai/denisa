@@ -1,5 +1,5 @@
 /* Conversion components - progressive enhancement, no dependencies.
-   Load with <script src="js/conversion.js" defer></script>.
+   Loaded per page from inc/profiles.php.
    - Forms [data-form]: validare în browser, preselectare și feedback la trimitere
    - FAQ [data-faq][data-single]: only one <details> open at a time
    - Sticky mobile CTA [data-sticky-cta]: show after scroll, hide near footer
@@ -57,10 +57,10 @@
     if (!val) return '';
     if (type === 'email') {
       v = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
-      if (!v) return d.msgType || RO.email;
+      if (!v) return RO.email;
     }
     if (type === 'tel') {
-      if (!/^[+()\d\s.\-]+$/.test(val) || digits(val) < 9 || digits(val) > 15) return d.msgType || RO.tel;
+      if (!/^[+()\d\s.\-]+$/.test(val) || digits(val) < 9 || digits(val) > 15) return RO.tel;
     }
     if (el.minLength > 0 && val.length < el.minLength) return RO.minlength(el.minLength);
     return '';
@@ -237,7 +237,7 @@
   /* -------------------------------------------------------------- STICKY CTA */
   function initSticky(bar) {
     bar.setAttribute('data-enhanced', '');
-    var hideEls = qsa('[data-sticky-hide], .site-footer'), hidden = 0, past = false;
+    var hideEls = qsa('.site-footer'), hidden = 0, past = false;
     function apply() {
       var vis = past && !hidden;
       bar.classList.toggle('is-visible', vis);

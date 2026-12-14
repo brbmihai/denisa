@@ -34,7 +34,7 @@
   --coil:          #2E2E2C;  /* notebook spiral */
   --paper-shade:   #BFB8AE;  /* shadowed / past-state paper */
 
-  /* logo (assets/logo.svg, inline) */
+  /* logo (assets/logo-mark.svg, inline) */
   --logo-peaks:    var(--forest-night);
   --logo-sun:      var(--burnt-orange);
 
@@ -133,7 +133,6 @@
   --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
 
   /* line heights */
-  --lh-tight: 1.08;   /* display */
   --lh-heading: 1.15; /* h2/h3 */
   --lh-snug: 1.4;
   --lh-body: 1.65;

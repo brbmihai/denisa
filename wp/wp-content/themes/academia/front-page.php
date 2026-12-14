@@ -25,7 +25,7 @@ $path_targets = array(
 ?>
 
 <?php if ( academia_section_on( 'hero' ) ) : ?>
-<!-- 1. HERO - banner unic, același template pe toate paginile cu fotografie -->
+<?php /* 1. HERO - banner unic, același template pe toate paginile cu fotografie */ ?>
 <section class="hero hero--home bg-coal" aria-labelledby="hero-h">
 	<?php
 	academia_picture(
@@ -59,7 +59,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'numbers' ) ) : ?>
-<!-- 2. CIFRE / DOVEZI RAPIDE -->
+<?php /* 2. CIFRE / DOVEZI RAPIDE */ ?>
 <section class="home-numbers bg-paper-alt torn-top section--sm" aria-labelledby="numbers-h">
   <div class="container container--narrow">
     <p class="section-label" id="numbers-h"><?php academia_text('numbers_label'); ?></p>
@@ -75,7 +75,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'goal' ) ) : ?>
-<!-- 3. OBIECTIVUL TĂU (text & imagine) -->
+<?php /* 3. OBIECTIVUL TĂU (text & imagine) */ ?>
 <section class="home-goal bg-paper section--sm" id="academia" aria-labelledby="goal-h">
   <div class="container home-goal__grid">
     <div class="home-goal__copy">
@@ -116,7 +116,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'paths' ) ) : ?>
-<!-- 4. ALEGE-ȚI DRUMUL -->
+<?php /* 4. ALEGE-ȚI DRUMUL */ ?>
 <section class="home-paths bg-paper-alt torn-top section" id="drumuri" aria-labelledby="paths-h">
   <div class="container">
     <div class="section__head">
@@ -136,7 +136,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'coach' ) ) : ?>
-<!-- 5. ANTRENOAREA (card repetabil: se pot adăuga alți antrenori în .coach-grid) -->
+<?php /* 5. ANTRENOAREA (card repetabil: se pot adăuga alți antrenori în .coach-grid) */ ?>
 <section class="home-coach bg-coal torn-top torn-bottom torn--b section" id="antrenori" aria-labelledby="coach-h">
   <div class="container">
     <div class="section__head">
@@ -184,7 +184,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'steps' ) ) : ?>
-<!-- 6. CUM FUNCȚIONEAZĂ -->
+<?php /* 6. CUM FUNCȚIONEAZĂ */ ?>
 <section class="home-steps bg-paper section" id="cum-functioneaza" aria-labelledby="steps-h">
   <div class="container">
     <div class="section__head">
@@ -212,7 +212,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'offer' ) ) : ?>
-<!-- 7. CE PRIMEȘTI + PLAN EXEMPLU -->
+<?php /* 7. CE PRIMEȘTI + PLAN EXEMPLU */ ?>
 <section class="home-offer bg-paper-alt torn-top section" id="ce-primesti" aria-labelledby="offer-h">
   <div class="container home-offer__grid">
     <div class="offer">
@@ -246,7 +246,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'stories' ) ) : ?>
-<!-- 8. POVEȘTILE ALERGĂTORILOR -->
+<?php /* 8. POVEȘTILE ALERGĂTORILOR */ ?>
 <section class="home-stories bg-dark torn-top section" aria-labelledby="stories-h">
   <div class="container">
     <div class="section__head">
@@ -300,7 +300,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'community' ) ) : ?>
-<!-- 9. COMUNITATEA -->
+<?php /* 9. COMUNITATEA */ ?>
 <section class="home-community bg-paper section" aria-labelledby="community-h">
   <div class="container">
     <div class="home-community__top">
@@ -334,7 +334,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'price' ) ) : ?>
-<!-- 10. PREȚ ȘI GARANȚIE -->
+<?php /* 10. PREȚ ȘI GARANȚIE */ ?>
 <section class="home-price bg-forest torn-top torn-bottom torn--c section" id="preturi" aria-labelledby="price-h">
   <div class="container home-price__grid">
     <div class="section__head">
@@ -368,7 +368,7 @@ $path_targets = array(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
-<!-- 11. FAQ -->
+<?php /* 11. FAQ */ ?>
 <?php
 get_template_part(
 	'template-parts/faq',
@@ -382,7 +382,7 @@ get_template_part(
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
-<!-- 12. CTA FINAL -->
+<?php /* 12. CTA FINAL */ ?>
 <?php get_template_part( 'template-parts/cta-band', null, array( 'bg' => 'bg-dark' ) ); ?>
 <?php endif; ?>
 

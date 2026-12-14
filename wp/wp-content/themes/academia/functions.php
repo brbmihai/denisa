@@ -40,17 +40,6 @@ function academia_setup() {
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 
-	// Astra (priority 2) declară quote. La import, toate articolele au primit
-	// formatul ăsta și WordPress le adună la /type/quote/.
-	$formats = get_theme_support( 'post-formats' );
-	if ( is_array( $formats ) && isset( $formats[0] ) && is_array( $formats[0] ) ) {
-		$formats = array_values( array_diff( $formats[0], array( 'quote' ) ) );
-		remove_theme_support( 'post-formats' );
-		if ( $formats ) {
-			add_theme_support( 'post-formats', $formats );
-		}
-	}
-
 	register_nav_menus(
 		array(
 			'primary'         => __( 'Meniu principal', 'academia' ),
@@ -79,17 +68,17 @@ function academia_body_class( $classes ) {
 add_filter( 'body_class', 'academia_body_class' );
 
 /**
- * Astra adaugă clase și wrappere proprii; nu ne deranjează pe <body>, dar
- * `reveal.js` cere ca secțiunile să fie copii direcți ai <main>, deci
- * header.php/footer.php nu folosesc deloc structura Astra.
+ * header.php/footer.php nu folosesc structura Astra: `reveal.js` cere ca
+ * secțiunile să fie copii direcți ai <main>. Aici scoatem și ce agață Astra
+ * direct pe hook-urile WordPress.
  */
 function academia_remove_astra_markup() {
 	// Astra își montează headerul și subsolul pe acțiunile proprii; cum
 	// header.php/footer.php nu le apelează, nu se randează nimic de acolo.
-	// Dar două module Astra se agață direct de hook-urile WordPress și ajung
-	// în pagină: butonul „Scroll to Top" (markup vizibil, nu există în design)
-	// și scriptul inline care comută `ast-header-break-point` pe <body>
-	// (servește headerul Astra, pe care nu îl folosim).
+	// Dar câteva module Astra se agață direct de hook-urile WordPress și ajung
+	// în pagină: butonul „Scroll to Top" (markup vizibil, nu există în design),
+	// scriptul inline care comută `ast-header-break-point` pe <body> și
+	// scriptul skip-link pentru Internet Explorer.
 	//
 	// Le scoatem după clasa callback-ului, nu după numele metodei: Astra își
 	// schimbă structura internă între versiuni, iar un `remove_action` scris
@@ -97,6 +86,7 @@ function academia_remove_astra_markup() {
 	// actualizărilor temei părinte.
 	academia_remove_astra_callbacks( 'wp_footer' );
 	academia_remove_astra_callbacks( 'wp_body_open' );
+	academia_remove_astra_callbacks( 'wp_print_footer_scripts' );
 }
 add_action( 'wp_head', 'academia_remove_astra_markup', 0 );
 
@@ -130,9 +120,6 @@ function academia_remove_astra_callbacks( $hook ) {
 		}
 	}
 }
-
-/** Dezactivăm modulul Astra de scroll-to-top și din setări, ca plasă de siguranță. */
-add_filter( 'astra_get_option_scroll-to-top-enable', '__return_false' );
 
 /**
  * Scoatem clasele Astra de pe <body>: CSS-ul ei e oprit, deci nu stilizează

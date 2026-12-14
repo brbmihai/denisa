@@ -111,7 +111,7 @@ function academia_register_planuri_fields() {
 				...academia_field_section( 'planuri', 'story', __( '3b. O poveste reală', 'academia' ) ),
 				academia_field_text( 'planuri', 'story_label', __( 'Etichetă secțiune', 'academia' ) ),
 				academia_field_text( 'planuri', 'story_title', __( 'Titlu secțiune (H2)', 'academia' ) ),
-				academia_field_textarea( 'planuri', 'story_quote', __( 'Citat', 'academia' ), 6, __( 'VERBATIM - cuvânt cu cuvânt, din academia-de-alergare/comunitate-alergatori/*.txt. Nu corecta greșeli de scriere, nu restaura diacritice, nu scurta, nu scoate emoji (inclusiv 😅 și ❤️). E textul unei persoane reale.', 'academia' ) ),
+				academia_field_textarea( 'planuri', 'story_quote', __( 'Citat', 'academia' ), 6, __( 'VERBATIM - cuvânt cu cuvânt, exact cum l-a trimis membrul. Nu corecta greșeli de scriere, nu restaura diacritice, nu scurta, nu scoate emoji (inclusiv 😅 și ❤️). E textul unei persoane reale.', 'academia' ) ),
 				academia_field_image( 'planuri', 'story_avatar_img', __( 'Portret (opțional)', 'academia' ), __( 'Dacă rămâne gol, apare portretul implicit al Andradei din temă. Încarcă o fotografie doar dacă schimbi persoana din citat.', 'academia' ), array( 'preview_size' => null, 'library' => null ) ),
 				academia_field_text( 'planuri', 'story_avatar_alt', __( 'Portret - text alternativ', 'academia' ) ),
 				academia_field_text( 'planuri', 'story_name', __( 'Nume', 'academia' ) ),
@@ -165,7 +165,7 @@ function academia_register_planuri_fields() {
 					'button_label' => __( 'Întrebare', 'academia' ),
 					'sub_fields'   => array(
 						academia_field_text( 'planuri', 'faq_question', __( 'Întrebare', 'academia' ) ),
-						academia_field_textarea( 'planuri', 'faq_answer', __( 'Răspuns', 'academia' ), 3, __( 'Poate conține link simplu, ex.: &lt;a href="alergare-pentru-incepatori.html"&gt;…&lt;/a&gt;, și span-ul &lt;span class="ph"&gt;[…, de confirmat]&lt;/span&gt;.', 'academia' ) ),
+						academia_field_textarea( 'planuri', 'faq_answer', __( 'Răspuns', 'academia' ), 3, __( 'Poate conține link simplu, ex.: &lt;a href="/alergare-pentru-incepatori/"&gt;…&lt;/a&gt;, și span-ul &lt;span class="ph"&gt;[…, de confirmat]&lt;/span&gt;.', 'academia' ) ),
 					),
 				),
 

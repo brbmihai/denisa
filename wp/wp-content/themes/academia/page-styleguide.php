@@ -118,7 +118,7 @@ $sg_icons = array(
 );
 ?>
 
-<!-- 0. INTRO -->
+<?php /* 0. INTRO */ ?>
 <section class="section bg-coal sg-hero-exempt" aria-labelledby="sg-intro-h">
   <div class="container container--narrow">
     <p class="section-label">Ghid de stil</p>
@@ -141,7 +141,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 1a. PALETA - SWATCHES -->
+<?php /* 1a. PALETA - SWATCHES */ ?>
 <section class="section bg-paper torn-top sg-hero-exempt" id="sg-paleta" aria-labelledby="sg-paleta-h">
   <div class="container">
     <div class="section__head">
@@ -164,7 +164,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 1b. PALETA - SUPRAFEȚE + CONTRAST -->
+<?php /* 1b. PALETA - SUPRAFEȚE + CONTRAST */ ?>
 <section class="section bg-paper-alt torn-top sg-hero-exempt" aria-labelledby="sg-contrast-h">
   <div class="container">
     <div class="section__head">
@@ -198,7 +198,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 2a. TIPOGRAFIE - SCARA -->
+<?php /* 2a. TIPOGRAFIE - SCARA */ ?>
 <section class="section bg-paper torn-top sg-hero-exempt" id="sg-tipografie" aria-labelledby="sg-tipo-h">
   <div class="container container--narrow">
     <div class="section__head">
@@ -229,7 +229,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 3. SPAȚIERE -->
+<?php /* 3. SPAȚIERE */ ?>
 <section class="section bg-paper-alt torn-top sg-hero-exempt" id="sg-spatiere" aria-labelledby="sg-space-h">
   <div class="container container--narrow">
     <div class="section__head">
@@ -254,7 +254,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 4. BUTOANE -->
+<?php /* 4. BUTOANE */ ?>
 <section class="section bg-paper torn-top sg-hero-exempt" id="sg-butoane" aria-labelledby="sg-btn-h">
   <div class="container">
     <div class="section__head">
@@ -281,7 +281,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 5a. COMPONENTE - SECȚIUNE + CARDURI DE PREȚ -->
+<?php /* 5a. COMPONENTE - SECȚIUNE + CARDURI DE PREȚ */ ?>
 <section class="section bg-paper-alt torn-top sg-hero-exempt" id="sg-componente" aria-labelledby="sg-comp-h">
   <div class="container">
     <div class="section__head">
@@ -311,7 +311,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 5b. STATISTICI + PAȘI -->
+<?php /* 5b. STATISTICI + PAȘI */ ?>
 <section class="section bg-dark torn-top sg-hero-exempt" aria-labelledby="sg-stats-h">
   <div class="container">
     <div class="section__head">
@@ -331,7 +331,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 5c. BENEFICII + CITAT -->
+<?php /* 5c. BENEFICII + CITAT */ ?>
 <section class="section bg-paper torn-top sg-hero-exempt" aria-labelledby="sg-benefit-h">
   <div class="container">
     <div class="section__head">
@@ -368,7 +368,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 5d. POLAROID + FAQ -->
+<?php /* 5d. POLAROID + FAQ */ ?>
 <section class="section bg-paper-alt torn-top sg-hero-exempt" aria-labelledby="sg-polaroid-h">
   <div class="container">
     <div class="section__head">
@@ -393,7 +393,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 5e. JURNAL + BREADCRUMBS + GALERIE -->
+<?php /* 5e. JURNAL + BREADCRUMBS + GALERIE */ ?>
 <section class="section bg-paper torn-top sg-hero-exempt" aria-labelledby="sg-journal-h">
   <div class="container">
     <div class="section__head">
@@ -458,7 +458,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 6. FORMULARE -->
+<?php /* 6. FORMULARE */ ?>
 <section class="section bg-paper-alt torn-top sg-hero-exempt" id="sg-formulare" aria-labelledby="sg-form-h">
   <div class="container container--narrow">
     <div class="section__head">
@@ -529,7 +529,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 7. SEPARATOARE ȘI TEXTURI -->
+<?php /* 7. SEPARATOARE ȘI TEXTURI */ ?>
 <section class="section bg-dark torn-top sg-hero-exempt" id="sg-separatoare" aria-labelledby="sg-torn-h">
   <div class="container">
     <div class="section__head">
@@ -549,7 +549,7 @@ $sg_icons = array(
   </div>
 </section>
 
-<!-- 8. ICONIȚE -->
+<?php /* 8. ICONIȚE */ ?>
 <section class="section bg-paper torn-top sg-hero-exempt" id="sg-iconite" aria-labelledby="sg-icons-h">
   <div class="container">
     <div class="section__head">

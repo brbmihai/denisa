@@ -26,7 +26,9 @@ Data de sus rămâne **11 decembrie 2026**.
 
 ### Text de pus, verbatim
 
-În `page-politica-de-confidentialitate.php`, paragraful de la `#formular` care începe cu „Prin bifă”:
+Notă 2026-12-14: șablonul `page-politica-de-confidentialitate.php` a fost scos. Politica este acum conținut de blocuri în pagina din editor (ID 3), deci `<?php echo esc_html( $email ); ?>` din fragmentele de mai jos se scrie ca adresa de email propriu-zisă.
+
+În pagina din editor (ID 3), paragraful de la `#formular` care începe cu „Prin bifă”:
 
 ```html
 <p>Trimițând formularul ne ceri să te contactăm despre un plan și, dacă e cazul, să continuăm discuția. Nu este comandă. Câmpurile obligatorii trebuie completate; altfel mesajul nu pleacă. Bifa arată că ai citit politica de confidențialitate.</p>

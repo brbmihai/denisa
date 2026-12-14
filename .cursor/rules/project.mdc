@@ -1,15 +1,15 @@
 ---
-description: The site is WordPress in wp/. old/ is the former site, already harvested. site-nou/ is a generated HTML sketch. Do not add more rule files.
+description: The site is WordPress in wp/. The former site is retired in .ignore-archives/old. site-nou/ is a generated HTML sketch. Do not add more rule files.
 alwaysApply: true
 ---
 
 # Denisa Dragomir
 
-**`wp/` is the site.** Local URL `https://wp.denisadragomir.ro`, DB `academia`, prefix `wpa_`, PHP 8.1-FPM. Astra parent + `academia` child theme; Astra's CSS is off. WP-CLI: `.scripts/wpn`. Only `wp-content/themes/academia/` is in git.
+**`wp/` is the site.** Local URL `https://wp.denisadragomir.ro`, DB `academia`, prefix `wpa_`, PHP 8.1-FPM. Astra parent + `academia` child theme; Astra's CSS is off. WP-CLI: `.scripts/wpn`. Of `wp/`, git tracks only `wp-content/themes/academia/` (its `assets/img/` is ignored on purpose); git also tracks `.docs/`, `.agents/`, `.scripts/`, `.cursor/`, `site-nou/` and `academia-de-alergare/`.
 
 **Work in `wp/wp-content/themes/academia/`.** How the theme is built: `.docs/RUNBOOK-wp.md`. Cookie consent, GTM and Turnstile: `.docs/SITE-INTEGRATIONS.md`.
 
-`old/` is where the previous WordPress site lived. Everything needed from it is already in `wp/`. Do not edit `old/`, deploy it, or export from it again.
+The previous WordPress site is retired in `.ignore-archives/old/`. Everything needed from it is already in `wp/`. Do not edit it, deploy it, or export from it again.
 
 `site-nou/` is generated HTML, an idea for the new site. It is not the design, not a parity target, and not a place to edit. `academia-de-alergare/` is an earlier design pass; original photos and the community testimonial texts still live there. `.ignore-archives/` is retired.
 
@@ -40,11 +40,10 @@ Do not refer to items only by ID or group ("C053a–c", "the points about Denisa
 | `.docs/deploy.md` | Files an agent changed that still need upload. Append a row on every theme or `wp/` code edit |
 | `.docs/marketing/` | Brand, voice, audience, verified facts, decisions, conversion workflow |
 | `.agents/` | `product-marketing.md` and the agent skills (`.agents/skills/`) |
-| `.scripts/` | `wpn` for this site. `deploy-old*` and `wpo` belong to the former site; do not point them at `wp/` |
-| `old/` | Former site. Content already transferred. Do not change |
+| `.scripts/` | `wpn` (WP-CLI), `deploy-wp-dev.py` (uploads `wp/` to the FTPS dev folder), image optimizers |
 | `site-nou/` | Generated HTML sketch. Not the site |
 | `academia-de-alergare/` | Earlier pass. Photo and testimonial store |
-| `.ignore-archives/` | Retired |
+| `.ignore-archives/` | Retired, not in git. Holds the former site (`old/`). Do not edit or deploy |
 
 ## Page copy and marketing
 
@@ -88,6 +87,6 @@ Cookie consent is **Pressidium Cookie Consent** (self-hosted, GPL). It owns the 
 
 ## Deploy
 
-Production deploy targets **`wp/`**. It is not wired yet. `wp.denisadragomir.ro` is local only (`/etc/hosts`) until go-live. Do not deploy `old/`.
+Production deploy targets **`wp/`**. It is not wired yet. `wp.denisadragomir.ro` is local only (`/etc/hosts`) until go-live. Do not deploy `.ignore-archives/`.
 
 **Deploy log:** `.docs/deploy.md`. Before you finish a task, if you created, edited, or deleted a file that must ship (anything under `wp/wp-content/themes/academia/`: PHP, templates, `assets/css/`, `assets/js/`, `assets/img/`, `inc/`, or any other `wp/` file you changed so it can be uploaded), append or update one row under **De urcat**. Columns: date `YYYY-MM-DD`, path from the repo root, one short line on what changed. One row per path; update that row if you touch the file again. Mark deletions with `șters`. Do not log edits that stay in `.docs/`, `.cursor/`, or markdown. Do not move a row to **Urcat** unless Mihai says that path was deployed.

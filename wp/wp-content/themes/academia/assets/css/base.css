@@ -77,21 +77,9 @@ h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
 .center { text-align: center; }
 
 /* ---------- 4. HEADER / NAV ----------
-   <header class="site-header [site-header--light]">
-     <div class="site-header__inner">
-       <a class="logo" href="index.html"><svg class="icon logo__mark">…i-mark…</svg><span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span></a>
-       <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">…i-menu…</button>
-       <nav class="site-nav" id="primary-nav" aria-label="Primary">
-         <ul class="site-nav__list">
-           <li><a class="site-nav__link" href="index.html" aria-current="page">Home</a></li>
-           <li class="has-dropdown"><button class="site-nav__link site-nav__trigger" aria-expanded="false" aria-haspopup="true">Coaching <svg.icon--sm chevron/></button>
-               <ul class="site-nav__dropdown"><li><a href="ultra-running.html">Ultra Running</a></li>…</ul></li>
-           …
-         </ul>
-         <a class="btn btn--outline-light site-header__cta" href="index.html#join">Join the Club</a>
-       </nav>
-     </div></header>
-   Active page: aria-current="page" on the link (for Coaching: aria-current="true" on the .site-nav__trigger).
+   Markup: header.php + Academia_Nav_Walker (inc/nav-walker.php). A dropdown parent is an
+   <a class="site-nav__link site-nav__trigger">; the current page gets aria-current="page",
+   its parent aria-current="true".
    --light variant = dark text, for headers over paper. header.php adds it via academia_header_is_light() (inc/profiles.php). Header is absolutely positioned over the first section. */
 .site-header { position: absolute; inset: 0 0 auto 0; z-index: var(--z-header); color: var(--text-on-dark); height: var(--header-h); }
 .site-header::before { content: ""; position: absolute; inset: 0 0 -30px 0; background: var(--overlay-hero-top); pointer-events: none; z-index: -1; }
@@ -144,7 +132,7 @@ h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
 /* ---------- 5. BUTTONS + LINKS ----------
    .btn--primary uses --accent-fill (white 12px label needs ≥4.5:1). Decorative orange stays --accent.
    <a class="btn btn--primary">Label</a>   <a class="btn btn--secondary">…</a> (outline, for light bg)
-   <a class="btn btn--outline-light">Join the club</a> (outline stone, for dark bg)   add .btn--arrow + trailing arrow icon for "→" buttons
+   <a class="btn btn--outline-light">…</a> (outline stone, for dark bg)   add .btn--arrow + trailing arrow icon for "→" buttons
    <a class="link-arrow" href="#">Read my story <svg class="icon link-arrow__icon">i-arrow-long</svg></a>
      modifiers: .link-arrow--light (stone text on dark/photos) · .link-arrow--accent (all orange) */
 .btn {
@@ -171,10 +159,10 @@ h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
 .bg-paper .link-arrow--accent, .bg-paper-alt .link-arrow--accent { color: var(--accent-on-light); }
 
 /* ---------- 6. TAGS ----------
-   <span class="tag">Tag</span>  <span class="tag is-active">Tag active</span>   (also works on <button>/<a>) */
+   <span class="tag">Tag</span>  <button class="tag" aria-pressed="true">Tag active</button> */
 .tag { display: inline-flex; align-items: center; padding: 7px 12px; font-size: var(--fs-tag); font-weight: var(--fw-medium); letter-spacing: var(--ls-label-tight); text-transform: uppercase; line-height: 1.2;
   color: var(--text-on-light); border: 1px solid var(--border-light-strong); border-radius: var(--radius-tag); transition: background var(--t-fast); }
-.tag.is-active, .tag[aria-pressed="true"] { border-color: var(--text-on-light); background: rgba(213, 199, 181, .4); }
+.tag[aria-pressed="true"] { border-color: var(--text-on-light); background: rgba(213, 199, 181, .4); }
 
 /* ---------- 7. SECTION LABEL ----------
    <p class="section-label">Upcoming adventures</p>   (--accent-on-light on paper; --accent under dark parents via --accent-text, tokens.css §13) */
@@ -243,7 +231,6 @@ h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
    „ înaintea primei litere din primul <p>, ” imediat după ultima literă din ultimul <p>.
    Inline, fără poziționare absolută, ca să nu apară deasupra textului sau pe un rând separat.
    Nu scrie ghilimele în text și nu adăuga span-uri pentru ele.
-   Abatere intenționată de la site-nou/htdocs (cerere client, 2026-12-11).
    <blockquote class="quote-block"><p>In this community, there are no strangers.</p></blockquote>  (sits on .bg-paper / .bg-paper-alt) */
 blockquote > p:first-of-type::before { content: var(--quote-open); }
 blockquote > p:last-of-type::after { content: var(--quote-close); }
@@ -252,7 +239,7 @@ blockquote > p:last-of-type::after { font-family: var(--quote-mark-font); font-s
 .quote-block { position: relative; max-width: 800px; font-family: var(--font-display); font-size: var(--fs-quote); line-height: 1.45; font-weight: var(--fw-regular); color: var(--text-on-light); padding-left: 0; }
 
 /* ---------- 16. FOOTER ----------
-   Abatere intenționată de la site-nou/htdocs (cerere client, 2026-12-11): 4 coloane + sub-footer.
+   4 coloane + sub-footer (cerere client, 2026-12-11).
    <footer class="site-footer bg-coal">
      <div class="container site-footer__inner">
        <div class="site-footer__col">logo · .site-footer__contact</div>
@@ -380,7 +367,7 @@ blockquote > p:last-of-type::after { font-family: var(--quote-mark-font); font-s
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-/* ---- brand logo (site-nou): traced mark from logo-final.png ---- */
+/* ---- brand logo: traced mark (assets/logo-mark.svg, inline) ---- */
 .logo__mark--brand { width: 72.8px; height: auto; aspect-ratio: 1389 / 717; display: block; }
 .logo__mark--brand .logo__peaks { fill: var(--logo-peaks); }
 .logo__mark--brand .logo__sun   { fill: var(--logo-sun); }
@@ -391,7 +378,7 @@ blockquote > p:last-of-type::after { font-family: var(--quote-mark-font); font-s
 .site-header--light .logo__mark--brand { --logo-peaks: var(--forest-night); }
 .site-header--light.menu-open .logo__mark--brand { --logo-peaks: var(--text-on-dark); }
 
-/* footer contact column (site-nou) */
+/* footer contact column */
 .site-footer__contact { display: flex; flex-direction: column; align-items: flex-start; font-size: var(--fs-small); color: var(--text-on-dark-muted); }
 .site-footer__contact a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); color: inherit; text-decoration: none; }
 .site-footer__contact a:hover { color: var(--accent); }

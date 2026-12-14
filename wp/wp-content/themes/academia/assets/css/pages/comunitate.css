@@ -1,7 +1,6 @@
 /* ==========================================================================
-   COMUNITATE.HTML - page-specific styles
+   COMUNITATE (page-comunitate.php) - page-specific styles
    Requires tokens.css + base.css. Mobile-first, zero max-width queries.
-   Rebuilt from the approved original design (academia-de-alergare/community.css).
    Contents: 1 hero  2 separator  3 stories (trail)  4 story popups (:target)
              5 quote  6 closing CTA
    Breakpoints: sm 40em · md 48em · lg 64em · xl 80em. Trail layout only from 64em.

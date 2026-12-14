@@ -14,7 +14,7 @@ $academia_error = isset( $_GET['eroare'] ) ? academia_discussion_message( saniti
 ?>
 
 <?php if ( academia_section_on( 'hero' ) ) : ?>
-<!-- 1. BUN VENIT -->
+<?php /* 1. BUN VENIT */ ?>
 <section class="contact-hero bg-coal" aria-labelledby="contact-h1">
   <div class="container contact-hero__inner">
     <?php
@@ -30,7 +30,7 @@ $academia_error = isset( $_GET['eroare'] ) ? academia_discussion_message( saniti
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'form' ) ) : ?>
-<!-- 2. FORMULAR + DATE DE CONTACT REALE -->
+<?php /* 2. FORMULAR + DATE DE CONTACT REALE */ ?>
 <section class="contact-section section bg-paper torn-top" aria-labelledby="contact-form-h">
   <div class="container contact-grid">
     <div class="form-wrap">
@@ -120,7 +120,7 @@ $academia_error = isset( $_GET['eroare'] ) ? academia_discussion_message( saniti
     <aside class="contact-info" aria-labelledby="contact-info-h">
       <h2 class="contact-info__title" id="contact-info-h"><?php academia_text('contact_info_title'); ?></h2>
       <ul class="contact-info__list">
-        <li><a href="<?php echo esc_attr( 'mailto:' . academia_global_field( 'email' ) ); ?>"><svg class="icon" aria-hidden="true" data-icon="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span><?php echo esc_html( academia_global_field( 'email' ) ); ?></span></a></li>
+        <li><a href="<?php echo esc_attr( 'mailto:' . academia_global_field( 'email' ) ); ?>"><?php academia_icon( 'mail' ); ?><span><?php echo esc_html( academia_global_field( 'email' ) ); ?></span></a></li>
         <li><a href="<?php echo esc_attr( 'tel:' . academia_global_field( 'phone_href' ) ); ?>"><?php academia_icon( 'phone' ); ?><span><?php echo esc_html( academia_global_field( 'phone' ) ); ?></span></a></li>
         <li><a href="<?php echo esc_url( 'https://wa.me/' . ltrim( academia_global_field( 'phone_href' ), '+' ) ); ?>" rel="noopener"><svg class="icon" aria-hidden="true" data-icon="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-5.1A7.5 7.5 0 1 1 20.5 11.5z"/></svg><span>WhatsApp: <?php echo esc_html( academia_global_field( 'phone' ) ); ?></span></a></li>
       </ul>
@@ -150,7 +150,7 @@ $academia_error = isset( $_GET['eroare'] ) ? academia_discussion_message( saniti
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'next' ) ) : ?>
-<!-- 3. CE URMEAZĂ DUPĂ CE TRIMIȚI -->
+<?php /* 3. CE URMEAZĂ DUPĂ CE TRIMIȚI */ ?>
 <section class="section bg-paper-alt torn-top" aria-labelledby="next-h">
   <div class="container">
     <div class="section__head">

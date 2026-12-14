@@ -69,7 +69,7 @@ acf_add_local_field_group(
 			academia_field_text( 'despre', 'return_label', __( 'Etichetă secțiune', 'academia' ) ),
 			academia_field_text( 'despre', 'return_title', __( 'Titlu secțiune', 'academia' ) ),
 			academia_field_textarea( 'despre', 'return_text_1', __( 'Paragraf 1', 'academia' ), 4, __( 'Decizia clientului (2026-12-07): secțiunea publică povestea maternității, inclusiv numele fiicei, Ana Maria. Nu scoate numele.', 'academia' ) ),
-			academia_field_textarea( 'despre', 'return_quote', __( 'Citat pe fond întunecat', 'academia' ), 3, __( 'Citat verbatim, verificat de orchestrator în sursă (sport.ro, 25 iunie 2025). E între ghilimele în pagină - nu modifica formularea; orice altă variantă despre maternitate rămâne NECONFIRMATĂ și nu se citează.', 'academia' ) ),
+			academia_field_textarea( 'despre', 'return_quote', __( 'Citat pe fond întunecat', 'academia' ), 3, __( 'Citat verbatim, verificat în sursă (sport.ro, 25 iunie 2025). E între ghilimele în pagină - nu modifica formularea; orice altă variantă despre maternitate rămâne NECONFIRMATĂ și nu se citează.', 'academia' ) ),
 			academia_field_textarea( 'despre', 'return_text_2', __( 'Paragraf 2', 'academia' ), 4 ),
 			academia_field_text( 'despre', 'return_photo_alt', __( 'Fotografie - text alternativ', 'academia' ), __( 'Descrie fotografia de lângă acest text, pentru cititoarele de ecran. Rescrie-o când schimbi fotografia - descrierea veche nu mai e corectă.', 'academia' ) ),
 			academia_field_image( 'despre', 'return_photo', __( 'Fotografie - înlocuire', 'academia' ), __( 'Opțional. Dacă încarci o fotografie, ea înlocuiește fotografia implicită de temă din această secțiune. Las-o goală ca să rămână fotografia aprobată. Portret, proporția 4:5, altfel se va decupa.', 'academia' ) ),

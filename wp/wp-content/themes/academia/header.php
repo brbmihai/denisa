@@ -30,7 +30,6 @@
 			array(
 				'theme_location' => 'primary',
 				'container'      => false,
-				'menu_class'     => 'site-nav__list',
 				'depth'          => 2,
 				'walker'         => new Academia_Nav_Walker(),
 				'fallback_cb'    => false,

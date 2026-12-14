@@ -26,7 +26,7 @@ $comunitate_members = academia_rows('members');
 ?>
 
 <?php if ( academia_section_on( 'hero' ) ) : ?>
-<!-- HERO -->
+<?php /* HERO */ ?>
 <section class="hero hero--comunitate bg-coal" aria-labelledby="hero-h">
   <?php
 	academia_picture(
@@ -60,7 +60,7 @@ $comunitate_members = academia_rows('members');
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'sep' ) ) : ?>
-<!-- SEPARATOR (replaces the filter tabs - no filtering, client decision) -->
+<?php /* SEPARATOR (replaces the filter tabs - no filtering, client decision) */ ?>
 <div class="c-sep bg-dark">
   <div class="c-sep__inner">
     <span class="c-sep__rule" aria-hidden="true"></span>
@@ -71,7 +71,7 @@ $comunitate_members = academia_rows('members');
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'stories' ) ) : ?>
-<!-- MEMBER STORIES -->
+<?php /* MEMBER STORIES */ ?>
 <section class="c-stories bg-dark" aria-labelledby="stories-h">
   <h2 id="stories-h" class="visually-hidden"><?php academia_text('stories_heading'); ?></h2>
   <svg class="trail" viewBox="0 0 1440 2000" preserveAspectRatio="none" aria-hidden="true">
@@ -124,8 +124,8 @@ $comunitate_members = academia_rows('members');
   </ul>
 </section>
 
-<!-- STORY POPUPS - one per athlete, opened by the CTA in the card above.
-     Pure CSS (:target): without JS they open and close the same way. Quotes are VERBATIM. -->
+<?php /* STORY POPUPS - one per athlete, opened by the CTA in the card above.
+     Pure CSS (:target): without JS they open and close the same way. Quotes are VERBATIM. */ ?>
 <?php foreach ( $comunitate_members as $comunitate_m ) : ?>
 <div class="story" id="cuvintele-<?php echo esc_attr( $comunitate_m['slug'] ); ?>" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( 'Povestea - ' . $comunitate_m['name'] ); ?>" tabindex="-1">
   <a class="story__backdrop" href="#membrul-<?php echo esc_attr( $comunitate_m['slug'] ); ?>" aria-label="Închide" tabindex="-1"></a>
@@ -163,7 +163,7 @@ $comunitate_members = academia_rows('members');
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'quote' ) ) : ?>
-<!-- QUOTE -->
+<?php /* QUOTE */ ?>
 <section class="c-quote torn-top torn--b" aria-label="Citat din comunitate">
   <?php
 	academia_picture(
@@ -186,7 +186,7 @@ $comunitate_members = academia_rows('members');
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'cta' ) ) : ?>
-<!-- CLOSING CTA -->
+<?php /* CLOSING CTA */ ?>
 <section class="comunitate-cta bg-dark torn-top section--sm" aria-labelledby="final-h">
   <div class="container comunitate-cta__inner">
     <h2 id="final-h"><?php academia_text('final_title'); ?></h2>

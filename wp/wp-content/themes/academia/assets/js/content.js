@@ -1,4 +1,4 @@
-/* Content components - progressive enhancement. Load with <script src="js/content.js" defer>.
+/* Content components - progressive enhancement. Loaded on the journal and articles (inc/profiles.php).
    Without JS: filter chips stay hidden (all articles visible), gallery links open the image. */
 (function () {
   'use strict';

@@ -16,7 +16,7 @@ get_header();
 ?>
 
   <?php if ( academia_section_on( 'hero' ) ) : ?>
-  <!-- HERO -->
+  <?php /* HERO */ ?>
   <section class="hero hero--incepatori bg-coal" aria-labelledby="hero-h">
     <?php
     academia_picture( array(
@@ -48,7 +48,7 @@ get_header();
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'fears' ) ) : ?>
-  <!-- FRICILE TALE SUNT NORMALE -->
+  <?php /* FRICILE TALE SUNT NORMALE */ ?>
   <section class="section bg-paper torn-top" aria-labelledby="fears-title">
     <div class="container">
       <div class="section__head">
@@ -72,7 +72,7 @@ get_header();
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'goals' ) ) : ?>
-  <!-- OBIECTIVE POSIBILE -->
+  <?php /* OBIECTIVE POSIBILE */ ?>
   <section class="section bg-paper-alt" aria-labelledby="goals-title">
     <div class="container split">
       <figure class="split__media">
@@ -107,7 +107,7 @@ get_header();
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'steps' ) ) : ?>
-  <!-- PRIMII PAȘI -->
+  <?php /* PRIMII PAȘI */ ?>
   <section class="section bg-forest torn-top" aria-labelledby="steps-title">
     <div class="container container--narrow">
       <div class="section__head center">
@@ -135,7 +135,7 @@ get_header();
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'change' ) ) : ?>
-  <!-- CE SE SCHIMBĂ -->
+  <?php /* CE SE SCHIMBĂ */ ?>
   <section class="section bg-paper" aria-labelledby="change-title">
     <div class="container split split--media-right">
       <figure class="split__media">
@@ -164,7 +164,7 @@ get_header();
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'story' ) ) : ?>
-  <!-- O POVESTE REALĂ -->
+  <?php /* O POVESTE REALĂ */ ?>
   <section class="section section--lg bg-coal torn-top story-band" aria-labelledby="story-title">
     <div class="container container--narrow">
       <div class="section__head">
@@ -184,7 +184,7 @@ get_header();
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'faq' ) ) : ?>
-  <!-- FAQ -->
+  <?php /* FAQ */ ?>
   <?php
 	get_template_part(
 		'template-parts/faq',
@@ -200,7 +200,7 @@ get_header();
   <?php endif; ?>
 
   <?php if ( academia_section_on( 'cta' ) ) : ?>
-  <!-- CTA FINAL -->
+  <?php /* CTA FINAL */ ?>
   <?php
 	get_template_part(
 		'template-parts/cta-band',

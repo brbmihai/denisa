@@ -13,7 +13,7 @@ get_header();
 ?>
 
 <?php if ( academia_section_on( 'hero' ) ) : ?>
-<!-- 1. HERO -->
+<?php /* 1. HERO */ ?>
 <section class="hero hero--trail bg-coal" aria-labelledby="hero-h">
   <?php
 	academia_picture(
@@ -47,7 +47,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'goals' ) ) : ?>
-<!-- 2. OBIECTIVUL TĂU -->
+<?php /* 2. OBIECTIVUL TĂU */ ?>
 <section class="trail-goals bg-paper-alt torn-top section--sm" aria-labelledby="goals-h">
   <div class="container">
     <div class="section__head">
@@ -66,7 +66,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'demands' ) ) : ?>
-<!-- 3. CE CERE CU ADEVĂRAT ALERGAREA MONTANĂ -->
+<?php /* 3. CE CERE CU ADEVĂRAT ALERGAREA MONTANĂ */ ?>
 <section class="trail-demands bg-paper torn-top section" aria-labelledby="demands-h">
   <div class="container">
     <div class="section__head">
@@ -123,7 +123,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'steps' ) ) : ?>
-<!-- 4. CUM FUNCȚIONEAZĂ PREGĂTIREA -->
+<?php /* 4. CUM FUNCȚIONEAZĂ PREGĂTIREA */ ?>
 <section class="trail-steps bg-paper-alt torn-top section" id="programs" aria-labelledby="steps-h">
   <div class="container">
     <div class="section__head">
@@ -152,7 +152,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'story' ) ) : ?>
-<!-- 5. O POVESTE REALĂ -->
+<?php /* 5. O POVESTE REALĂ */ ?>
 <section class="trail-story-section bg-dark torn-top section" aria-labelledby="story-h">
   <div class="container">
     <div class="section__head">
@@ -174,12 +174,12 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'faq' ) ) : ?>
-<!-- 6. FAQ -->
+<?php /* 6. FAQ */ ?>
 <?php get_template_part( 'template-parts/faq', null, array( 'section_class' => 'trail-faq bg-paper-alt torn-top section' ) ); ?>
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'final' ) ) : ?>
-<!-- 7. CTA FINAL -->
+<?php /* 7. CTA FINAL */ ?>
 <?php
 get_template_part(
 	'template-parts/cta-band',

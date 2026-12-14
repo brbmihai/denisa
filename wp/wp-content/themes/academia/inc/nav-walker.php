@@ -17,7 +17,7 @@
  *   </ul>
  *
  * Nicio clasă WordPress (`menu-item`, `current-menu-item`, …) nu se scurge în
- * markup: CSS-ul nu le cunoaște, iar prezența lor ar schimba diff-ul de DOM.
+ * markup: CSS-ul nu le cunoaște.
  *
  * @package academia
  */
@@ -68,8 +68,7 @@ class Academia_Nav_Walker extends Walker_Nav_Menu {
 
 		// Pe 404 și pe căutare nu există o „pagină curentă". WordPress marchează
 		// totuși pagina de articole cu `current_page_parent` acolo, ceea ce ar
-		// aprinde „Jurnal" în meniu pe o pagină de eroare - staticul nu are
-		// niciun `aria-current` pe 404.
+		// aprinde „Jurnal" în meniu pe o pagină de eroare.
 		$no_current = is_404() || is_search();
 
 		// Elementul curent, sau părintele unui element curent.
@@ -87,7 +86,7 @@ class Academia_Nav_Walker extends Walker_Nav_Menu {
 		$indent = str_repeat( '  ', $depth + 4 );
 
 		if ( $depth > 0 ) {
-			// Nivelul 2: <li> curat, <a> fără clasă, exact ca în static.
+			// Nivelul 2: <li> curat, <a> fără clasă.
 			$output .= sprintf(
 				'%s<li><a href="%s"%s>%s</a></li>' . "\n",
 				$indent,
@@ -113,7 +112,7 @@ class Academia_Nav_Walker extends Walker_Nav_Menu {
 		if ( $is_current ) {
 			$attrs .= ' aria-current="page"';
 		} elseif ( $has_current_child ) {
-			// Staticul marchează părintele cu aria-current="true" când e activ
+			// Părintele primește aria-current="true" când e activ
 			// un copil: nu e pagina curentă, dar e ramura curentă.
 			$attrs .= ' aria-current="true"';
 		}

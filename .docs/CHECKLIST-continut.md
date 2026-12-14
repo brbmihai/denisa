@@ -22,7 +22,7 @@
 1. Backup înainte: `.scripts/wpn db export .docs/Backups/pre-continut-$(date +%F-%H%M).sql`.
 2. Aplică **doar** punctele `[x]`, în ordinea din fișier.
 3. Cum scrii, după tipul sursei:
-   - `post N meta KEY` → `.scripts/wpn post meta update N KEY 'text'`. Cheia `_KEY` există deja; nu o atinge. Nu folosi `update_field()` după nume (vezi `inc/seed.php`: repeaterele `steps`/`faq` au nume duplicate între grupuri).
+   - `post N meta KEY` → `.scripts/wpn post meta update N KEY 'text'`. Cheia `_KEY` există deja; nu o atinge. Nu folosi `update_field()` după nume: repeaterele `steps`/`faq` au nume duplicate între grupuri (vezi `.agents/skills/wp-page-content/SKILL.md`).
    - `option KEY` → `.scripts/wpn option update KEY 'text'` (opțiunile „Date generale” au prefixul `academia_options_`).
    - `post N excerpt` → `.scripts/wpn post update N --post_excerpt='text'`.
    - `template FIȘIER` → editează fișierul din `wp/wp-content/themes/academia/`.
@@ -595,7 +595,7 @@ Fondul juridic e în `.docs/CHECKLIST-pagini-legale.md`. Aici sunt doar textele 
   - Propus: Cine oferă planurile Academiei de alergare, ce face site-ul, cum stabilim prețul și dreptul de retragere în 14 zile.
   - De ce: pagina nu are formular de retragere și nici prețuri.
 
-- [-] **C161** · (Q9: tabelul rămâne) · `template page-politica-de-confidentialitate.php:21-27` (tabelul de cookie-uri cu `_ga`, `_gid`, `_gcl_au`, `IDE`, `_fbp` și durate)
+- [-] **C161** · (Q9: tabelul rămâne) · `template page-politica-de-confidentialitate.php:21-27` (tabelul de cookie-uri cu `_ga`, `_gid`, `_gcl_au`, `IDE`, `_fbp` și durate). Notă 2026-12-14: șablonul a fost scos; tabelul e acum în pagina din editor (ID 3)
   - Acum: tabelul are numele și duratele cookie-urilor Google și Meta. `CHECKLIST-pagini-legale.md` (punct bifat) spune: „Fără listă de nume de cookie-uri, fără ID de container, fără durate pentru cookie-urile Google sau Meta.”
   - Propus: tabelul rămâne în politică. În `.docs/CHECKLIST-pagini-legale.md`, din bulletul „Analiză: doar cu acord…” se scoate fraza „Fără listă de nume de cookie-uri, fără ID de container, fără durate pentru cookie-urile Google sau Meta.” și se adaugă: „Tabelul cu cookie-urile (nume, furnizor, scop, durată) rămâne în politică; se actualizează când se schimbă tagurile din GTM.”
 

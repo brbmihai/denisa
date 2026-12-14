@@ -250,7 +250,7 @@ function academia_register_home_fields() {
 					'button_label' => __( 'Adaugă o mărturie', 'academia' ),
 					'min'          => 3,
 					'max'          => 3,
-					'instructions' => __( 'CITATE VERBATIM - sursa: academia-de-alergare/comunitate-alergatori/*.txt. Nu corecta greșeli, nu adaugă diacritice, nu scurta, nu scoate emoji. Sunt cuvintele unor oameni reali.', 'academia' ),
+					'instructions' => __( 'CITATE VERBATIM, exact cum le-au trimis membrii. Nu corecta greșeli, nu adaugă diacritice, nu scurta, nu scoate emoji. Sunt cuvintele unor oameni reali.', 'academia' ),
 					'sub_fields'   => array(
 						academia_field_textarea( 'home_story', 'quote', __( 'Citat (verbatim)', 'academia' ), 4 ),
 						academia_field_text( 'home_story', 'name', __( 'Nume', 'academia' ) ),

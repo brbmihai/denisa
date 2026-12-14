@@ -138,9 +138,9 @@ Doar media de jurnal trece integral prin biblioteca WordPress.
 
 ## Blogul
 
-14 articole, aduse de pe site-ul vechi din `old/`. Slug-urile și ID-urile originale sunt păstrate,
-deci **cele 14 URL-uri rămân aceleași** și nu au nevoie de redirect. Nu schimba structura
-permalink-urilor. Nu mai exporta din `old/`.
+14 articole, aduse de pe site-ul vechi (retras, acum în `.ignore-archives/old/`). Slug-urile și ID-urile
+originale sunt păstrate, deci **cele 14 URL-uri rămân aceleași** și nu au nevoie de redirect. Nu
+schimba structura permalink-urilor. Nu mai exporta de pe site-ul vechi.
 
 52 de atașamente în biblioteca media, toate cele 14 articole au imagine reprezentativă. Un singur
 autor (`Denisa Dragomir`). Categorii: Running, Personal, Recovery, Stories. Tag-urile au fost
@@ -151,7 +151,8 @@ Slug-ul `cum-imi-pot-imbunatati-coborarile__trashed` a fost reparat; cel vechi a
 
 ## Ce NU e făcut
 
-- **Deploy pe live.** Nu e legat. `.scripts/deploy-old*` sunt pentru `old/` și nu se folosesc pentru `wp/`.
-- **SEO dincolo de title + meta description.** Fără JSON-LD, fără sitemap, fără Open Graph.
-- **Placeholdere `[… — de confirmat]`** rămase în câmpuri (politică, membri, echipament, durate,
+- **Deploy pe live.** Nu e legat. `.scripts/deploy-wp-dev.py` urcă `wp/` doar în folderul `dev/` de pe FTPS.
+- **SEO dincolo de title + meta description.** Fără JSON-LD, fără Open Graph. Sitemap-ul e cel din
+  WordPress (`/wp-sitemap.xml`), filtrat în `inc/seo.php`.
+- **Placeholdere `[…, de confirmat]`** rămase în câmpuri (politică, membri, echipament, durate,
   reguli de plată în avans). Se completează din admin.

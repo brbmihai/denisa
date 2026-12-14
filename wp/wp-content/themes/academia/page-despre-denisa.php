@@ -13,8 +13,8 @@ get_header();
 ?>
 
 <?php if ( academia_section_on( 'hero' ) ) : ?>
-<!-- 1. HERO - același tipar ca pe index.html: bandă full-bleed, foto sub header,
-     titlu jos-stânga, CTA unic jos-dreapta. -->
+<?php /* 1. HERO - același tipar ca pe Acasă: bandă full-bleed, foto sub header,
+     titlu jos-stânga, CTA unic jos-dreapta. */ ?>
 <section class="hero hero--despre bg-coal" aria-labelledby="hero-h">
   <?php
 	academia_picture(
@@ -48,7 +48,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'origin' ) ) : ?>
-<!-- 2. DE UNDE PORNESC EU -->
+<?php /* 2. DE UNDE PORNESC EU */ ?>
 <section class="about-origin bg-paper-alt torn-top section--sm" aria-labelledby="origin-h">
   <div class="container container--narrow about-origin__inner prose">
     <p class="section-label"><?php academia_text('origin_label'); ?></p>
@@ -60,7 +60,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'results' ) ) : ?>
-<!-- 3. CE SPUN REZULTATELE (autoritate) -->
+<?php /* 3. CE SPUN REZULTATELE (autoritate) */ ?>
 <section class="about-results bg-paper torn-top section" aria-labelledby="results-h">
   <div class="container container--wide about-results__grid">
     <div class="about-results__text">
@@ -108,7 +108,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'return' ) ) : ?>
-<!-- 4. REVENIREA (maternitate) -->
+<?php /* 4. REVENIREA (maternitate) */ ?>
 <section class="about-return bg-coal torn-top torn-bottom torn--b" aria-labelledby="return-h">
   <div class="container container--wide about-return__grid">
     <div class="about-return__inner">
@@ -142,7 +142,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'practice' ) ) : ?>
-<!-- 5. CUM ANTRENEZ (principii) -->
+<?php /* 5. CUM ANTRENEZ (principii) */ ?>
 <section class="about-practice bg-paper-alt torn-top section" aria-labelledby="practice-h">
   <div class="container container--wide about-practice__grid">
     <div class="about-practice__text">
@@ -173,7 +173,7 @@ get_header();
 <?php endif; ?>
 
 <?php if ( academia_section_on( 'cta' ) ) : ?>
-<!-- 6. CTA FINAL -->
+<?php /* 6. CTA FINAL */ ?>
 <section class="about-cta bg-dark torn-top section--sm" aria-labelledby="cta-h">
   <div class="container about-cta__inner">
     <div>

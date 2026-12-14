@@ -270,7 +270,7 @@ fieldset[aria-invalid="true"] .radio-card__body { border-color: var(--form-error
 
 /* ---------- 15. STICKY MOBILE CTA ----------
    <div class="sticky-cta" data-sticky-cta><a class="btn btn--primary btn--block" href="…">Programează o discuție</a></div>
-   Visible below 48em only. With JS: appears after 320px of scroll and hides near the footer / [data-sticky-hide]. */
+   Visible below 48em only. With JS: appears after 320px of scroll and hides near the footer. */
 .sticky-cta { display: block; position: fixed; z-index: var(--z-sticky-cta); left: 0; right: 0; bottom: 0; padding: 12px var(--space-4) calc(12px + env(safe-area-inset-bottom, 0px));
   background: var(--coal-glass); border-top: 1px solid var(--border-dark); box-shadow: 0 -8px 20px rgba(0, 0, 0, .3); transition: transform var(--t-base), opacity var(--t-base); }
 .sticky-cta .btn { width: 100%; white-space: normal; }

@@ -1,11 +1,8 @@
 /* ==========================================================================
-   JURNAL - pagina nu exista în site-nou/htdocs (nu are design static propriu,
-   vezi WP-CONTRACT.md). Componentele sunt deja desenate, neutilizate, în
-   components/content.css (.journal-*, .breadcrumbs, .article-*, .author-box,
-   .share, .related__head, .gallery, .lightbox) - acest fișier adaugă DOAR
-   spațierea dintre ele pe care content.css nu o definește (acolo componentele
-   sunt randate izolat, într-o galerie de componente, niciodată una după alta
-   într-o pagină reală). Mobile-first, `min-width` only, tokeni only.
+   JURNAL - componentele (.journal-*, .breadcrumbs, .article-*, .author-box,
+   .share, .related__head, .gallery, .lightbox) stau în components/content.css;
+   acest fișier adaugă doar spațierea dintre ele în pagină.
+   Mobile-first, `min-width` only, tokeni only.
    Se încarcă pe home.php, single.php, archive.php, category.php, search.php
    (profilurile __blog/__single din inc/profiles.php).
    ========================================================================== */

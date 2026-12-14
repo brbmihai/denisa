@@ -110,9 +110,8 @@ function academia_page_profiles() {
 			'js'         => array( 'main' ),
 			'hero'       => '404_hero',
 		),
-		// Jurnalul nu există în static; folosește componentele deja desenate
-		// din content.css (.journal-*, .article-*) plus filtrul și lightbox-ul
-		// din content.js.
+		// Jurnalul: componentele din content.css (.journal-*, .article-*) plus
+		// filtrul și lightbox-ul din content.js.
 		'__blog' => array(
 			'body_class' => 'page-jurnal',
 			'page_css'   => 'jurnal',
@@ -179,7 +178,7 @@ function academia_current_profile() {
 			'body_class' => '',
 			'page_css'   => null,
 			'components' => array( 'content' ),
-			'js'         => array( 'main', 'content' ),
+			'js'         => array( 'main' ),
 			'hero'       => null,
 		);
 

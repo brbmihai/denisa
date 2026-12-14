@@ -53,7 +53,7 @@ Comportament:
 - Consent Mode v2, implementare `gtag`: implicit totul **denied**, apoi `update` la alegere. `ads_data_redaction` și `url_passthrough` sunt pornite.
 - Butonul flotant al pluginului e oprit. Nu repune bannerul vechi din temă (`data-cookie`, `localStorage` `cookie-consent`).
 
-Politica de confidențialitate (inclusiv cookie-uri) e în șablonul temei; consimțământul pe contact trimite la aceeași pagină.
+Politica de confidențialitate (inclusiv secțiunea `#cookie-uri`) e conținut de blocuri, editat în admin pe pagina cu ID 3; tabelul de cookie-uri se ține identic cu lista din Pressidium. Consimțământul pe contact trimite la aceeași pagină, iar `/politica-de-cookie-uri/` e 301 spre `#cookie-uri`.
 
 ---
 
@@ -133,9 +133,6 @@ Erori utilizator: `?eroare=turnstile` pe contact (mesaj în română).
 ```bash
 # Contact randează cu Turnstile (când cheile sunt setate)
 curl -sk 'https://wp.denisadragomir.ro/contact/' | grep -o 'cf-turnstile'
-
-# Paritate text contact (fără widget în static — așteptat diff structural dacă compari HTML complet)
-.scripts/parity-text.py contact/ site-nou/htdocs/contact.html
 ```
 
 Test manual: trimite formularul pe `/contact/` după ce challenge-ul Turnstile e trecut; verifică **Cereri de discuție** în admin.

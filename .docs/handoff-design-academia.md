@@ -6,7 +6,7 @@ Utilizatorul a cerut un audit vizual al site-ului local WordPress, zece SVG-uri 
 
 ## Materiale de evaluat
 
-- [Demo SVG și cele patru exemple în pagini](prototip-design-alergare/index.html). Planșa are zece desene disponibile individual și compară suprafețe deschise și închise. Exemplele acoperă Acasă, Trail, Asfalt și Începători. [Arhiva cu demo-ul și SVG-urile](prototip-design-alergare.zip).
+- [Demo SVG și cele patru exemple în pagini](prototip-design-alergare/index.html). Planșa are zece desene disponibile individual și compară suprafețe deschise și închise. Exemplele acoperă Acasă, Trail, Asfalt și Începători.
 - [Demo pentru fundalul citatului din Comunitate](prototip-fundal-comunitate/index.html). Include schița găsită în arhivă, un munte nou generat cu ImageGen, o panoramă întunecată de test și o aproximare a variantei WordPress. Are comutator pentru mobil, linkuri de descărcare și promptul de generare.
 - [Mockupul de referință](<../academia-de-alergare/source/mockups/Mountain-inspired website design mockup.png>) este un PNG aplatizat. [Directorul cu grafica separată](../academia-de-alergare/denisa_separate_background_assets/) conține deja [o schiță montană transparentă de 1165 × 407 px](<../academia-de-alergare/denisa_separate_background_assets/6d5ba2e0-2b24-4d5c-b23b-afb71e3d3246 (copy 1).png>). [WebP-ul de evaluare](prototip-fundal-comunitate/media/schita-arhiva.webp) este derivat din acel fișier. [Varianta generată](prototip-fundal-comunitate/media/munte-creion.webp) este o alternativă pentru un desen mai amplu. Fotografia întunecată din arhivă are 375 × 247 px și servește ca mostră pentru direcția fotografică.
 

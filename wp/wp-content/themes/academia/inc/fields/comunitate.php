@@ -76,7 +76,7 @@ function academia_register_fields_comunitate() {
 							'tabs'         => 'visual',
 							'toolbar'      => 'basic',
 							'media_upload' => 0,
-							'instructions' => __( 'TEXT VERBATIM - sursa e academia-de-alergare/comunitate-alergatori/{slug}.txt. Nu corecta greșeli de scriere, nu restaura diacritice lipsă, nu scurta, nu scoate emoji, nu reformulezi. Consimțământul acoperă exact ce a scris persoana, nu o rescriere a ei. Fiecare paragraf separat e un <p> propriu - nu le uni.', 'academia' ),
+							'instructions' => __( 'TEXT VERBATIM, exact cum l-a trimis membrul. Nu corecta greșeli de scriere, nu restaura diacritice lipsă, nu scurta, nu scoate emoji, nu reformulezi. Consimțământul acoperă exact ce a scris persoana, nu o rescriere a ei. Fiecare paragraf separat e un <p> propriu - nu le uni.', 'academia' ),
 						),
 						academia_field_text( 'comunitate_member', 'photo_slug', __( 'Baza fișierelor foto (fallback tehnic)', 'academia' ), __( 'Numele de bază al fișierelor din assets/img/ (ex. „comunitate-adina" pentru comunitate-adina-240.jpg / -480.jpg / .webp). Nu intră în biblioteca media - e fotografia fixă de temă folosită cât timp „Portretul membrului" de mai jos rămâne gol. Nu schimba fără ca fișierele noi să existe deja pe disc.', 'academia' ) ),
 						academia_field_text( 'comunitate_member', 'alt', __( 'Text alternativ al fotografiei', 'academia' ), __( 'Descrie fotografia pentru cititoarele de ecran. Rescrie-o când încarci un portret nou mai jos - descrierea veche nu mai e corectă.', 'academia' ) ),
