@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <title>Pantof de trail cu crampoane</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; --wash: #66755f; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; --wash: #9aa690; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+      .soft { opacity: .38; }
+      .faint { opacity: .19; }
+      .wash { fill: var(--wash); fill-opacity: .11; stroke: none; }
+    </style>
+    <path class="wash" d="m10 46 3-22 6-6 7 9 8 4 14-9 9 5 9 13 15 3q10 3 9 13l-12 4-24 1-16-5-24 2-4-5Z"/>
+    <path d="m10 46 3-22 6-6 7 9 8 4 14-9 9 5 9 13 15 3q10 3 9 13l-12 4-24 1-16-5-24 2-4-5Z"/>
+    <path d="m13 57 4 5h6l3-5m5 0 4 5h6l3-4m4 1 4 5h6l3-3m5 0 4 3h7l3-5M10 49l27-4 17 6 20 2q9-1 15-5"/>
+    <path class="soft" d="m13 44 8-7 8 4 6-4m5 7 5-5 9 5 7-4 6 5"/>
+    <path class="accent" d="m43 32 8-4m-3 9 9-4m-2 8 7-3m-3 17 10 1"/>
+</svg>

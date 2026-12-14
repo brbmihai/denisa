@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# WP-CLI for the new WordPress build in wp/ (PHP 8.1 = the vhost's FPM version).
+exec php8.1 /media/mihai/data/www/denisadragomir/.scripts/wp-cli.phar --path=/media/mihai/data/www/denisadragomir/wp "$@"

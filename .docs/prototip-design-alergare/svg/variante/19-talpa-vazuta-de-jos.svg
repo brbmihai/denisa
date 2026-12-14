@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Talpă văzută de jos</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M80 8 C100 8 106 26 104 44 C102 58 96 66 96 78 C96 92 64 92 64 78 C64 66 56 56 56 40 C56 22 62 8 80 8Z" /><path d="M66 20h24" opacity=".6"/><path d="M68 29h20" opacity=".6"/><path d="M70 38h24" opacity=".6"/><path d="M72 47h20" opacity=".6"/><path d="M74 56h24" opacity=".6"/><path d="M70 80h20M72 86h16" class="accent" />
+</svg>

@@ -1,0 +1,78 @@
+# Logs
+*.log
+old-access.log
+old-error.log
+
+# Secrets
+.docs/.env
+.docs/live-import.env
+.docs/wp-integrations.env
+.env
+.env.*
+!.docs/.env.example
+!.docs/live-import.env.example
+
+# TLS keys (wildcard cert for local dev)
+cert/*.pem
+cert/*-key.pem
+*.key
+*.p12
+*.pfx
+
+# OS / editor
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/settings.json
+.vscode/launch.json
+
+# Python
+.scripts/__pycache__/
+*.pyc
+
+# Archives / backups (keep out of deploy tooling)
+.docs/deploy-old.zip
+.docs/deploy-old.log
+.docs/deploy/
+
+# Large local backup bundles
+denisa/**/*.zip
+denisa/**/*.gz
+
+# ---- Fresh history, 2026-12-07 ----
+# Retired design archives — reference only, never deployed
+.ignore-archives/
+
+# Local backups and deploy bundles (hundreds of MB, two files over GitHub's 100MB limit)
+.docs/Backups/
+.docs/deploy/
+
+# Local dev TLS (mkcert wildcard) — a private key was tracked in the old history
+cert/
+
+# WordPress environment config: DB credentials and auth salts.
+# Set on the host from LIVE_DB_*, WP_HOME and WP_SITEURL (see CLAUDE.md).
+old/wp-config.php
+
+# Scratch output
+*.log
+
+# ---- WordPress nou (wp/), 2026-12-08 ----
+# Urmărim DOAR tema copil. Core-ul, pluginurile și uploads se reinstalează
+# oricând cu wp-cli; tema e singura muncă proprie.
+wp/*
+!wp/wp-content/
+wp/wp-content/*
+!wp/wp-content/themes/
+wp/wp-content/themes/*
+!wp/wp-content/themes/academia/
+wp/wp-content/themes/academia/assets/img/
+
+# Capturi de paritate (regenerabile cu .scripts/parity-visual.py)
+.docs/parity/
+
+# Root wp-config (dev reference with credentials) and local audit scratch
+/wp-config.php
+.docs/wp-config.dev-reference.php
+.docs/audit-lighthouse-tmp/

@@ -1,0 +1,62 @@
+/* ABOUT page — mobile-first: base = mobile, min-width enhancements (40/48/64/80em). */
+.page-about { overflow-x: hidden; }
+
+/* ---- Hero ----
+   Banner-ul comun .hero (base.css §17). Aici rămâne doar punctul focal: pe telefon
+   cadrul se taie lateral, iar Denisa trebuie să rămână în el. */
+.hero--despre .hero__bg { object-position: 20% center; }
+
+/* ---- De unde pornesc eu ---- */
+.about-origin__inner { max-width: var(--measure-text); }
+.about-origin__quote { margin-top: var(--stack-block); }
+
+/* ---- Ce spun rezultatele ---- */
+.about-results__grid { display: grid; grid-template-columns: 1fr; gap: var(--stack-block); align-items: start; }
+.results-list { display: grid; gap: var(--space-5); margin-top: var(--stack-heading); }
+.results-list li { display: grid; gap: var(--space-4); align-items: start; padding-left: var(--space-4); border-left: 2px solid var(--accent); }
+.results-list span { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-body); }
+.about-results__photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--card-gap); }
+.about-results__photos picture { display: block; }
+.about-results__photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-photo); box-shadow: var(--shadow-soft); display: block; aspect-ratio: 4 / 5; }
+
+/* ---- Revenirea (maternitate) ---- */
+.about-return { padding-block: var(--section-y); }
+.about-return__inner { max-width: var(--measure-text); display: grid; gap: var(--stack-text); }
+.about-return__inner > :first-child { margin-top: 0; }
+.about-return__inner h2 { color: var(--text-on-dark); }
+.about-return__quote { position: relative; margin-block: var(--space-3); padding-left: var(--space-6); border-left: 2px solid var(--accent); }
+.about-return__quote p { font-family: var(--font-display); font-size: var(--fs-quote); line-height: 1.45; color: var(--text-on-dark); }
+.about-return__mark { display: block; font-family: var(--font-display); font-size: calc(var(--fs-base) * var(--r4)); line-height: .6; color: var(--accent); margin-bottom: var(--space-2); }
+.about-return__mark--close { text-align: right; margin-top: var(--space-2); margin-bottom: 0; }
+
+/* ---- Cum antrenez (principii) ---- */
+.about-practice__grid { display: grid; grid-template-columns: 1fr; gap: var(--stack-block); align-items: start; }
+.about-practice__text .quote-block { margin-top: var(--stack-block); }
+.about-practice__note { margin-top: var(--space-5); }
+.about-practice__photo { margin: 0; }
+.about-practice__photo img { width: 100%; height: auto; border-radius: var(--radius-photo); box-shadow: var(--shadow-paper); display: block; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ---- CTA final ---- */
+.about-cta__inner { display: grid; grid-template-columns: 1fr; gap: var(--stack-block); align-items: start; }
+.about-cta__inner .lead { max-width: var(--measure-lead); }
+
+/* ---- sm 640 ---- */
+@media (min-width: 40em) {
+  .about-results__photos { gap: var(--space-6); }
+}
+
+/* ---- md 768 ---- */
+@media (min-width: 48em) {
+  .about-results__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--grid-gap-lg); }
+  .about-results__photos { grid-template-columns: 1fr; }
+  .about-practice__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--grid-gap-lg); }
+  .about-practice__photo { order: 2; }
+  .about-cta__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+}
+
+/* ---- lg 1024 ---- */
+@media (min-width: 64em) {
+  .hero--despre .hero__bg { object-position: center 42%; }
+  .about-return__inner { margin-inline: auto; }
+  .about-results__photos { grid-template-columns: repeat(2, 1fr); }
+}

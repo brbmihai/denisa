@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 84" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <title>Urme de talpă pe teren</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; --wash: #66755f; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; --wash: #9aa690; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+      .soft { opacity: .38; }
+      .faint { opacity: .19; }
+      .wash { fill: var(--wash); fill-opacity: .11; stroke: none; }
+    </style>
+    <g transform="translate(16 28) rotate(-23 17 26)">
+      <path class="wash" d="M18 1C8 1 4 11 5 22l3 11-2 10c0 12 18 12 21 1l-1-9 5-14C34 9 28 1 18 1Z"/>
+      <path d="M18 1C8 1 4 11 5 22l3 11-2 10c0 12 18 12 21 1l-1-9 5-14C34 9 28 1 18 1Z"/>
+      <path class="accent" d="m10 13 7 5 9-6m-15 9 6 5 8-5m-13 18 5-3 5 3m-11 6 5-3 6 3"/>
+    </g>
+    <g transform="translate(59 3) rotate(13 17 26)">
+      <path d="M18 1C8 1 4 11 5 22l3 11-2 10c0 12 18 12 21 1l-1-9 5-14C34 9 28 1 18 1Z"/>
+      <path class="accent" d="m10 13 7 5 9-6m-15 9 6 5 8-5m-13 18 5-3 5 3m-11 6 5-3 6 3"/>
+    </g>
+    <path class="faint" d="m9 37 6-5m35 36 7-4m37-41 5-5m-4 36 4 2"/>
+</svg>

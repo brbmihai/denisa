@@ -1,0 +1,487 @@
+/* ==========================================================================
+   DENISA DRAGOMIR - BASE + SHARED COMPONENTS
+   Requires tokens.css. Every value below is a token. See ../README-components.md
+   Contents
+     (MOBILE-FIRST: base = mobile; enhance with min-width 40em / 48em / 64em / 80em.)
+     1 Reset & base            7 Section label / eyebrow        13 Polaroid + tape
+     2 Typography              8 Backgrounds (paper / dark)     14 Quote block
+     3 Layout helpers          9 Torn-paper dividers            15 Event rows
+     4 Header / nav            10 Handwritten notes             16 Footer
+     5 Buttons + links         11 Feature rows / belief list    17 Hero (shared)
+     6 Tags + stat box         12 Program card                  18 Responsive
+   ========================================================================== */
+
+/* ---------- 1. RESET & BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body);
+  font-weight: var(--fw-regular); color: var(--text-body); background: var(--bg-dark);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent-fill); color: var(--white); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: var(--z-menu); background: var(--accent-fill); color: var(--white); padding: 8px 14px; }
+.skip-link:focus { top: 12px; }
+
+/* ICONS: <svg class="icon"> - 24px line icon, 1.5px stroke. Size modifiers below. */
+.icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon--sm { width: 18px; height: 18px; }
+.icon--lg { width: 32px; height: 32px; }
+.icon--xl { width: 40px; height: 40px; }
+
+/* ---------- 2. TYPOGRAPHY ---------- */
+/* Headings use Vollkorn. Colour follows context (.bg-dark / .bg-paper set --heading-color). */
+h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h1-home { font-family: var(--font-display); font-weight: var(--fw-medium); letter-spacing: var(--ls-display); color: var(--heading-color, inherit); }
+.h1-home { font-size: var(--fs-h1-home); line-height: var(--lh-tight); }
+h1, .h1 { font-size: var(--fs-h1); line-height: 1.05; }
+h2, .h2 { font-size: var(--fs-h2); line-height: var(--lh-heading); }
+.h2--sm { font-size: var(--fs-h2-sm); }
+h3, .h3 { font-size: var(--fs-h3); line-height: var(--lh-heading); }
+h4, .h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); font-weight: var(--fw-medium); }
+.lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--lead-color, inherit); }
+.small { font-size: var(--fs-small); line-height: var(--lh-small); }
+.muted { color: var(--text-muted); }
+.stat-num { font-family: var(--font-body); font-weight: var(--fw-light); font-size: var(--fs-stat); line-height: 1; letter-spacing: .01em; }
+.label { font-family: var(--font-body); font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; line-height: 1.4; }
+/* Heading -> text -> CTA rhythm: opt in with .prose (or .stack / .section__head / .cta-row) */
+.prose > * + * { margin-top: var(--stack-text); }
+.prose > :is(h1, h2, h3, h4) + * { margin-top: var(--stack-heading); }
+.prose > :is(h1, h2, h3, h4) { margin-top: calc(var(--stack-block) * .6); }
+.prose > :first-child { margin-top: 0; }
+.prose > p { max-width: var(--measure-text); }
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+.container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.container--wide { max-width: var(--container-wide); }
+.container--narrow { max-width: calc(var(--container-narrow) + 2 * var(--gutter)); }
+/* Section rhythm: .section (md) | .section--sm | .section--lg */
+.section { position: relative; padding-block: var(--section-y); }
+.section--sm { padding-block: var(--section-y-sm); }
+.section--lg { padding-block: var(--section-y-lg); }
+/* torn-top sections: compensate for the overlap strip */
+.section.torn-top { padding-top: calc(var(--section-y) + var(--torn-h) / 2); }
+.section--sm.torn-top { padding-top: calc(var(--section-y-sm) + var(--torn-h) / 2); }
+.section--lg.torn-top { padding-top: calc(var(--section-y-lg) + var(--torn-h) / 2); }
+.section__head { display: grid; gap: var(--stack-heading); margin-bottom: var(--stack-block); }
+.section__head > * { margin-top: 0; }
+.section__head h2 + p { max-width: var(--measure-lead); }
+.cta-row { margin-top: var(--stack-cta); display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; }
+.stack > * + * { margin-top: var(--stack, var(--stack-text)); }
+.stack--lg { --stack: var(--space-6); }
+.stack--heading { --stack: var(--stack-heading); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--space-5)); }
+.grid { display: grid; gap: var(--gap, var(--card-gap)); }
+.grid--3, .grid--4 { grid-template-columns: 1fr; }
+.center { text-align: center; }
+
+/* ---------- 4. HEADER / NAV ----------
+   <header class="site-header [site-header--light]">
+     <div class="site-header__inner">
+       <a class="logo" href="index.html"><svg class="icon logo__mark">…i-mark…</svg><span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span></a>
+       <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">…i-menu…</button>
+       <nav class="site-nav" id="primary-nav" aria-label="Primary">
+         <ul class="site-nav__list">
+           <li><a class="site-nav__link" href="index.html" aria-current="page">Home</a></li>
+           <li class="has-dropdown"><button class="site-nav__link site-nav__trigger" aria-expanded="false" aria-haspopup="true">Coaching <svg.icon--sm chevron/></button>
+               <ul class="site-nav__dropdown"><li><a href="ultra-running.html">Ultra Running</a></li>…</ul></li>
+           …
+         </ul>
+         <a class="btn btn--outline-light site-header__cta" href="index.html#join">Join the Club</a>
+       </nav>
+     </div></header>
+   Active page: aria-current="page" on the link (for Coaching: aria-current="true" on the .site-nav__trigger).
+   --light variant = dark text, for headers over paper. header.php adds it via academia_header_is_light() (inc/profiles.php). Header is absolutely positioned over the first section. */
+.site-header { position: absolute; inset: 0 0 auto 0; z-index: var(--z-header); color: var(--text-on-dark); height: var(--header-h); }
+.site-header::before { content: ""; position: absolute; inset: 0 0 -30px 0; background: var(--overlay-hero-top); pointer-events: none; z-index: -1; }
+.site-header--light { color: var(--text-on-light); }
+.site-header--light::before { display: none; }
+.site-header__inner { height: 100%; padding-inline: var(--header-gutter); display: flex; align-items: center; gap: var(--space-5); max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; }
+
+/* Lockup: mark on the left, the two wordmark lines stacked on its right. */
+.logo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; row-gap: 3px; line-height: 1; flex: none; }
+.logo__mark { grid-row: span 2; width: 56px; height: 34px; stroke-width: 1.25; }
+/* "ACADEMIA DE ALERGARE" is a long wordmark: it must shrink on the narrowest
+   phones (320px) or it pushes the burger button off-screen. Grows back at 40em. */
+.logo__name { font-size: 12px; font-weight: var(--fw-medium); letter-spacing: .04em; }
+.logo__sub { font-size: 10px; font-weight: var(--fw-regular); letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+
+/* Mobile (default): full-screen menu overlay. Inline desktop nav from 75em (below). */
+.site-nav { position: fixed; inset: 0; z-index: var(--z-menu); display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: var(--space-6);
+  padding: calc(var(--header-h) + var(--space-5)) var(--header-gutter) calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
+  background: rgba(13, 13, 11, .99); color: var(--text-on-dark); opacity: 0; visibility: hidden; transition: opacity var(--t-base), visibility var(--t-base); overflow-y: auto; overscroll-behavior: contain; }
+.site-nav.is-open { opacity: 1; visibility: visible; }
+.site-nav__list { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); margin: 0; }
+.site-nav__link {
+  position: relative; display: flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: var(--space-2) 0;
+  font-size: 15px; font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase;
+  transition: color var(--t-fast);
+}
+.site-nav__trigger { width: 100%; justify-content: space-between; text-align: left; }
+.site-nav__link::after { content: ""; position: absolute; left: 0; bottom: 6px; height: 2px; width: 0; background: var(--accent); transition: width var(--t-base); }
+.site-nav__link:hover::after, .site-nav__link:focus-visible::after { width: 40px; }
+.site-nav__link[aria-current]::after { width: 40px; }
+.site-nav__link .icon { transition: transform var(--t-fast); }
+.has-dropdown { position: relative; }
+/* Mobil: submeniul stă deschis, iar „Planuri de antrenament” e link obișnuit -
+   nimic de desfăcut, nimic de ghicit. Chevronul dispare, că nu mai comandă nimic. */
+.site-nav__dropdown { display: block; padding: 0 0 var(--space-2) var(--space-4); color: var(--text-on-dark); border-left: 1px solid var(--border-dark); margin-left: 2px; }
+.site-nav__trigger .icon { display: none; }
+.site-nav__dropdown a { display: flex; align-items: center; min-height: var(--tap); padding: var(--space-2) var(--space-3); font-size: var(--fs-xs); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.site-nav__dropdown a:hover, .site-nav__dropdown a:focus-visible { color: var(--accent); }
+.site-nav__dropdown a[aria-current] { color: var(--accent); }
+.site-header__cta { padding: 16px 28px; flex: none; width: 100%; margin-top: var(--space-2); }
+/* toggle: hamburger icon swaps to an X while expanded (CSS only, driven by aria-expanded) */
+.nav-toggle { display: inline-flex; position: relative; z-index: calc(var(--z-menu) + 1); margin-left: auto; margin-right: -10px; width: var(--tap); height: var(--tap); align-items: center; justify-content: center; }
+.nav-toggle::before, .nav-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 1.5px; background: currentColor; opacity: 0; transform: translate(-50%, -50%) rotate(0); transition: transform var(--t-base), opacity var(--t-fast); }
+.nav-toggle[aria-expanded="true"] > .icon { opacity: 0; }
+.nav-toggle[aria-expanded="true"]::before { opacity: 1; transform: translate(-50%, -50%) rotate(45deg); }
+.nav-toggle[aria-expanded="true"]::after { opacity: 1; transform: translate(-50%, -50%) rotate(-45deg); }
+.site-header.menu-open { color: var(--text-on-dark); }
+.site-header .logo { position: relative; z-index: calc(var(--z-menu) + 1); }
+
+/* ---------- 5. BUTTONS + LINKS ----------
+   .btn--primary uses --accent-fill (white 12px label needs ≥4.5:1). Decorative orange stays --accent.
+   <a class="btn btn--primary">Label</a>   <a class="btn btn--secondary">…</a> (outline, for light bg)
+   <a class="btn btn--outline-light">Join the club</a> (outline stone, for dark bg)   add .btn--arrow + trailing arrow icon for "→" buttons
+   <a class="link-arrow" href="#">Read my story <svg class="icon link-arrow__icon">i-arrow-long</svg></a>
+     modifiers: .link-arrow--light (stone text on dark/photos) · .link-arrow--accent (all orange) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 28px; min-height: 52px;
+  font-family: var(--font-body); font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; line-height: 1.2; text-align: center;
+  border: 1px solid transparent; border-radius: var(--radius-btn); transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast); white-space: normal;
+}
+.btn--primary { background: var(--accent-fill); color: var(--white); }
+.btn--primary:hover { background: var(--accent-fill-hover); }
+.btn--secondary { border-color: var(--text-on-light); color: var(--text-on-light); }
+.btn--secondary:hover { background: rgba(13, 13, 11, .08); }
+.btn--outline-light { border-color: var(--border-dark-strong); color: var(--text-on-dark); }
+.btn--outline-light:hover { background: rgba(233, 226, 213, .1); }
+.btn--outline-accent { border-color: var(--accent); color: var(--text-on-dark); }
+.btn--outline-accent:hover { background: var(--accent-soft); }
+.btn--outline-accent .icon, .btn--arrow .icon { width: 28px; height: 10px; stroke-width: 1.25; }
+.btn--outline-accent .icon, .btn--arrow:not(.btn--primary) .icon { color: var(--accent); }
+.btn--primary.btn--arrow .icon { color: var(--white); }
+
+.link-arrow { display: inline-flex; align-items: center; gap: 16px; min-height: var(--tap); padding-block: var(--space-3); font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-on-light); line-height: 1.3; }
+.link-arrow__icon { width: 28px; height: 10px; stroke: var(--accent); stroke-width: 1.25; transition: transform var(--t-base); }
+.btn--arrow .icon { transition: transform var(--t-base); }
+.link-arrow:hover .link-arrow__icon, .btn--arrow:hover .icon { transform: translateX(5px); }
+.link-arrow--light { color: var(--text-on-dark); }
+.link-arrow--accent { color: var(--accent); }
+.bg-paper .link-arrow--accent, .bg-paper-alt .link-arrow--accent, .bg-paper .section-label, .bg-paper-alt .section-label { color: var(--accent-on-light); }
+
+/* ---------- 6. TAGS + STAT BOX ----------
+   <span class="tag">Tag</span>  <span class="tag is-active">Tag active</span>   (also works on <button>/<a>)
+   <div class="stat-box"><span class="stat-box__value">24<small>km</small></span><span class="stat-box__label">Distance</span></div>
+   Filter tabs (community):  <button class="tab is-active">All stories</button> */
+.tag { display: inline-flex; align-items: center; padding: 7px 12px; font-size: var(--fs-tag); font-weight: var(--fw-medium); letter-spacing: var(--ls-label-tight); text-transform: uppercase; line-height: 1.2;
+  color: var(--text-on-light); border: 1px solid var(--border-light-strong); border-radius: var(--radius-tag); transition: background var(--t-fast); }
+.tag.is-active, .tag[aria-pressed="true"] { border-color: var(--text-on-light); background: rgba(213, 199, 181, .4); }
+.tab { min-height: 48px; padding: 14px 22px; font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-on-dark); position: relative; }
+.tab.is-active::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 6px; height: 2px; background: var(--accent); }
+.stat-box { display: inline-flex; flex-direction: column; justify-content: center; gap: var(--space-2); min-width: 120px; padding: var(--space-4) var(--space-5); background: var(--bg-card-dark); color: var(--text-on-dark); border-radius: var(--radius-card); }
+.stat-box__value { font-weight: var(--fw-light); font-size: 36px; line-height: 1; }
+.stat-box__value small { font-size: var(--fs-small); margin-left: 4px; font-weight: var(--fw-regular); }
+.stat-box__label { font-size: var(--fs-label); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-on-dark-faint); }
+
+/* ---------- 7. SECTION LABEL ----------
+   <p class="section-label">Upcoming adventures</p>   (orange by default; .section-label--ink for coal) */
+.section-label { font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--accent); }
+.section-label--ink { color: var(--text-on-light); }
+
+/* ---------- 8. BACKGROUNDS ----------
+   .bg-paper  Stone + paper grain + faint topo   (sets heading/text colours for light)
+   .bg-paper-alt  sand paper variant
+   .bg-dark   Basalt + orange topo + grain       .bg-coal  Coal + grain      .bg-forest  Forest Night
+   Each sets --torn-bg so .torn-* dividers pick up the right fill. */
+.bg-paper { --torn-bg: var(--tex-paper-grain), var(--bg-paper); --heading-color: var(--text-on-light); --lead-color: var(--text-body); color: var(--text-body);
+  background: var(--tex-topo-light), var(--tex-paper-grain), var(--bg-paper); background-size: 600px 600px, 260px 260px, auto; }
+.bg-paper-alt { --torn-bg: var(--tex-paper-grain), var(--bg-paper-alt); --heading-color: var(--text-on-light); color: var(--text-body);
+  background: var(--tex-topo-light), var(--tex-paper-grain), var(--bg-paper-alt); background-size: 600px 600px, 260px 260px, auto; }
+.bg-dark { --torn-bg: var(--tex-dark-grain), var(--bg-dark); --heading-color: var(--text-on-dark); --lead-color: var(--text-on-dark-muted); color: var(--text-on-dark-muted);
+  background: var(--tex-topo-dark), var(--tex-dark-grain), var(--bg-dark); background-size: 600px 600px, 260px 260px, auto; }
+.bg-coal { --torn-bg: var(--tex-dark-grain), var(--bg-darkest); --heading-color: var(--text-on-dark); color: var(--text-on-dark-muted); background: var(--tex-dark-grain), var(--bg-darkest); background-size: 260px 260px, auto; }
+.bg-forest { --torn-bg: var(--tex-dark-grain), var(--bg-forest); --heading-color: var(--text-on-dark); color: var(--text-on-dark-muted); background: var(--tex-dark-grain), var(--bg-forest); background-size: 260px 260px, auto; }
+
+/* ---------- 9. TORN-PAPER DIVIDERS ----------
+   Add to a SECTION (which already has a .bg-* class):
+     .torn-top     the section's TOP edge is ragged and overlaps the previous block (paper-over-dark OR dark-over-paper - fill follows the section's bg)
+     .torn-bottom  the section's BOTTOM edge is ragged and overlaps the next block
+   Variants: .torn--b / .torn--c pick a different tear shape.  .torn-edge-right masks the right edge of any element (home story panel).
+   Mechanism: a ::before/::after strip filled with --torn-bg, masked with an SVG tear (tokens --mask-torn-*),
+   tiled at --torn-w (never stretched) and traced by the --shadow-torn contact line. */
+.torn-top, .torn-bottom { position: relative; z-index: var(--z-torn); --torn-mask: var(--mask-torn-a); --torn-h: clamp(18px, 2.8vw, 40px); --torn-w: 1440px; }
+.torn--b { --torn-mask: var(--mask-torn-b); }
+.torn--c { --torn-mask: var(--mask-torn-c); }
+.torn-top::before, .torn-bottom::after {
+  content: ""; position: absolute; left: 0; right: 0; height: var(--torn-h); pointer-events: none; background: var(--torn-bg);
+  /* Tiled at a fixed width, never stretched: stretching a 1440-wide tear into a 375px
+     strip squeezed it 3.8x horizontally against 2.2x vertically, which turned the tear
+     into a sawtooth. --torn-w keeps the shape identical at every viewport. */
+  -webkit-mask: var(--torn-mask) repeat-x left bottom / var(--torn-w) 100%;
+          mask: var(--torn-mask) repeat-x left bottom / var(--torn-w) 100%;
+  filter: var(--shadow-torn);
+}
+.torn-top::before { bottom: calc(100% - 1px); }
+.torn-bottom::after { top: calc(100% - 1px); transform: scaleY(-1); }
+.torn-edge-right { -webkit-mask: var(--mask-torn-right) center / 100% 100% no-repeat; mask: var(--mask-torn-right) center / 100% 100% no-repeat; }
+
+/* ---------- 10. HANDWRITTEN NOTES ----------
+   <p class="hand [hand--orange|hand--light] [hand--lg]" style="--rot:-4deg">Text <span class="hand-underline">emphasis</span></p>
+   .hand-underline draws a wavy orange stroke under its text. Colour: coal on paper, stone on dark/photos. */
+.hand { font-family: var(--font-hand); font-weight: var(--fw-medium); font-size: var(--fs-hand-sm); line-height: var(--lh-hand); color: var(--hand-color, var(--text-on-light)); transform: rotate(var(--rot, -4deg)); transform-origin: left center; }
+.hand--lg { font-size: var(--fs-hand-lg); }
+.hand--light { --hand-color: var(--text-on-dark); }
+.hand--orange { --hand-color: var(--accent); }
+.hand-underline { position: relative; display: inline-block; padding-bottom: 6px; }
+.hand-underline::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C20 1.500 40 3.500 60 2.500S90 3 99 2' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C20 1.500 40 3.500 60 2.500S90 3 99 2' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+
+/* ---------- 11. FEATURE ROWS ----------
+   Row of icon + caption (Ultra / Beginner pages):
+   <ul class="feature-row"><li class="feature"><svg class="icon icon--lg">…</svg><span class="feature__caption">Structured training plans</span></li>…</ul>
+   Inline variant (home "Join the Club"): <ul class="feature-row feature-row--inline"> - icon left of caption, left aligned, light on dark
+   Belief list (home "I believe in:"):
+   <ul class="belief-list"><li class="belief"><svg class="icon icon--xl">…</svg><div><span class="belief__label">Consistent effort</span><span class="belief__sub">over motivation</span></div></li>…</ul> */
+.feature-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--space-5); padding-block: var(--space-6); border-top: 1px solid var(--border-light); }
+.feature-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.feature { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); color: var(--text-on-light); }
+.feature .icon { stroke-width: 1.25; }
+.feature__caption { font-size: var(--fs-xs); font-weight: var(--fw-medium); line-height: var(--lh-snug); max-width: 18ch; }
+.feature-row--inline { display: flex; flex-direction: column; flex-wrap: wrap; gap: var(--space-5) var(--space-7); border: 0; padding: 0; }
+.feature-row--inline .feature { flex-direction: row; text-align: left; color: var(--text-on-dark); gap: var(--space-3); }
+.feature-row--inline .feature__caption { max-width: 22ch; font-weight: var(--fw-regular); color: var(--text-on-dark-muted); }
+.belief-list { display: grid; gap: var(--space-5); }
+.feature-row--inline > :last-child:nth-child(odd) { grid-column: auto; }
+.belief { display: flex; align-items: center; gap: var(--space-4); color: var(--text-on-light); }
+.belief .icon { stroke-width: 1.1; color: var(--text-body); }
+.belief__label { display: block; font-size: var(--fs-label-lg); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase; line-height: 1.3; }
+.belief__sub { display: block; font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.4; }
+
+/* ---------- 12. PROGRAM CARD ----------
+   <a class="program-card" href="#"><img src="assets/img/card-50k.jpg" alt="">
+     <div class="program-card__body"><h3>50K</h3><p>Build endurance and finish strong.</p></div>
+     <span class="program-card__chip">12 weeks</span></a>
+   Modifier .program-card--forest tints the photo Forest Night (Beginner page cards). */
+.program-card { position: relative; display: block; aspect-ratio: 0.9; overflow: hidden; border-radius: var(--radius-card); color: var(--text-on-dark); isolation: isolate; }
+.program-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow); z-index: -2; }
+.program-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,13,11,.86) 0%, rgba(13,13,11,.4) 50%, rgba(13,13,11,.55) 100%); }
+.program-card--forest::before { background: linear-gradient(180deg, rgba(30,36,31,.9) 0%, rgba(30,36,31,.55) 60%, rgba(30,36,31,.7) 100%); }
+.program-card:hover > img { transform: scale(1.04); }
+.program-card__body { padding: var(--card-pad) var(--card-pad) 0; }
+.program-card__body h3 { color: var(--text-on-dark); margin-bottom: var(--space-2); }
+.program-card__body p { font-size: var(--fs-small); line-height: 1.5; color: var(--text-on-dark-muted); max-width: 30ch; }
+.program-card__chip { position: absolute; left: var(--card-pad); bottom: var(--card-pad); padding: 7px 14px; border: 1px solid var(--border-dark-strong); border-radius: var(--radius-card); background: rgba(0,0,0,.35);
+  font-size: var(--fs-tag); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase; }
+
+/* ---------- 13. POLAROID + TAPE ----------
+   <figure class="polaroid" style="--rot:-1deg"><span class="tape"></span><img src="…" alt=""><figcaption class="polaroid__cap">optional</figcaption></figure>
+   .polaroid--thick = deeper bottom border. .tape position: tweak with --tape-x/--tape-r. */
+.polaroid { position: relative; background: var(--paper-card); padding: var(--space-3); box-shadow: var(--shadow-paper); transform: rotate(var(--rot, 0deg)); border-radius: var(--radius-photo); }
+.polaroid picture { display: block; }
+.polaroid img { width: 100%; height: auto; object-fit: cover; }
+.polaroid--thick { padding-bottom: 52px; }
+.polaroid__cap { font-family: var(--font-hand); font-size: 24px; text-align: center; color: var(--text-on-light); padding-top: var(--space-2); }
+.tape { position: absolute; top: -12px; right: var(--tape-x, 14%); width: 74px; height: 24px; background: rgba(190, 150, 105, .62); transform: rotate(var(--tape-r, 6deg)); box-shadow: 0 1px 2px rgba(0,0,0,.2);
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0); mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0); }
+
+/* ---------- 14. QUOTES ----------
+   Orice <blockquote> cu paragrafe primește ghilimelele din tokens.css (--quote-*):
+   „ înaintea primei litere din primul <p>, ” imediat după ultima literă din ultimul <p>.
+   Inline, fără poziționare absolută, ca să nu apară deasupra textului sau pe un rând separat.
+   Nu scrie ghilimele în text și nu adăuga span-uri pentru ele.
+   Abatere intenționată de la site-nou/htdocs (cerere client, 2026-12-11).
+   <blockquote class="quote-block"><p>In this community, there are no strangers.</p></blockquote>  (sits on .bg-paper / .bg-paper-alt) */
+blockquote > p:first-of-type::before { content: var(--quote-open); }
+blockquote > p:last-of-type::after { content: var(--quote-close); }
+blockquote > p:first-of-type::before,
+blockquote > p:last-of-type::after { font-family: var(--quote-mark-font); font-style: normal; color: var(--quote-mark-color); }
+.quote-block { position: relative; max-width: 800px; font-family: var(--font-display); font-size: var(--fs-quote); line-height: 1.45; font-weight: var(--fw-regular); color: var(--text-on-light); padding-left: 0; }
+
+/* ---------- 15. EVENT ROWS ----------
+   <ul class="event-list"><li class="event-row"><span class="event-row__date">20–22 Jun</span><span><span class="event-row__name">Dolomites Skyrace</span><span class="event-row__place">Italy</span></span></li>…</ul> */
+.event-list { border-top: 1px solid var(--border-dark); }
+.event-row { display: grid; grid-template-columns: 84px 1fr; gap: var(--space-4); padding-block: var(--space-5); border-bottom: 1px solid var(--border-dark); align-items: baseline; }
+.event-row__date { font-size: var(--fs-label); line-height: 1.5; font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase; color: var(--text-on-dark); }
+.event-row__name { display: block; line-height: 1.5; font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase; color: var(--text-on-dark); }
+.event-row__place { display: block; margin-top: var(--space-1); font-size: var(--fs-xs); color: var(--text-on-dark-faint); }
+
+/* ---------- 16. FOOTER ----------
+   Abatere intenționată de la site-nou/htdocs (cerere client, 2026-12-11): 4 coloane + sub-footer.
+   <footer class="site-footer bg-coal">
+     <div class="container site-footer__inner">
+       <div class="site-footer__col">logo · .site-footer__contact</div>
+       <nav class="site-footer__nav">a×4</nav> <nav class="site-footer__nav">a×3</nav>
+       <div class="site-footer__col">.site-footer__social-group×2 (Denisa · Academia) · pe home: <a class="site-footer__sal site-footer__sal--compact"></a></div>
+     </div>
+     <div class="container"><div class="site-footer__bottom"><p>© …</p><ul class="site-footer__legal"><li><a>…</a></li>…</ul></div></div>
+     Pe prima pagină, sub linkurile sociale: pictograma ANPC–SAL (`.site-footer__sal--compact`).
+   </footer>
+   1 coloană pe mobil · 2 de la 40em · 4 de la 64em (în §18). */
+.site-footer { position: relative; padding-block: var(--section-y-sm) var(--space-5); border-top: 1px solid var(--border-dark); color: var(--text-on-dark-muted); }
+.site-footer__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+.site-footer__col { display: grid; gap: var(--space-4); align-content: start; }
+.site-footer .logo { color: var(--text-on-dark); }
+.site-footer__nav { display: grid; align-content: start; }
+.site-footer__nav a, .site-footer__social a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); font-size: var(--fs-small); color: inherit; transition: color var(--t-fast); }
+.site-footer__nav a:hover, .site-footer__social a:hover, .site-footer__nav a[aria-current="page"] { color: var(--accent); }
+.site-footer__title { margin: 0; color: var(--text-on-dark); }
+.site-footer__social-group { display: grid; gap: var(--space-2); }
+.site-footer__social { display: grid; margin: 0; padding: 0; list-style: none; }
+.site-footer__social .icon { flex: none; width: 20px; height: 20px; }
+.site-footer__bottom { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border-dark); font-size: var(--fs-xs); color: var(--text-on-dark-faint); }
+.site-footer__bottom p { margin: 0; }
+.site-footer__legal { display: grid; margin: 0; padding: 0; list-style: none; }
+.site-footer__legal a, .site-footer__legal button { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; transition: color var(--t-fast); }
+.site-footer__legal a:hover, .site-footer__legal button:hover { color: var(--accent); }
+.site-footer__sal { display: inline-block; margin-top: var(--space-4); line-height: 0; }
+.site-footer__sal img { display: block; width: 200px; max-width: 100%; height: auto; }
+.site-footer__sal--compact img { width: 100px; }
+.home .site-footer { padding-bottom: calc(44px + 20px + var(--space-3) + var(--space-5)); }
+@media (min-width: 48em) {
+  .home .site-footer { padding-bottom: var(--space-5); }
+}
+
+/* ---------- 17. HERO (shared, one template for every photo hero) ----------
+   <section class="hero [hero--x] bg-coal">
+     <picture><source …><img class="hero__bg" … fetchpriority="high"></picture>
+     <div class="hero__shade"></div>
+     <div class="hero__inner container">
+       <div class="hero__copy">
+         <p class="hand hand--orange hero__eyebrow">…</p><h1>…</h1><p class="lead">…</p>
+       </div>
+       <div class="hero__action">[btn]<p class="hero__trust">…</p></div>
+     </div>
+   </section>
+
+   Banner pe toată înălțimea: fotografia trece pe sub header (headerul e absolut),
+   titlul stă jos-stânga, un singur CTA jos-dreapta de la 64em. Paginile schimbă
+   doar punctul focal al fotografiei și lățimea titlului - niciodată structura. */
+.hero { position: relative; overflow: hidden; color: var(--text-on-dark); background: var(--coal); min-height: 78svh; display: flex; align-items: flex-end; }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: 0; }
+.hero__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(13,13,11,.92) 6%, rgba(13,13,11,.6) 48%, rgba(13,13,11,.12) 100%), var(--overlay-hero-top); }
+.hero__inner { position: relative; z-index: 2; width: 100%; display: grid; gap: var(--space-6); align-items: end;
+  padding-top: calc(var(--header-h) + var(--stack-block)); padding-bottom: var(--section-y-sm); }
+.hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
+/* Eyebrow scris de mână, pus drept: pe banner rotația se bate cu marginea fotografiei.
+   Pe telefon cade peste partea luminoasă a fotografiei, unde scrisul subțire dispare:
+   primește o treaptă de corp în plus, greutate mai mare și un halou propriu, ca să nu
+   depindă de cât de închisă e poza sub el. */
+.hero__eyebrow { --rot: 0deg; margin: 0 0 var(--space-1); font-size: var(--fs-hand-lg); font-weight: var(--fw-semibold);
+  text-shadow: 0 1px 2px rgba(13,13,11,.95), 0 0 12px rgba(13,13,11,.92), 0 0 26px rgba(13,13,11,.75); }
+.hero h1 { color: var(--text-on-dark); font-size: var(--fs-h1); margin: var(--space-3) 0 var(--stack-heading); max-width: 18ch; }
+.hero .lead { max-width: var(--measure-lead); color: var(--text-on-dark); margin: 0; }
+.hero__action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.hero__action .btn { width: 100%; }
+.hero__trust { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0;
+  font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-on-dark-muted); }
+
+/* ---------- 18. RESPONSIVE (mobile-first; min-width only) ----------
+   sm 40em · md 48em · lg 64em · xl 80em */
+@media (min-width: 40em) {
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .feature-row { gap: var(--space-6); }
+  .feature-row--inline { flex-direction: row; }
+  .event-row { grid-template-columns: 110px 1fr; }
+}
+@media (min-width: 48em) {
+  .hero__action .btn { width: auto; }
+  .feature-row { grid-template-columns: repeat(3, 1fr); }
+  .feature-row > :last-child:nth-child(odd) { grid-column: auto; }
+  .btn, .link-arrow, .tab, .site-nav__link { font-size: var(--fs-label-lg); }
+}
+@media (min-width: 64em) {
+  /* Banner: titlul jos-stânga, CTA-ul jos-dreapta. */
+  .hero { min-height: 88svh; }
+  .hero__inner { grid-template-columns: minmax(0, 7fr) auto; gap: var(--space-8); padding-bottom: var(--section-y); }
+  .hero__action { align-items: flex-end; text-align: right; }
+  .hero__trust { text-align: left; }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .feature-row { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .btn { white-space: nowrap; }
+  .site-header__inner { gap: var(--space-6); }
+}
+@media (min-width: 75em) {
+  /* NAV BREAKPOINT 75em (1200px): 7 Romanian labels + CTA need ~1020px of header width. Keep in sync with main.js DESKTOP + tokens.css --bp-nav. */
+  .site-header__inner { gap: var(--space-5); }
+  /* inline desktop nav */
+  .nav-toggle { display: none; }
+  .site-nav { position: static; inset: auto; z-index: auto; flex: 1; flex-direction: row; justify-content: space-between; align-items: center; gap: var(--space-4);
+    padding: 0; background: none; color: inherit; opacity: 1; visibility: visible; overflow: visible; transition: none; }
+  .site-nav__list { flex-direction: row; align-items: center; gap: clamp(14px, 1.5vw, 28px); margin-inline: auto; }
+  .site-nav__link { display: inline-flex; min-height: 0; padding: 10px 0; font-size: var(--fs-label); letter-spacing: var(--ls-label-tight); white-space: nowrap; }
+  .site-nav__trigger { width: auto; }
+  .site-nav__trigger .icon { display: inline-block; }
+  .site-nav__link::after { bottom: 2px; }
+  .site-nav__link:hover::after, .site-nav__link:focus-visible::after, .site-nav__link[aria-current]::after { width: 60%; }
+  .site-nav__dropdown { display: block; position: absolute; top: 100%; left: -18px; min-width: 210px; padding: 10px 0; margin: 0; z-index: var(--z-dropdown);
+    background: rgba(13, 13, 11, .96); border: 1px solid var(--border-dark); border-radius: var(--radius-card);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--t-fast), transform var(--t-fast), visibility var(--t-fast); }
+  .site-nav__dropdown a { display: block; min-height: 0; padding: 14px 22px; font-size: var(--fs-label-lg); }
+  .has-dropdown:hover > .site-nav__dropdown, .has-dropdown:focus-within > .site-nav__dropdown, .has-dropdown.is-open > .site-nav__dropdown { opacity: 1; visibility: visible; transform: none; }
+  .has-dropdown:hover .site-nav__trigger .icon { transform: rotate(180deg); }
+  .site-header__cta { width: auto; margin-top: 0; padding: 12px 18px; min-height: 44px; font-size: var(--fs-label); letter-spacing: var(--ls-label-tight); }
+  /* Inline CTA sits on paper only on desktop; in the mobile overlay it stays light. */
+  .site-header--light .btn--outline-light { border-color: var(--text-on-light); color: var(--text-on-light); }
+  .site-header--light .btn--outline-light:hover { background: rgba(13, 13, 11, .08); }
+}
+@media (min-width: 80em) {
+  .site-nav__list { gap: clamp(22px, 2vw, 32px); }
+  .site-nav__link { font-size: var(--fs-label-lg); letter-spacing: var(--ls-label); }
+  .site-header__cta { padding: 13px 24px; min-height: 48px; font-size: var(--fs-label-lg); letter-spacing: var(--ls-label); }
+  .site-nav { gap: var(--space-5); }
+}
+@media (min-width: 40em) {
+  .site-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 48em) {
+  .site-footer__legal { display: flex; flex-wrap: wrap; align-items: center; }
+  .site-footer__legal li + li::before { content: "|"; margin-inline: var(--space-2); }
+}
+@media (min-width: 64em) {
+  .site-footer__inner { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .site-footer__bottom { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---- brand logo (site-nou): traced mark from logo-final.png ---- */
+.logo__mark--brand { width: 72.8px; height: auto; aspect-ratio: 1389 / 717; display: block; }
+.logo__mark--brand .logo__peaks { fill: var(--logo-peaks); }
+.logo__mark--brand .logo__sun   { fill: var(--logo-sun); }
+/* on dark bands the dark peaks would disappear; the light header keeps them dark */
+.bg-coal .logo__mark--brand, .bg-basalt .logo__mark--brand,
+.bg-forest .logo__mark--brand, .site-footer .logo__mark--brand,
+.site-header:not(.site-header--light) .logo__mark--brand { --logo-peaks: var(--text-on-dark); }
+.site-header--light .logo__mark--brand { --logo-peaks: var(--forest-night); }
+.site-header--light.menu-open .logo__mark--brand { --logo-peaks: var(--text-on-dark); }
+
+/* footer contact column (site-nou) */
+.site-footer__contact { display: flex; flex-direction: column; align-items: flex-start; font-size: var(--fs-small); color: var(--text-on-dark-muted); }
+.site-footer__contact a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); color: inherit; text-decoration: none; }
+.site-footer__contact a:hover { color: var(--accent); }
+.site-footer__contact .icon { flex: none; width: 20px; height: 20px; }
+
+/* utility pages (404, multumim) - replaces former inline styles */
+.util-hero .hand { --rot: -3deg; }
+.util-next__title { margin: var(--space-3) 0 var(--space-7); }
+
+
+/* wordmark one step up once there is room beside the mark */
+@media (min-width: 40em) {
+  .logo__mark--brand { width: 83.2px; }
+  .logo__name { font-size: 13px; letter-spacing: .04em; }
+  .logo__sub  { font-size: 11px; letter-spacing: .2em; }
+}

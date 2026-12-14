@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Distanțele</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <text x="10" y="40" font-family="Inter,sans-serif" font-size="20" font-weight="600" fill="currentColor" stroke="none">5</text><text x="40" y="40" font-family="Inter,sans-serif" font-size="20" font-weight="600" fill="currentColor" stroke="none">10</text><text x="84" y="40" font-family="Inter,sans-serif" font-size="20" font-weight="600" class="spot">21,1</text><text x="10" y="78" font-family="Inter,sans-serif" font-size="26" font-weight="600" fill="currentColor" stroke="none">42,2</text><path d="M10 48h140M100 72h50" opacity=".5"/>
+</svg>

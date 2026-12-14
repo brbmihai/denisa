@@ -1,0 +1,49 @@
+/* ==========================================================================
+   CONTACT.HTML — hero de bun venit, formular „discuție inițială" + date de
+   contact reale, pașii de după trimitere.
+   Requires: tokens.css, base.css, css/components/conversion.css (form kit,
+   .radio-cards, .steps, .ph). Mobile-first, zero max-width media queries.
+   Contents
+     1 Hero de bun venit
+     2 Formular + date de contact (grid)
+     3 Sidebar — date de contact reale
+     4 Responsive (min-width only)
+   ========================================================================== */
+
+/* ---------- 1. HERO ---------- */
+.contact-hero { padding-block: calc(var(--header-h) + var(--space-7)) var(--section-y-sm); }
+.contact-hero__inner { display: grid; gap: var(--stack-heading); }
+.contact-hero h1 { margin: 0; max-width: 18ch; }
+.contact-hero .lead { margin: 0; max-width: var(--measure-lead); }
+
+/* ---------- 2. FORM + SIDEBAR GRID ---------- */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap-lg); align-items: start; }
+.contact-grid .form-wrap { min-width: 0; display: grid; gap: var(--space-5); }
+
+/* ---------- 3. CONTACT INFO SIDEBAR ---------- */
+.contact-info { display: grid; gap: var(--space-6); align-content: start; min-width: 0; }
+.contact-info__photo { margin: 0; max-width: 320px; border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-soft); }
+.contact-info__photo img { width: 100%; height: 100%; object-fit: cover; }
+.contact-info__title { font-size: var(--fs-h3); margin: 0 0 var(--space-1); }
+.contact-info__list { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.contact-info__list li { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--fs-body); line-height: var(--lh-snug); color: var(--text-body); }
+.contact-info__list a { display: inline-flex; align-items: flex-start; gap: var(--space-3); min-height: var(--tap); color: inherit; border-bottom: 1px solid transparent; transition: color var(--t-fast), border-color var(--t-fast); }
+.contact-info__list a:hover, .contact-info__list a:focus-visible { color: var(--accent-on-light); border-color: currentColor; }
+.contact-info__list .icon { flex: none; margin-top: 2px; width: 22px; height: 22px; color: var(--accent-on-light); stroke-width: 1.4; }
+.contact-info__social { display: flex; gap: var(--space-3); margin-top: var(--space-2); }
+.contact-info__social a {
+  display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap);
+  border: 1px solid var(--border-light-strong); border-radius: 50%; color: var(--text-on-light);
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+.contact-info__social a:hover, .contact-info__social a:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.contact-info__social .icon { width: 20px; height: 20px; }
+
+/* ---------- 4. RESPONSIVE (mobile-first; min-width only) ---------- */
+@media (min-width: 40em) {
+  .contact-info__photo { max-width: 360px; }
+}
+@media (min-width: 64em) {
+  .contact-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, .85fr); }
+  .contact-info { padding-top: var(--space-7); }
+}

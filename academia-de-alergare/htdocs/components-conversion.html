@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componente de conversie — Academia de alergare</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/conversion.css">
+  <style>
+body { background: var(--bg-paper); }
+.cg-hero { padding: calc(var(--header-h) + var(--space-8)) 0 var(--section-y-sm); }
+.cg-hero h1 { font-size: clamp(38px, 5vw, 68px); color: var(--text-on-light); margin: var(--space-3) 0 var(--space-4); }
+.cg-hero .lead { max-width: var(--measure-lead); }
+.cg-toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0 var(--space-7); margin: var(--stack-block) 0 0; padding: 0; list-style: none; counter-reset: toc; border-top: 1px solid var(--border-light); }
+.cg-toc li { counter-increment: toc; border-bottom: 1px solid var(--border-light); }
+.cg-toc a { display: flex; gap: 14px; align-items: center; min-height: var(--tap); padding: 12px 0; font-size: var(--fs-label-lg); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-on-light); }
+.cg-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--accent-on-light); font-weight: 500; }
+.cg-toc a:hover { color: var(--accent-on-light); }
+.cg-section { padding-block: var(--section-y); scroll-margin-top: 20px; }
+.cg-head { max-width: 760px; margin-bottom: var(--stack-block); }
+.cg-head h2 { margin: var(--space-2) 0 var(--stack-heading); }
+.cg-head p { margin: 0; }
+.cg-head code, .cg-note code { font-size: .86em; padding: 1px 6px; border-radius: 2px; background: rgba(13,13,11,.08); color: inherit; }
+.bg-dark .cg-head code, .bg-coal .cg-head code, .cg-panel.bg-dark code { background: rgba(233,226,213,.12); }
+.cg-variant { margin: var(--stack-block) 0 var(--space-5); font-size: var(--fs-label); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 12px; }
+.cg-variant::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .25; }
+.cg-section.bg-dark .cg-variant, .cg-section.bg-coal .cg-variant, .cg-panel.bg-dark .cg-variant { color: var(--text-on-dark-muted); }
+.cg-panel { padding: var(--card-pad-lg); border-radius: var(--radius-card); margin-top: var(--space-7); }
+.cg-panel > .cg-variant:first-child { margin-top: 0; }
+.cg-cols { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-7); align-items: start; }
+.cg-note { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--space-5); }
+.cg-header-demo { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-5); height: 72px; border-radius: 4px; }
+.cg-phone { width: 390px; max-width: 100%; border: 1px solid var(--border-dark); border-radius: 28px; overflow: hidden; background: var(--bg-paper); }
+.cg-phone__body { padding: 28px 20px 40px; color: var(--text-body); font-size: var(--fs-xs); }
+.cg-chip { display: inline-flex; gap: 8px; align-items: center; margin-top: var(--space-4); }
+@media (min-width: 64em) { .cg-cols { grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-8); } }
+</style>
+  <script src="js/main.js" defer></script>
+  <script src="js/conversion.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+
+<header class="site-header site-header--light">
+  <div class="site-header__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Meniu"><svg class="icon" aria-hidden="true" data-icon="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="site-nav" id="primary-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Acasă</a></li>
+        <li><a class="site-nav__link" href="index.html#academia">Academia</a></li>
+        <li class="has-dropdown">
+          <button class="site-nav__link site-nav__trigger" aria-expanded="false" aria-haspopup="true">Antrenamente <svg class="icon icon--sm" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="site-nav__dropdown">
+            <li><a href="beginner-running.html">Alergare pentru începători</a></li>
+            <li><a href="ultra-running.html">Trail și competiții</a></li>
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="community.html">Povești</a></li>
+        <li><a class="site-nav__link" href="about.html">Despre Denisa</a></li>
+        <li><a class="site-nav__link" href="components-content.html#jurnal">Jurnal</a></li>
+        <li><a class="site-nav__link" href="components-conversion.html#discutie-initiala">Contact</a></li>
+      </ul>
+      <a class="btn btn--outline-light site-header__cta" href="components-conversion.html#discutie-initiala">Programează o discuție</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="cg-hero bg-paper">
+  <div class="container">
+    <p class="section-label">Sistem de design · Conversie</p>
+    <h1>Componente de conversie</h1>
+    <p class="lead">Formulare, selectorul de drum, procesul în pași, oferta, prețurile, newsletterul, întrebările frecvente, cookie-urile, limba și apelurile la acțiune. Fiecare apare pe fundal hârtie și pe fundal închis. Încearcă formularele: validarea este reală, trimiterea este simulată.</p>
+    <nav aria-label="Cuprins"><ol class="cg-toc"><li><a href="#formulare">Kit de formulare</a></li><li><a href="#discutie-initiala">Discuție inițială</a></li><li><a href="#parteneri">Parteneri și sponsorizare</a></li><li><a href="#alegere-drum">Alegerea drumului</a></li><li><a href="#proces">Procesul în 4 pași</a></li><li><a href="#oferta">Ce primești</a></li><li><a href="#preturi">Prețuri</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#faq">Întrebări frecvente</a></li><li><a href="#cookie">Banner cookie</a></li><li><a href="#limba">Selector de limbă</a></li><li><a href="#cta-sticky">CTA fix pe mobil</a></li><li><a href="#cta-band">Bandă CTA</a></li></ol></nav>
+  </div>
+</section>
+
+<section class="cg-section bg-paper" id="formulare" aria-labelledby="formulare-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">01 · Componentă</p>
+      <h2 id="formulare-h">Kit de formulare</h2>
+      <p>Câmpuri, selecturi, casete, carduri radio, stări (ajutor, eroare, valid, dezactivat), buton cu stare de încărcare. Clase: <code>.field .field__label .req .input .textarea .select .choice .choice--consent .radio-card .btn.is-loading</code>. Pe fundal închis (<code>.bg-dark</code> sau <code>.on-dark</code>) totul se adaptează automat.</p>
+    </div>
+<p class="cg-variant">Fundal hârtie</p><div class="form">
+  <div class="form__grid">
+    <div class="field">
+    <label class="field__label" for="k-textp">Text <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="k-textp" name="text" type="text" placeholder="Nume și prenume" required autocomplete="name"  aria-describedby="k-textp-help">
+    <p class="field__help" id="k-textp-help">Text de ajutor sub câmp.</p>
+    <p class="field__error" id="k-textp-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="k-emailp">Email <span class="opt">(opțional)</span></label>
+    <input class="input" id="k-emailp" name="email" type="email" placeholder="nume@domeniu.ro" autocomplete="email" >
+    <p class="field__error" id="k-emailp-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="k-telp">Telefon <span class="opt">(opțional)</span></label>
+    <input class="input" id="k-telp" name="tel" type="tel" placeholder="0712 345 678" autocomplete="tel" >
+    <p class="field__error" id="k-telp-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="k-selp">Select</label>
+    <div class="select"><select class="input" id="k-selp" name="sel" ><option value="">Alege nivelul</option><option value="zero">Nu alerg încă</option><option value="ocazional">Alerg ocazional</option><option value="regulat">Alerg regulat, 1-2 ori pe săptămână</option><option value="intens">Alerg de 3 ori pe săptămână sau mai mult</option><option value="concurs">Am experiență în concursuri</option></select><svg class="icon" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <p class="field__error" id="k-selp-err" hidden></p>
+  </div>
+    <div class="field form__full">
+    <label class="field__label" for="k-tap">Textarea</label>
+    <textarea class="textarea input" id="k-tap" rows="4" placeholder="Mesajul tău"></textarea>
+    <p class="field__error" id="k-tap-err" hidden></p>
+  </div>
+  </div>
+  <div class="form__grid">
+    <div class="field is-invalid">
+      <label class="field__label" for="k-errp">Stare: eroare <span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id="k-errp" type="email" value="ana@" aria-invalid="true" aria-describedby="k-errp-e">
+      <p class="field__error" id="k-errp-e">Introdu o adresă de email validă.</p>
+    </div>
+    <div class="field is-valid">
+      <label class="field__label" for="k-okp">Stare: valid</label>
+      <input class="input" id="k-okp" type="email" value="ana@domeniu.ro" aria-describedby="k-okp-s">
+      <p class="field__success" id="k-okp-s">Arată bine.</p>
+    </div>
+    <div class="field is-disabled">
+      <label class="field__label" for="k-disp">Stare: dezactivat</label>
+      <input class="input" id="k-disp" type="text" value="Nu poate fi editat" disabled>
+    </div>
+    <div class="field">
+      <label class="field__label" for="k-rop">Stare: doar citire</label>
+      <input class="input" id="k-rop" type="text" value="Valoare fixă" readonly>
+    </div>
+  </div>
+  <fieldset class="field"><legend class="field__legend">Casete și variante</legend>
+    <div class="choice-group">
+      <label class="choice"><input type="checkbox"><span>Casetă bifabilă</span></label>
+      <label class="choice"><input type="checkbox" checked><span>Bifată</span></label>
+      <label class="choice"><input type="checkbox" disabled><span>Dezactivată</span></label>
+      <label class="choice"><input type="radio" name="krp"><span>Radio</span></label>
+      <label class="choice"><input type="radio" name="krp" checked><span>Selectat</span></label>
+    </div>
+  </fieldset>
+  <div class="field field--consent">
+    <label class="choice choice--consent" for="k-consentp"><input type="checkbox" id="k-consentp" name="consent" value="da" aria-describedby="k-consentp-err"><span>Sunt de acord ca datele mele să fie prelucrate pentru a primi un răspuns de la Denisa, conform <a href="#">Politicii de confidențialitate</a>. Pot retrage acordul oricând. </span></label>
+    <p class="field__error" id="k-consentp-err" hidden data-for></p>
+  </div>
+  <div class="form__actions">
+    <button class="btn btn--primary btn--arrow" type="button"><span class="btn__label">Trimite</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></button>
+    <button class="btn btn--primary is-loading" type="button" aria-busy="true"><span class="btn__label">Se trimite…</span></button>
+    <button class="btn btn--primary" type="button" disabled>Dezactivat</button>
+  </div>
+</div><p class="cg-variant">Carduri radio, stare de eroare</p><fieldset class="field" data-group data-required aria-describedby="rcpx-help">
+    <legend class="field__legend">Ce drum ți se potrivește? <span class="req" aria-hidden="true">*</span></legend>
+    <p class="field__help" id="rcpx-help">Alege varianta cea mai apropiată. O putem schimba împreună la prima discuție.</p>
+    <div class="radio-cards">
+      <label class="radio-card"><input type="radio" name="rdp" value="incepator"><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-shoe" viewBox="0 0 24 24"><path d="M3 16V8l4 1c1 2 3 3 5 3l7 2c1.5.4 2 1.2 2 2v1H3zM3 19h18M8 12l1.5-2"/></svg><span class="radio-card__title">Sunt la început</span><span class="radio-card__desc">Vreau să încep să alerg fără presiune și fără frica de a rămâne în urmă.</span></span></label>
+      <label class="radio-card"><input type="radio" name="rdp" value="obiectiv"><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg><span class="radio-card__title">Am un obiectiv personal</span><span class="radio-card__desc">Am o distanță, un timp sau o schimbare pe care vreau să o ating.</span></span></label>
+      <label class="radio-card"><input type="radio" name="rdp" value="trail"><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><span class="radio-card__title">Mă pregătesc pentru trail sau concurs</span><span class="radio-card__desc">Urcări, coborâri, ritm și strategie pentru o cursă anume.</span></span></label>
+    </div>
+    <p class="field__error" id="rcpx-err">Alege o variantă pentru a continua.</p>
+  </fieldset><div class="cg-panel bg-dark"><p class="cg-variant">Variantă pe fundal închis</p>
+<div class="form">
+  <div class="form__grid">
+    <div class="field">
+    <label class="field__label" for="k-textd">Text <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="k-textd" name="text" type="text" placeholder="Nume și prenume" required autocomplete="name"  aria-describedby="k-textd-help">
+    <p class="field__help" id="k-textd-help">Text de ajutor sub câmp.</p>
+    <p class="field__error" id="k-textd-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="k-emaild">Email <span class="opt">(opțional)</span></label>
+    <input class="input" id="k-emaild" name="email" type="email" placeholder="nume@domeniu.ro" autocomplete="email" >
+    <p class="field__error" id="k-emaild-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="k-teld">Telefon <span class="opt">(opțional)</span></label>
+    <input class="input" id="k-teld" name="tel" type="tel" placeholder="0712 345 678" autocomplete="tel" >
+    <p class="field__error" id="k-teld-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="k-seld">Select</label>
+    <div class="select"><select class="input" id="k-seld" name="sel" ><option value="">Alege nivelul</option><option value="zero">Nu alerg încă</option><option value="ocazional">Alerg ocazional</option><option value="regulat">Alerg regulat, 1-2 ori pe săptămână</option><option value="intens">Alerg de 3 ori pe săptămână sau mai mult</option><option value="concurs">Am experiență în concursuri</option></select><svg class="icon" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <p class="field__error" id="k-seld-err" hidden></p>
+  </div>
+    <div class="field form__full">
+    <label class="field__label" for="k-tad">Textarea</label>
+    <textarea class="textarea input" id="k-tad" rows="4" placeholder="Mesajul tău"></textarea>
+    <p class="field__error" id="k-tad-err" hidden></p>
+  </div>
+  </div>
+  <div class="form__grid">
+    <div class="field is-invalid">
+      <label class="field__label" for="k-errd">Stare: eroare <span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id="k-errd" type="email" value="ana@" aria-invalid="true" aria-describedby="k-errd-e">
+      <p class="field__error" id="k-errd-e">Introdu o adresă de email validă.</p>
+    </div>
+    <div class="field is-valid">
+      <label class="field__label" for="k-okd">Stare: valid</label>
+      <input class="input" id="k-okd" type="email" value="ana@domeniu.ro" aria-describedby="k-okd-s">
+      <p class="field__success" id="k-okd-s">Arată bine.</p>
+    </div>
+    <div class="field is-disabled">
+      <label class="field__label" for="k-disd">Stare: dezactivat</label>
+      <input class="input" id="k-disd" type="text" value="Nu poate fi editat" disabled>
+    </div>
+    <div class="field">
+      <label class="field__label" for="k-rod">Stare: doar citire</label>
+      <input class="input" id="k-rod" type="text" value="Valoare fixă" readonly>
+    </div>
+  </div>
+  <fieldset class="field"><legend class="field__legend">Casete și variante</legend>
+    <div class="choice-group">
+      <label class="choice"><input type="checkbox"><span>Casetă bifabilă</span></label>
+      <label class="choice"><input type="checkbox" checked><span>Bifată</span></label>
+      <label class="choice"><input type="checkbox" disabled><span>Dezactivată</span></label>
+      <label class="choice"><input type="radio" name="krd"><span>Radio</span></label>
+      <label class="choice"><input type="radio" name="krd" checked><span>Selectat</span></label>
+    </div>
+  </fieldset>
+  <div class="field field--consent">
+    <label class="choice choice--consent" for="k-consentd"><input type="checkbox" id="k-consentd" name="consent" value="da" aria-describedby="k-consentd-err"><span>Sunt de acord ca datele mele să fie prelucrate pentru a primi un răspuns de la Denisa, conform <a href="#">Politicii de confidențialitate</a>. Pot retrage acordul oricând. </span></label>
+    <p class="field__error" id="k-consentd-err" hidden data-for></p>
+  </div>
+  <div class="form__actions">
+    <button class="btn btn--primary btn--arrow" type="button"><span class="btn__label">Trimite</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></button>
+    <button class="btn btn--primary is-loading" type="button" aria-busy="true"><span class="btn__label">Se trimite…</span></button>
+    <button class="btn btn--primary" type="button" disabled>Dezactivat</button>
+  </div>
+</div>
+<p class="cg-variant">Carduri radio</p><fieldset class="field" data-group data-required aria-describedby="rcdx-help">
+    <legend class="field__legend">Ce drum ți se potrivește? <span class="req" aria-hidden="true">*</span></legend>
+    <p class="field__help" id="rcdx-help">Alege varianta cea mai apropiată. O putem schimba împreună la prima discuție.</p>
+    <div class="radio-cards">
+      <label class="radio-card"><input type="radio" name="rdd" value="incepator"><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-shoe" viewBox="0 0 24 24"><path d="M3 16V8l4 1c1 2 3 3 5 3l7 2c1.5.4 2 1.2 2 2v1H3zM3 19h18M8 12l1.5-2"/></svg><span class="radio-card__title">Sunt la început</span><span class="radio-card__desc">Vreau să încep să alerg fără presiune și fără frica de a rămâne în urmă.</span></span></label>
+      <label class="radio-card"><input type="radio" name="rdd" value="obiectiv"><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg><span class="radio-card__title">Am un obiectiv personal</span><span class="radio-card__desc">Am o distanță, un timp sau o schimbare pe care vreau să o ating.</span></span></label>
+      <label class="radio-card"><input type="radio" name="rdd" value="trail"><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><span class="radio-card__title">Mă pregătesc pentru trail sau concurs</span><span class="radio-card__desc">Urcări, coborâri, ritm și strategie pentru o cursă anume.</span></span></label>
+    </div>
+    <p class="field__error" id="rcdx-err" hidden></p>
+  </fieldset>
+</div>
+  </div>
+</section>
+<section class="cg-section bg-paper-alt torn-top" id="discutie-initiala" aria-labelledby="discutie-initiala-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">02 · Componentă</p>
+      <h2 id="discutie-initiala-h">Formularul „Programează o discuție inițială”</h2>
+      <p>Validare în browser (<code>conversion.js</code>), erori accesibile (<code>aria-invalid</code> + <code>aria-describedby</code>), focus pe primul câmp greșit, stare de succes fără backend. Atribut: <code>data-form="discussion"</code>. Preselectare din URL: <a href="?drum=incepator#discutie-initiala">?drum=incepator</a>, <a href="?drum=obiectiv#discutie-initiala">?drum=obiectiv</a>, <a href="?drum=trail#discutie-initiala">?drum=trail</a>. Telefonul devine obligatoriu dacă alegi contact prin telefon sau WhatsApp.</p>
+    </div>
+<div style="max-width:980px"><div class="form-wrap">
+<form class="form form--card" data-form="discussion" novalidate aria-labelledby="disc-title">
+  <span class="tape" aria-hidden="true"></span>
+  <div>
+    <h3 class="form__title" id="disc-title">Programează o discuție inițială</h3>
+    <p class="form__intro">Câteva rânduri despre tine ajung direct la Denisa. Îți răspunde personal, de regulă în 1-2 zile lucrătoare, și stabiliți împreună ce are sens pentru tine. Câmpurile marcate cu <span class="req" aria-hidden="true">*</span> sunt obligatorii.</p>
+  </div>
+  <fieldset class="field" data-group data-required aria-describedby="rc-help">
+    <legend class="field__legend">Ce drum ți se potrivește? <span class="req" aria-hidden="true">*</span></legend>
+    <p class="field__help" id="rc-help">Alege varianta cea mai apropiată. O putem schimba împreună la prima discuție.</p>
+    <div class="radio-cards">
+      <label class="radio-card"><input type="radio" name="drum" value="incepator" required><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-shoe" viewBox="0 0 24 24"><path d="M3 16V8l4 1c1 2 3 3 5 3l7 2c1.5.4 2 1.2 2 2v1H3zM3 19h18M8 12l1.5-2"/></svg><span class="radio-card__title">Sunt la început</span><span class="radio-card__desc">Vreau să încep să alerg fără presiune și fără frica de a rămâne în urmă.</span></span></label>
+      <label class="radio-card"><input type="radio" name="drum" value="obiectiv" required><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg><span class="radio-card__title">Am un obiectiv personal</span><span class="radio-card__desc">Am o distanță, un timp sau o schimbare pe care vreau să o ating.</span></span></label>
+      <label class="radio-card"><input type="radio" name="drum" value="trail" required><span class="radio-card__body"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><span class="radio-card__title">Mă pregătesc pentru trail sau concurs</span><span class="radio-card__desc">Urcări, coborâri, ritm și strategie pentru o cursă anume.</span></span></label>
+    </div>
+    <p class="field__error" id="rc-err" hidden></p>
+  </fieldset>
+  <div class="form__section">
+    <h4 class="form__section-title">Despre tine</h4>
+    <div class="form__grid">
+      <div class="field">
+    <label class="field__label" for="d-name">Nume și prenume <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="d-name" name="name" type="text" placeholder="Ana Popescu" required autocomplete="name" >
+    <p class="field__error" id="d-name-err" hidden></p>
+  </div>
+      <div class="field">
+    <label class="field__label" for="d-email">Email <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="d-email" name="email" type="email" placeholder="nume@domeniu.ro" required autocomplete="email"  aria-describedby="d-email-help">
+    <p class="field__help" id="d-email-help">Aici îți trimitem răspunsul.</p>
+    <p class="field__error" id="d-email-err" hidden></p>
+  </div>
+      <div class="field">
+    <label class="field__label" for="d-tel">Telefon <span class="opt">(opțional)</span></label>
+    <input class="input" id="d-tel" name="phone" type="tel" placeholder="0712 345 678" autocomplete="tel" data-required-if="contact=telefon,whatsapp"  aria-describedby="d-tel-help">
+    <p class="field__help" id="d-tel-help">Doar dacă preferi să fii sunat sau contactat pe WhatsApp.</p>
+    <p class="field__error" id="d-tel-err" hidden></p>
+  </div>
+      <div class="field">
+    <label class="field__label" for="d-level">Nivelul tău actual <span class="req" aria-hidden="true">*</span></label>
+    <div class="select"><select class="input" id="d-level" name="level" required ><option value="">Alege nivelul</option><option value="zero">Nu alerg încă</option><option value="ocazional">Alerg ocazional</option><option value="regulat">Alerg regulat, 1-2 ori pe săptămână</option><option value="intens">Alerg de 3 ori pe săptămână sau mai mult</option><option value="concurs">Am experiență în concursuri</option></select><svg class="icon" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <p class="field__error" id="d-level-err" hidden></p>
+  </div>
+      <div class="field form__full">
+    <label class="field__label" for="d-goal">Obiectivul tău <span class="opt">(opțional)</span></label>
+    <input class="input" id="d-goal" name="goal" type="text" placeholder="ex: primii 5 km, un semimaraton, un trail de 30 km" >
+    <p class="field__error" id="d-goal-err" hidden></p>
+  </div>
+      <div class="field form__full">
+    <label class="field__label" for="d-msg">Mesajul tău <span class="opt">(opțional)</span></label>
+    <textarea class="textarea input" id="d-msg" name="message" rows="5" minlength="10" placeholder="Spune-ne pe scurt de unde pornești și ce îți dorești să schimbi." ></textarea>
+    <p class="field__error" id="d-msg-err" hidden></p>
+  </div>
+    </div>
+  </div>
+  <fieldset class="field" data-group>
+    <legend class="field__legend">Cum preferi să te contactăm? <span class="opt">(opțional)</span></legend>
+    <div class="choice-group">
+      <label class="choice"><input type="radio" name="contact" value="email" checked><span>Email</span></label>
+      <label class="choice"><input type="radio" name="contact" value="telefon"><span>Telefon</span></label>
+      <label class="choice"><input type="radio" name="contact" value="whatsapp"><span>WhatsApp</span></label>
+    </div>
+  </fieldset>
+  <div class="field field--consent">
+    <label class="choice choice--consent" for="consent"><input type="checkbox" id="consent" name="consent" value="da" required aria-describedby="consent-err"><span>Sunt de acord ca datele mele să fie prelucrate pentru a primi un răspuns de la Denisa, conform <a href="#">Politicii de confidențialitate</a>. Pot retrage acordul oricând. <span class="req" aria-hidden="true">*</span></span></label>
+    <p class="field__error" id="consent-err" hidden data-for></p>
+  </div>
+  <div class="form__actions">
+    <button class="btn btn--primary btn--arrow" type="submit"><span class="btn__label">Trimite cererea</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></button>
+    <p class="form__note">Fără obligații. O discuție nu înseamnă un abonament.</p>
+  </div>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+<div class="form-success" data-success hidden tabindex="-1" role="status">
+    <span class="form-success__icon"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <h3>Mulțumim, am primit mesajul tău.</h3>
+    <p>Denisa îți răspunde personal în 1-2 zile lucrătoare, pe canalul ales. Până atunci, poți arunca o privire la întrebările frecvente.</p>
+    <button class="btn btn--secondary" type="button" data-form-reset><span class="btn__label">Trimite alt mesaj</span></button>
+  </div>
+</div></div>
+  </div>
+</section>
+<section class="cg-section bg-dark torn-top" id="parteneri" aria-labelledby="parteneri-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">03 · Componentă</p>
+      <h2 id="parteneri-h">Formularul „Parteneri și sponsorizare”</h2>
+      <p>Aceeași mecanică, <code>data-form="partner"</code>. Aici pe fundal închis, cu foaia de hârtie (<code>.form--card</code> rămâne hârtie datorită <code>.on-paper</code>).</p>
+    </div>
+<div style="max-width:980px" class="on-dark-wrap"><div class="form-wrap">
+<form class="form form--card on-paper" data-form="partner" novalidate aria-labelledby="part-title">
+  <span class="tape" aria-hidden="true"></span>
+  <div>
+    <h3 class="form__title" id="part-title">Parteneri și sponsorizare</h3>
+    <p class="form__intro">Spune-ne câteva lucruri despre compania ta și despre ce ai în minte. Revenim cu o propunere de discuție.</p>
+  </div>
+  <div class="form__grid">
+    <div class="field">
+    <label class="field__label" for="p-company">Companie <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="p-company" name="company" type="text" required autocomplete="organization" >
+    <p class="field__error" id="p-company-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="p-person">Persoană de contact <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="p-person" name="name" type="text" required autocomplete="name" >
+    <p class="field__error" id="p-person-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="p-email">Email <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="p-email" name="email" type="email" placeholder="contact@companie.ro" required autocomplete="email" >
+    <p class="field__error" id="p-email-err" hidden></p>
+  </div>
+    <div class="field">
+    <label class="field__label" for="p-tel">Telefon <span class="opt">(opțional)</span></label>
+    <input class="input" id="p-tel" name="phone" type="tel" placeholder="0712 345 678" autocomplete="tel" >
+    <p class="field__error" id="p-tel-err" hidden></p>
+  </div>
+    <div class="field form__full">
+    <label class="field__label" for="p-type">Tipul de parteneriat <span class="req" aria-hidden="true">*</span></label>
+    <div class="select"><select class="input" id="p-type" name="type" required ><option value="">Alege tipul de colaborare</option><option value="sponsor">Sponsorizare evenimente și alergări</option><option value="echipament">Echipament sau produse pentru membri</option><option value="corporate">Program pentru echipa companiei</option><option value="media">Colaborare de conținut</option><option value="altele">Altceva</option></select><svg class="icon" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <p class="field__error" id="p-type-err" hidden></p>
+  </div>
+    <div class="field form__full">
+    <label class="field__label" for="p-msg">Mesaj <span class="req" aria-hidden="true">*</span></label>
+    <textarea class="textarea input" id="p-msg" name="message" rows="5" minlength="10" required placeholder="Ce vă dorește compania să construiți împreună cu Academia?" ></textarea>
+    <p class="field__error" id="p-msg-err" hidden></p>
+  </div>
+  </div>
+  <div class="field field--consent">
+    <label class="choice choice--consent" for="pconsent"><input type="checkbox" id="pconsent" name="consent" value="da" required aria-describedby="pconsent-err"><span>Sunt de acord ca datele de contact să fie folosite pentru a răspunde acestei solicitări, conform <a href='#'>Politicii de confidențialitate</a>. <span class="req" aria-hidden="true">*</span></span></label>
+    <p class="field__error" id="pconsent-err" hidden data-for></p>
+  </div>
+  <div class="form__actions"><button class="btn btn--primary btn--arrow" type="submit"><span class="btn__label">Trimite solicitarea</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></button></div>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+<div class="form-success on-paper" data-success hidden tabindex="-1" role="status">
+    <span class="form-success__icon"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <h3>Mulțumim pentru interes.</h3>
+    <p>Am primit solicitarea companiei tale. Revenim cu un răspuns în câteva zile lucrătoare.</p>
+    <button class="btn btn--secondary" type="button" data-form-reset><span class="btn__label">Trimite alt mesaj</span></button>
+  </div>
+</div></div>
+  </div>
+</section>
+<section class="cg-section bg-paper torn-top" id="alegere-drum" aria-labelledby="alegere-drum-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">04 · Componentă</p>
+      <h2 id="alegere-drum-h">Selectorul de drum (public)</h2>
+      <p>Trei carduri mari, tot cardul este link (<code>::after</code> pe CTA), plus legătura discretă „Companii și parteneri”. Clase: <code>.paths .path-card .path-card__icon .path-card__cta .paths__more</code>. Țintele: <code>alergare-pentru-incepatori</code>, <code>obiectiv</code>, <code>trail-si-competitii</code>.</p>
+    </div>
+<p class="cg-variant">Fundal hârtie</p><div class="paths">
+  <article class="path-card"><span class="path-card__icon"><svg class="icon" aria-hidden="true" data-icon="i-shoe" viewBox="0 0 24 24"><path d="M3 16V8l4 1c1 2 3 3 5 3l7 2c1.5.4 2 1.2 2 2v1H3zM3 19h18M8 12l1.5-2"/></svg></span><h3>Sunt la început</h3><p>Pornești de la zero, în ritmul tău, cu pași mici și o comunitate care te așteaptă.</p><a class="path-card__cta" href="beginner-running.html">Începe de aici <svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></article>
+  <article class="path-card"><span class="path-card__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><h3>Am un obiectiv personal</h3><p>O distanță, un timp sau un obicei nou. Construim un plan care ține cont de viața ta.</p><a class="path-card__cta" href="?drum=obiectiv#discutie-initiala">Vezi cum lucrăm <svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></article>
+  <article class="path-card"><span class="path-card__icon"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg></span><h3>Mă pregătesc pentru trail sau concurs</h3><p>Urcări, coborâri, ritm și strategie pentru ziua cursei tale.</p><a class="path-card__cta" href="ultra-running.html">Pregătește-te <svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></article>
+</div>
+<p class="paths__more">Ești o companie sau vrei să sprijini Academia? <a href="#parteneri">Companii și parteneri <svg class="icon icon--sm" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></p><div class="cg-panel bg-dark"><p class="cg-variant">Variantă pe fundal închis</p>
+<div class="paths">
+  <article class="path-card"><span class="path-card__icon"><svg class="icon" aria-hidden="true" data-icon="i-shoe" viewBox="0 0 24 24"><path d="M3 16V8l4 1c1 2 3 3 5 3l7 2c1.5.4 2 1.2 2 2v1H3zM3 19h18M8 12l1.5-2"/></svg></span><h3>Sunt la început</h3><p>Pornești de la zero, în ritmul tău, cu pași mici și o comunitate care te așteaptă.</p><a class="path-card__cta" href="beginner-running.html">Începe de aici <svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></article>
+  <article class="path-card"><span class="path-card__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><h3>Am un obiectiv personal</h3><p>O distanță, un timp sau un obicei nou. Construim un plan care ține cont de viața ta.</p><a class="path-card__cta" href="?drum=obiectiv#discutie-initiala">Vezi cum lucrăm <svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></article>
+  <article class="path-card"><span class="path-card__icon"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg></span><h3>Mă pregătesc pentru trail sau concurs</h3><p>Urcări, coborâri, ritm și strategie pentru ziua cursei tale.</p><a class="path-card__cta" href="ultra-running.html">Pregătește-te <svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></article>
+</div>
+<p class="paths__more">Ești o companie sau vrei să sprijini Academia? <a href="#parteneri">Companii și parteneri <svg class="icon icon--sm" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></p>
+</div>
+  </div>
+</section>
+<section class="cg-section bg-paper-alt torn-top" id="proces" aria-labelledby="proces-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">05 · Componentă</p>
+      <h2 id="proces-h">Procesul în 4 pași</h2>
+      <p>Orizontal pe desktop, cu o potecă punctată între pași, vertical sub 1024px. Clase: <code>.steps .step .step__num .step__title .step__text</code> (listă ordonată <code>&lt;ol&gt;</code>).</p>
+    </div>
+<p class="cg-variant">Fundal hârtie</p><ol class="steps">
+  <li class="step"><span class="step__num" aria-hidden="true">1</span><h3 class="step__title">Prima discuție</h3><p class="step__text">Povestești de unde pornești și ce îți dorești. Fără formulare lungi.</p></li>
+  <li class="step"><span class="step__num" aria-hidden="true">2</span><h3 class="step__title">Stabilirea obiectivului</h3><p class="step__text">Alegem împreună un obiectiv realist și data la care vrei să ajungi la el.</p></li>
+  <li class="step"><span class="step__num" aria-hidden="true">3</span><h3 class="step__title">Primești planul</h3><p class="step__text">Un plan personalizat, pe înțelesul tău, adaptat programului tău.</p></li>
+  <li class="step"><span class="step__num" aria-hidden="true">4</span><h3 class="step__title">Urmărire și ajustare</h3><p class="step__text">Vorbim constant, vedem cum merge și schimbăm planul când viața o cere.</p></li>
+</ol><div class="cg-panel bg-dark"><p class="cg-variant">Variantă pe fundal închis</p>
+<ol class="steps">
+  <li class="step"><span class="step__num" aria-hidden="true">1</span><h3 class="step__title">Prima discuție</h3><p class="step__text">Povestești de unde pornești și ce îți dorești. Fără formulare lungi.</p></li>
+  <li class="step"><span class="step__num" aria-hidden="true">2</span><h3 class="step__title">Stabilirea obiectivului</h3><p class="step__text">Alegem împreună un obiectiv realist și data la care vrei să ajungi la el.</p></li>
+  <li class="step"><span class="step__num" aria-hidden="true">3</span><h3 class="step__title">Primești planul</h3><p class="step__text">Un plan personalizat, pe înțelesul tău, adaptat programului tău.</p></li>
+  <li class="step"><span class="step__num" aria-hidden="true">4</span><h3 class="step__title">Urmărire și ajustare</h3><p class="step__text">Vorbim constant, vedem cum merge și schimbăm planul când viața o cere.</p></li>
+</ol>
+</div>
+  </div>
+</section>
+<section class="cg-section bg-paper torn-top" id="oferta" aria-labelledby="oferta-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">06 · Componentă</p>
+      <h2 id="oferta-h">Cardul „Ce primești”</h2>
+      <p>Listă cu bife, bandă adezivă și un strop de scris de mână. Clase: <code>.offer .offer__title .offer__list .offer__item .offer__check .offer__hand</code>.</p>
+    </div>
+<div class="cg-cols"><div><p class="cg-variant">Fundal hârtie</p><div class="offer">
+  <span class="tape" aria-hidden="true"></span>
+  <p class="section-label">În Academie</p>
+  <h3 class="offer__title">Ce primești</h3>
+  <ul class="offer__list"><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Plan personalizat<small>construit după obiectivul și timpul tău</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Grup online privat<small>un loc sigur pentru întrebări și motivație</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Sesiuni Q&amp;A cu Denisa<small>răspunsuri directe, nu generale</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Alergări de grup<small>ca să nu alergi singur/singură</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Întâlniri online<small>discuții, povești și învățat împreună</small></span></li></ul>
+  <a class="btn btn--primary btn--arrow" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a>
+  <span class="hand hand--orange offer__hand" aria-hidden="true">în ritmul tău!</span>
+</div></div><div class="cg-panel bg-dark" style="margin-top:0"><p class="cg-variant">Fundal închis</p><div class="offer">
+  <span class="tape" aria-hidden="true"></span>
+  <p class="section-label">În Academie</p>
+  <h3 class="offer__title">Ce primești</h3>
+  <ul class="offer__list"><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Plan personalizat<small>construit după obiectivul și timpul tău</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Grup online privat<small>un loc sigur pentru întrebări și motivație</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Sesiuni Q&amp;A cu Denisa<small>răspunsuri directe, nu generale</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Alergări de grup<small>ca să nu alergi singur/singură</small></span></li><li class="offer__item"><span class="offer__check"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Întâlniri online<small>discuții, povești și învățat împreună</small></span></li></ul>
+  <a class="btn btn--primary btn--arrow" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a>
+  <span class="hand hand--orange offer__hand" aria-hidden="true">în ritmul tău!</span>
+</div></div></div>
+  </div>
+</section>
+<section class="cg-section bg-paper-alt torn-top" id="preturi" aria-labelledby="preturi-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">07 · Componentă</p>
+      <h2 id="preturi-h">Carduri de preț</h2>
+      <p>Trei pachete, unul recomandat (<code>.price-card--featured</code>). Prețurile sunt <span class="ph">[marcatori de poziție]</span>, de înlocuit. Clase: <code>.pricing .price-card .price-card__badge .price-card__price .price-card__list .pricing__guarantee .ph</code>.</p>
+    </div>
+<p class="cg-variant">Fundal hârtie</p><div class="pricing">
+<article class="price-card"><h3 class="price-card__name">Start</h3><p class="price-card__for">Pentru cine abia începe sau revine după o pauză lungă.</p><p class="price-card__price"><span class="price-card__amount ph">[preț]</span><span class="price-card__unit">lei / lună</span></p><p class="price-card__note">Plată lunară, o poți opri oricând.</p><ul class="price-card__list"><li>Plan personalizat, 3 alergări pe săptămână</li><li>Grup online privat</li><li>Întâlniri online lunare</li></ul><a class="btn btn--primary" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></article>
+<article class="price-card price-card--featured"><span class="price-card__badge">Cel mai ales</span><h3 class="price-card__name">Progres</h3><p class="price-card__for">Pentru cine are un obiectiv clar și vrea îndrumare constantă.</p><p class="price-card__price"><span class="price-card__amount ph">[preț]</span><span class="price-card__unit">lei / lună</span></p><p class="price-card__note">Plată lunară, o poți opri oricând.</p><ul class="price-card__list"><li>Tot ce include Start</li><li>Ajustări săptămânale ale planului</li><li>Sesiuni Q&amp;A cu Denisa</li><li>Alergări de grup</li></ul><a class="btn btn--primary" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></article>
+<article class="price-card"><h3 class="price-card__name">Performanță</h3><p class="price-card__for">Pentru trail, concursuri și ținte ambițioase.</p><p class="price-card__price"><span class="price-card__amount ph">[preț]</span><span class="price-card__unit">lei / lună</span></p><p class="price-card__note">Plată lunară, o poți opri oricând.</p><ul class="price-card__list"><li>Tot ce include Progres</li><li>Strategie de cursă și ritm</li><li>Analiză după fiecare concurs</li></ul><a class="btn btn--primary" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></article>
+</div>
+<p class="pricing__guarantee"><svg class="icon" aria-hidden="true" data-icon="i-safety" viewBox="0 0 24 24"><path d="M12 3.5c2.5 2 5 2.8 7.5 3 .500 7-2.5 11.5-7.5 14-5-2.5-8-7-7.5-14 2.5-.200 5-1 7.5-3zM9 12.5l2.2 2.2L15.5 10"/></svg><span class="ph">[garanție — de confirmat]</span></p>
+<p class="pricing__note">Prețurile și pachetele sunt provizorii și se confirmă după discuția inițială.</p><div class="cg-panel bg-dark"><p class="cg-variant">Variantă pe fundal închis</p>
+<div class="pricing">
+<article class="price-card"><h3 class="price-card__name">Start</h3><p class="price-card__for">Pentru cine abia începe sau revine după o pauză lungă.</p><p class="price-card__price"><span class="price-card__amount ph">[preț]</span><span class="price-card__unit">lei / lună</span></p><p class="price-card__note">Plată lunară, o poți opri oricând.</p><ul class="price-card__list"><li>Plan personalizat, 3 alergări pe săptămână</li><li>Grup online privat</li><li>Întâlniri online lunare</li></ul><a class="btn btn--primary" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></article>
+<article class="price-card price-card--featured"><span class="price-card__badge">Cel mai ales</span><h3 class="price-card__name">Progres</h3><p class="price-card__for">Pentru cine are un obiectiv clar și vrea îndrumare constantă.</p><p class="price-card__price"><span class="price-card__amount ph">[preț]</span><span class="price-card__unit">lei / lună</span></p><p class="price-card__note">Plată lunară, o poți opri oricând.</p><ul class="price-card__list"><li>Tot ce include Start</li><li>Ajustări săptămânale ale planului</li><li>Sesiuni Q&amp;A cu Denisa</li><li>Alergări de grup</li></ul><a class="btn btn--primary" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></article>
+<article class="price-card"><h3 class="price-card__name">Performanță</h3><p class="price-card__for">Pentru trail, concursuri și ținte ambițioase.</p><p class="price-card__price"><span class="price-card__amount ph">[preț]</span><span class="price-card__unit">lei / lună</span></p><p class="price-card__note">Plată lunară, o poți opri oricând.</p><ul class="price-card__list"><li>Tot ce include Progres</li><li>Strategie de cursă și ritm</li><li>Analiză după fiecare concurs</li></ul><a class="btn btn--primary" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></article>
+</div>
+<p class="pricing__guarantee"><svg class="icon" aria-hidden="true" data-icon="i-safety" viewBox="0 0 24 24"><path d="M12 3.5c2.5 2 5 2.8 7.5 3 .500 7-2.5 11.5-7.5 14-5-2.5-8-7-7.5-14 2.5-.200 5-1 7.5-3zM9 12.5l2.2 2.2L15.5 10"/></svg><span class="ph">[garanție — de confirmat]</span></p>
+<p class="pricing__note">Prețurile și pachetele sunt provizorii și se confirmă după discuția inițială.</p>
+</div>
+  </div>
+</section>
+<section class="cg-section bg-paper torn-top" id="newsletter" aria-labelledby="newsletter-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">08 · Componentă</p>
+      <h2 id="newsletter-h">Newsletter</h2>
+      <p>Variantă în rând (<code>.newsletter--inline</code>) și variantă bandă (<code>.newsletter--band</code>), cu magnetul de lead „Primele 4 săptămâni — plan gratuit” (text provizoriu). Atribut: <code>data-form="newsletter"</code>.</p>
+    </div>
+<div class="cg-cols"><div><p class="cg-variant">Inline, hârtie</p><div class="form-wrap newsletter newsletter--inline">
+<form data-form="newsletter" novalidate aria-labelledby="nl-titlea">
+  <p class="newsletter__magnet"><svg class="icon" aria-hidden="true" data-icon="i-plan" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M10.5 8.2 6.7 14.8M13.5 8.2l3.8 6.6M8 17h8"/></svg>Primele 4 săptămâni — plan gratuit</p>
+  <h3 class="newsletter__title" id="nl-titlea">Primește planul pe email</h3>
+  <p class="small">Scriu rar și doar ce merită: idei de antrenament, povești din Academie și evenimente.</p>
+  <div class="newsletter__row" style="margin-top:var(--space-4)">
+    <div class="field">
+    <label class="field__label visually-hidden" for="n-emaila">Adresa ta de email</label>
+    <input class="input" id="n-emaila" name="email" type="email" placeholder="Adresa ta de email" required autocomplete="email" >
+    <p class="field__error" id="n-emaila-err" hidden></p>
+  </div>
+    <button class="btn btn--primary" type="submit"><span class="btn__label">Vreau planul</span></button>
+  </div>
+  <label class="choice" for="n-consenta"><input type="checkbox" id="n-consenta" name="consent" value="da" required data-msg-required="Bifează acordul pentru a te abona."><span>Sunt de acord să primesc emailuri de la Denisa. Mă pot dezabona oricând. <a href="#">Confidențialitate</a>.</span></label>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+<div class="form-success form-success--compact" data-success hidden tabindex="-1" role="status">
+    <span class="form-success__icon"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <h3>Ți-am trimis planul.</h3>
+    <p>Verifică-ți inboxul (și folderul Promoții).</p>
+    <button class="btn btn--secondary" type="button" data-form-reset><span class="btn__label">Folosește alt email</span></button>
+  </div>
+</div></div><div class="cg-panel bg-dark" style="margin-top:0"><p class="cg-variant">Inline, fundal închis</p><div class="form-wrap newsletter newsletter--inline">
+<form data-form="newsletter" novalidate aria-labelledby="nl-titleb">
+  <p class="newsletter__magnet"><svg class="icon" aria-hidden="true" data-icon="i-plan" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M10.5 8.2 6.7 14.8M13.5 8.2l3.8 6.6M8 17h8"/></svg>Primele 4 săptămâni — plan gratuit</p>
+  <h3 class="newsletter__title" id="nl-titleb">Primește planul pe email</h3>
+  <p class="small">Scriu rar și doar ce merită: idei de antrenament, povești din Academie și evenimente.</p>
+  <div class="newsletter__row" style="margin-top:var(--space-4)">
+    <div class="field">
+    <label class="field__label visually-hidden" for="n-emailb">Adresa ta de email</label>
+    <input class="input" id="n-emailb" name="email" type="email" placeholder="Adresa ta de email" required autocomplete="email" >
+    <p class="field__error" id="n-emailb-err" hidden></p>
+  </div>
+    <button class="btn btn--primary" type="submit"><span class="btn__label">Vreau planul</span></button>
+  </div>
+  <label class="choice" for="n-consentb"><input type="checkbox" id="n-consentb" name="consent" value="da" required data-msg-required="Bifează acordul pentru a te abona."><span>Sunt de acord să primesc emailuri de la Denisa. Mă pot dezabona oricând. <a href="#">Confidențialitate</a>.</span></label>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+<div class="form-success form-success--compact" data-success hidden tabindex="-1" role="status">
+    <span class="form-success__icon"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <h3>Ți-am trimis planul.</h3>
+    <p>Verifică-ți inboxul (și folderul Promoții).</p>
+    <button class="btn btn--secondary" type="button" data-form-reset><span class="btn__label">Folosește alt email</span></button>
+  </div>
+</div></div></div>
+  </div>
+</section>
+<section class="newsletter newsletter--band bg-dark torn-top" id="newsletter-banda" aria-labelledby="nl-band-titlea">
+  <div class="container newsletter__inner">
+    <div>
+      <p class="section-label">Newsletter</p>
+      <h2 id="nl-band-titlea">Primele 4 săptămâni, pe înțelesul tău</h2>
+      <p class="lead">Lasă-ne adresa ta și îți trimitem un plan gratuit de început: patru săptămâni, trei alergări pe săptămână, fără presiune.</p>
+      <span class="hand hand--orange" style="--rot:-3deg">începe cu un singur pas</span>
+    </div>
+    <div class="form-wrap newsletter__panel">
+      <form data-form="newsletter" novalidate>
+        <p class="newsletter__magnet"><svg class="icon" aria-hidden="true" data-icon="i-plan" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M10.5 8.2 6.7 14.8M13.5 8.2l3.8 6.6M8 17h8"/></svg>Primele 4 săptămâni — plan gratuit</p>
+        <div class="newsletter__row" style="margin-top:var(--space-4)">
+          <div class="field">
+    <label class="field__label" for="nb-emaila">Email <span class="req" aria-hidden="true">*</span></label>
+    <input class="input" id="nb-emaila" name="email" type="email" placeholder="nume@domeniu.ro" required autocomplete="email" >
+    <p class="field__error" id="nb-emaila-err" hidden></p>
+  </div>
+          <button class="btn btn--primary btn--arrow" type="submit"><span class="btn__label">Trimite-mi planul</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></button>
+        </div>
+        <label class="choice" for="nb-consenta"><input type="checkbox" id="nb-consenta" name="consent" value="da" required data-msg-required="Bifează acordul pentru a te abona."><span>Sunt de acord să primesc emailuri de la Denisa. Mă pot dezabona oricând. <a href="#">Confidențialitate</a>.</span></label>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="form-success" data-success hidden tabindex="-1" role="status">
+    <span class="form-success__icon"><svg class="icon" aria-hidden="true" data-icon="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <h3>Ți-am trimis planul.</h3>
+    <p>Verifică-ți inboxul. Dacă nu apare în câteva minute, uită-te în folderul Promoții.</p>
+    <button class="btn btn--secondary" type="button" data-form-reset><span class="btn__label">Folosește alt email</span></button>
+  </div>
+    </div>
+  </div>
+</section><section class="cg-section bg-paper torn-top" id="faq" aria-labelledby="faq-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">09 · Componentă</p>
+      <h2 id="faq-h">Întrebări frecvente</h2>
+      <p><code>&lt;details&gt;/&lt;summary&gt;</code> stilizat, funcționează fără JS. Cu <code>data-faq data-single</code> JS lasă un singur răspuns deschis. Clase: <code>.faq .faq__item .faq__q .faq__a</code>.</p>
+    </div>
+<p class="cg-variant">Fundal hârtie</p><div class="faq" data-faq data-single>
+  <details class="faq__item" open><summary class="faq__q">Am nevoie de experiență ca să încep?</summary><div class="faq__a"><p>Nu. Mulți dintre membrii Academiei au început de la zero. Primul plan pornește de la ce poți face azi, nu de la ce crezi că ar trebui să faci.</p></div></details>
+  <details class="faq__item"><summary class="faq__q">Cât timp pe săptămână trebuie să am?</summary><div class="faq__a"><p>De obicei 3 alergări scurte pe săptămână sunt suficiente la început. Planul se adaptează programului tău, nu invers.</p></div></details>
+  <details class="faq__item"><summary class="faq__q">Cum comunicăm între antrenamente?</summary><div class="faq__a"><p>Prin grupul online privat și prin sesiunile Q&amp;A cu Denisa. Poți pune întrebări oricând și primești răspunsuri clare.</p></div></details>
+  <details class="faq__item"><summary class="faq__q">Cât costă și pot renunța?</summary><div class="faq__a"><p>Prețul se stabilește după ce discutăm. [de confirmat] Nu există contract pe termen lung.</p></div></details>
+</div><div class="cg-panel bg-dark"><p class="cg-variant">Variantă pe fundal închis</p>
+<div class="faq" data-faq>
+  <details class="faq__item" open><summary class="faq__q">Am nevoie de experiență ca să încep?</summary><div class="faq__a"><p>Nu. Mulți dintre membrii Academiei au început de la zero. Primul plan pornește de la ce poți face azi, nu de la ce crezi că ar trebui să faci.</p></div></details>
+  <details class="faq__item"><summary class="faq__q">Cât timp pe săptămână trebuie să am?</summary><div class="faq__a"><p>De obicei 3 alergări scurte pe săptămână sunt suficiente la început. Planul se adaptează programului tău, nu invers.</p></div></details>
+  <details class="faq__item"><summary class="faq__q">Cum comunicăm între antrenamente?</summary><div class="faq__a"><p>Prin grupul online privat și prin sesiunile Q&amp;A cu Denisa. Poți pune întrebări oricând și primești răspunsuri clare.</p></div></details>
+  <details class="faq__item"><summary class="faq__q">Cât costă și pot renunța?</summary><div class="faq__a"><p>Prețul se stabilește după ce discutăm. [de confirmat] Nu există contract pe termen lung.</p></div></details>
+</div>
+</div>
+  </div>
+</section>
+<section class="cg-section bg-paper-alt torn-top" id="cookie" aria-labelledby="cookie-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">10 · Componentă</p>
+      <h2 id="cookie-h">Banner de consimțământ cookie</h2>
+      <p>Acceptă / Refuz / Setări. Alegerea se salvează în <code>localStorage</code> (cheia <code>cookie-consent</code>, cu try/catch) și emite evenimentul <code>cookie-consent</code>. Pe site, se montează o singură dată înainte de <code>&lt;/body&gt;</code>; aici este afișat static, iar butonul de mai jos pornește bannerul real.</p>
+    </div>
+<p class="cg-variant">Aspect (static)</p><div style="max-width:760px"><div class="cookie cookie--static" role="dialog" aria-modal="false" aria-labelledby="ck-titles">
+  <h3 class="cookie__title" id="ck-titles">Cookie-uri, pe scurt</h3>
+  <p class="cookie__text">Folosim cookie-uri necesare pentru ca site-ul să funcționeze. Cu acordul tău, folosim și cookie-uri de analiză, ca să înțelegem ce îți este util. Citește mai multe în <a href="#">Politica de cookie-uri</a>.</p>
+  <div class="cookie__settings" hidden>
+    <div class="cookie__row"><label class="switch"><input type="checkbox" role="switch" checked disabled><span class="switch__track"></span>Necesare</label><p>Fac site-ul să funcționeze. Nu pot fi oprite.</p></div>
+    <div class="cookie__row"><label class="switch"><input type="checkbox" role="switch" name="cookie-analytics"><span class="switch__track"></span>Analiză</label><p>Statistici anonime despre cum este folosit site-ul.</p></div>
+    <div class="cookie__row"><label class="switch"><input type="checkbox" role="switch" name="cookie-marketing"><span class="switch__track"></span>Marketing</label><p>Măsurarea campaniilor și reclame relevante.</p></div>
+  </div>
+  <div class="cookie__actions">
+    <button class="btn btn--primary" type="button" data-cookie-accept>Acceptă tot</button>
+    <button class="btn btn--secondary" type="button" data-cookie-refuse>Refuz</button>
+    <button class="cookie__link" type="button" data-cookie-settings aria-expanded="false">Setări</button>
+  </div>
+</div></div><div class="cluster" style="margin-top:var(--space-5)"><button class="btn btn--secondary" type="button" data-cookie-reset>Afișează bannerul real</button><span class="cg-note" style="margin:0">Se afișează în josul ecranului. <code>data-cookie-open</code> îl redeschide, de exemplu din subsol.</span></div>
+  </div>
+</section>
+<div class="cookie" role="dialog" aria-modal="false" aria-labelledby="ck-titlelive" data-cookie data-cookie-auto=false hidden>
+  <h3 class="cookie__title" id="ck-titlelive">Cookie-uri, pe scurt</h3>
+  <p class="cookie__text">Folosim cookie-uri necesare pentru ca site-ul să funcționeze. Cu acordul tău, folosim și cookie-uri de analiză, ca să înțelegem ce îți este util. Citește mai multe în <a href="#">Politica de cookie-uri</a>.</p>
+  <div class="cookie__settings" hidden>
+    <div class="cookie__row"><label class="switch"><input type="checkbox" role="switch" checked disabled><span class="switch__track"></span>Necesare</label><p>Fac site-ul să funcționeze. Nu pot fi oprite.</p></div>
+    <div class="cookie__row"><label class="switch"><input type="checkbox" role="switch" name="cookie-analytics"><span class="switch__track"></span>Analiză</label><p>Statistici anonime despre cum este folosit site-ul.</p></div>
+    <div class="cookie__row"><label class="switch"><input type="checkbox" role="switch" name="cookie-marketing"><span class="switch__track"></span>Marketing</label><p>Măsurarea campaniilor și reclame relevante.</p></div>
+  </div>
+  <div class="cookie__actions">
+    <button class="btn btn--primary" type="button" data-cookie-accept>Acceptă tot</button>
+    <button class="btn btn--secondary" type="button" data-cookie-refuse>Refuz</button>
+    <button class="cookie__link" type="button" data-cookie-settings aria-expanded="false">Setări</button>
+  </div>
+</div><section class="cg-section bg-paper torn-top" id="limba" aria-labelledby="limba-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">11 · Componentă</p>
+      <h2 id="limba-h">Selector de limbă RO / EN</h2>
+      <p>Minimal, moștenește culoarea din antet. Clase: <code>.lang-switch</code> (+ <code>.lang-switch--globe</code>), <code>aria-current</code> pe limba activă, <code>lang</code> și <code>hreflang</code> pe linkuri. Este montat deja în antetul acestei pagini.</p>
+    </div>
+<div class="cg-cols"><div><p class="cg-variant" style="margin-top:0">Antet deschis</p><div class="cg-header-demo" style="background:var(--stone);border:1px solid var(--border-light);color:var(--text-on-light)"><span class="label">Denisa Dragomir</span><div class="lang-switch lang-switch--globe" role="group" aria-label="Limba"><a href="#" lang="ro" hreflang="ro" aria-current="true">RO</a><span aria-hidden="true">/</span><a href="#" lang="en" hreflang="en">EN</a></div></div></div><div><p class="cg-variant" style="margin-top:0">Antet închis</p><div class="cg-header-demo bg-coal" style="color:var(--text-on-dark)"><span class="label" style="color:var(--text-on-dark)">Denisa Dragomir</span><div class="lang-switch" role="group" aria-label="Limba"><a href="#" lang="ro" hreflang="ro">RO</a><span aria-hidden="true">/</span><a href="#" lang="en" hreflang="en" aria-current="true">EN</a></div></div></div></div>
+  </div>
+</section>
+<section class="cg-section bg-paper-alt torn-top" id="cta-sticky" aria-labelledby="cta-sticky-h">
+  <div class="container">
+    <div class="cg-head">
+      <p class="section-label">12 · Componentă</p>
+      <h2 id="cta-sticky-h">CTA fix pe mobil</h2>
+      <p>Bară fixă în josul ecranului, vizibilă doar sub 768px. Cu JS apare după derulare și dispare lângă subsol. Clase: <code>.sticky-cta</code>, atribut <code>data-sticky-cta</code>. Mai jos, aspectul (<code>.sticky-cta--static</code>); pe un ecran îngust, bara reală apare în josul acestei pagini.</p>
+    </div>
+<div class="cg-phone"><div class="cg-phone__body"><p class="label" style="color:var(--accent-on-light)">Conținutul paginii</p><p>Text din pagină…</p></div><div class="sticky-cta sticky-cta--static"><a class="btn btn--primary btn--block" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></div></div>
+  </div>
+</section>
+<section class="cg-section bg-paper" id="cta-band-doc" aria-labelledby="cta-band-doc-h">
+  <div class="container">
+    <div class="cg-head" style="margin-bottom:0">
+      <p class="section-label">13 · Componentă</p>
+      <h2 id="cta-band-doc-h">Bandă CTA</h2>
+      <p>Închidere de pagină: titlu + buton. Clase: <code>.cta-band .cta-band__inner .cta-band__actions</code>, pe <code>.bg-coal</code>, <code>.bg-dark</code> sau <code>.bg-paper</code>. Exemplu live imediat sub această secțiune.</p>
+    </div>
+
+  </div>
+</section>
+<section class="cta-band bg-coal torn-top" id="cta-band" aria-labelledby="cta-band-h">
+  <div class="container cta-band__inner">
+    <div>
+      <p class="section-label">Hai să vorbim</p>
+      <h2 id="cta-band-h">Discutăm despre antrenamente</h2>
+      <p class="lead">O discuție scurtă, fără obligații. Ne spui unde ești acum și unde vrei să ajungi.</p>
+    </div>
+    <div class="cta-band__actions"><a class="btn btn--primary btn--arrow" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a><span class="hand hand--orange" aria-hidden="true">te așteptăm!</span></div>
+  </div>
+</section><section class="cta-band bg-paper-alt torn-top" aria-labelledby="cta-band-h2"><div class="container cta-band__inner"><div><h2 id="cta-band-h2">Discutăm despre antrenamente</h2><p class="lead">Variantă pe hârtie.</p></div><div class="cta-band__actions"><a class="btn btn--primary btn--arrow" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span><svg class="icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div></div></section>
+</main>
+
+<div class="sticky-cta" data-sticky-cta><a class="btn btn--primary btn--block" href="#discutie-initiala"><span class="btn__label">Programează o discuție</span></a></div>
+
+<footer class="site-footer bg-coal">
+  <div class="container site-footer__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <nav class="site-footer__nav" aria-label="Subsol">
+      <a href="index.html">Acasă</a><a href="index.html#academia">Academia</a><a href="beginner-running.html">Alergare pentru începători</a><a href="ultra-running.html">Trail și competiții</a><a href="community.html">Povești</a><a href="about.html">Despre Denisa</a><a href="components-content.html#jurnal">Jurnal</a><a href="components-conversion.html#discutie-initiala">Contact</a>
+    </nav>
+    <div class="site-footer__social">
+      <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true" data-icon="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.8 7.2h.01"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true" data-icon="i-youtube" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></a>
+      <a href="#" aria-label="Strava"><svg class="icon" aria-hidden="true" data-icon="i-strava" viewBox="0 0 24 24"><path d="m8 4 5 10h-3.5L8 11l-2.5 5M13 14l2 4 2-4"/></svg></a>
+    </div>
+  </div>
+  <p class="site-footer__legal">&copy; 2026 Denisa Dragomir. Alergăm împreună. Progresăm fiecare în ritmul lui.</p>
+</footer>
+</body>
+</html>

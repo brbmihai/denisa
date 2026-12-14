@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Culoar cu alergător</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M10 70 A20 20 0 0 1 30 90" /><path d="M10 60 A30 30 0 0 1 40 90" /><path d="M10 50 A40 40 0 0 1 50 90" /><path d="M10 40 A50 50 0 0 1 60 90" /><path d="M10 30 A60 60 0 0 1 70 90" /><path d="M10 20 A70 70 0 0 1 80 90" /><path d="M10 10 A80 80 0 0 1 90 90" /><path d="M74 38m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M73 41l-3 9 6 4M71 45l7 2M70 50l-6 5M76 54l1 7" class="accent" />
+</svg>

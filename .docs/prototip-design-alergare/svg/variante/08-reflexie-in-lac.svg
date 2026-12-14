@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Reflexie în lac</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M4.0 60.0 L23.2 32.0 L46.4 39.0 L63.5 29.9 L81.5 37.0 L94.5 23.6 L120.3 38.6 L137.0 16.0 L156.0 60.0" /><path d="M4 60h152" /><path d="M4.0 60.0 L23.2 88.0 L46.4 81.0 L63.5 90.1 L81.5 83.0 L94.5 96.4 L120.3 81.4 L137.0 104.0 L156.0 60.0" stroke-dasharray="3 4" opacity=".45"/><path d="M40 72h20M90 78h30M60 86h18" class="accent" />
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <title>Pantof de alergare pe asfalt</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; --wash: #66755f; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; --wash: #9aa690; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+      .soft { opacity: .38; }
+      .faint { opacity: .19; }
+      .wash { fill: var(--wash); fill-opacity: .11; stroke: none; }
+    </style>
+    <path class="wash" d="M10 44 14 24l8 3c6 7 10 8 16 6l12-10c6 6 14 14 21 17l12 4c6 2 8 8 7 12-10 5-24 6-37 3l-14-4-25 1c-4-1-6-5-4-12Z"/>
+    <path d="M10 44 14 24l8 3c6 7 10 8 16 6l12-10c6 6 14 14 21 17l12 4c6 2 8 8 7 12-10 5-24 6-37 3l-14-4-25 1c-4-1-6-5-4-12Z"/>
+    <path d="M10 49c13 3 23-3 32 0 15 5 30 8 48 2"/>
+    <path class="soft" d="m18 34 4 10m12-6 7 5m25 0 10 3M5 34h4m-6 6h4"/>
+    <path class="accent" d="m45 34 7-4m-2 8 8-3m-2 7 8-3"/>
+</svg>

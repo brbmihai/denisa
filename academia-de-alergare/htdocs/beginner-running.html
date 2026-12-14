@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beginner Running Coaching — Denisa Dragomir</title>
+  <meta name="description" content="Beginner running programs: build confidence, train safely and stay consistent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages/coaching.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="page-coaching page-beginner">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Meniu"><svg class="icon" aria-hidden="true" data-icon="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="site-nav" id="primary-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Acasă</a></li>
+        <li><a class="site-nav__link" href="index.html#academia">Academia</a></li>
+        <li class="has-dropdown">
+          <button class="site-nav__link site-nav__trigger" aria-current="true" aria-expanded="false" aria-haspopup="true">Antrenamente <svg class="icon icon--sm" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="site-nav__dropdown">
+            <li><a href="beginner-running.html" aria-current="page">Alergare pentru începători</a></li>
+            <li><a href="ultra-running.html">Trail și competiții</a></li>
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="community.html">Povești</a></li>
+        <li><a class="site-nav__link" href="about.html">Despre Denisa</a></li>
+        <li><a class="site-nav__link" href="components-content.html#jurnal">Jurnal</a></li>
+        <li><a class="site-nav__link" href="components-conversion.html#discutie-initiala">Contact</a></li>
+      </ul>
+      <a class="btn btn--outline-light site-header__cta" href="components-conversion.html#discutie-initiala">Programează o discuție</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--coaching hero--beginner">
+    <img class="hero__bg" src="assets/img/beginner-hero.jpg" alt="A woman trail running on a forest mountain path">
+    <div class="hero__shade"></div>
+    <div class="hero__inner container container--wide">
+      <div class="hero__copy">
+        <h1>Beginner Running</h1>
+        <p class="lead">Every journey starts<br>with the first step.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="coach bg-paper torn-top" aria-labelledby="beg-intro-title">
+    <div class="coach-intro coach-intro--solo container">
+      <h2 id="beg-intro-title" class="h2--sm">Start simple. Stay consistent.</h2>
+      <p>We&rsquo;ll guide you every step of the way.</p>
+    </div>
+    <div class="container"><ul class="feature-row"><li class="feature"><svg class="icon icon--xl" aria-hidden="true" data-icon="i-confidence" viewBox="0 0 24 24"><path d="M12 3.5c3 3.5 6 6 6 10a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5.2 1.5 1 2.5 2 2.5 0-3 1-5.5 2-8z"/><path d="M9.5 15.5c.500 1.2 1.4 1.8 2.5 1.8"/></svg><span class="feature__caption">Build<br>Confidence</span></li><li class="feature"><svg class="icon icon--xl" aria-hidden="true" data-icon="i-safety" viewBox="0 0 24 24"><path d="M12 3.5c2.5 2 5 2.8 7.5 3 .500 7-2.5 11.5-7.5 14-5-2.5-8-7-7.5-14 2.5-.200 5-1 7.5-3zM9 12.5l2.2 2.2L15.5 10"/></svg><span class="feature__caption">Safe &amp; Effective<br>Training</span></li><li class="feature"><svg class="icon icon--xl" aria-hidden="true" data-icon="i-injury" viewBox="0 0 24 24"><path d="M12 3.5c2.5 2 5 2.8 7.5 3 .500 7-2.5 11.5-7.5 14-5-2.5-8-7-7.5-14 2.5-.200 5-1 7.5-3zM12 9v6M9 12h6"/></svg><span class="feature__caption">Injury<br>Prevention</span></li><li class="feature"><svg class="icon icon--xl" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg><span class="feature__caption">Supportive<br>Community</span></li><li class="feature"><svg class="icon icon--xl" aria-hidden="true" data-icon="i-celebrate" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2"/><path d="M12 8v5.5M12 10 6 5M12 10l6-5M12 13.5 8.5 20M12 13.5l3.5 6.5"/></svg><span class="feature__caption">Celebrate<br>Progress</span></li></ul></div>
+  </section>
+
+  <section class="programs bg-paper-alt torn-top torn--c" aria-labelledby="beg-programs-title">
+    <div class="container">
+      <h2 id="beg-programs-title" class="h2--sm">Programs for every new runner</h2>
+      <div class="programs__grid programs__grid--4">
+        <a class="program-card program-card--forest" href="index.html#academia"><img src="assets/img/beginner-prog-1.jpg" alt="" loading="lazy"><div class="program-card__body"><h3>First 5K</h3><p>From the couch to your first finish line, with walk-run intervals.</p></div><span class="program-card__chip">8 weeks</span></a>
+        <a class="program-card program-card--forest" href="index.html#academia"><img src="assets/img/beginner-prog-2.jpg" alt="" loading="lazy"><div class="program-card__body"><h3>Get Consistent</h3><p>Build a weekly rhythm that sticks, without burning out.</p></div><span class="program-card__chip">12 weeks</span></a>
+        <a class="program-card program-card--forest" href="index.html#academia"><img src="assets/img/beginner-prog-3.jpg" alt="" loading="lazy"><div class="program-card__body"><h3>Trail Starter</h3><p>Your first steps off the pavement: terrain, pacing and confidence.</p></div><span class="program-card__chip">12 weeks</span></a>
+        <a class="program-card program-card--forest" href="index.html#academia"><img src="assets/img/beginner-prog-4.jpg" alt="" loading="lazy"><div class="program-card__body"><h3>Return to Running for Moms</h3><p>Rebuild strength and trust in your body, gently and safely.</p></div><span class="program-card__chip">12 weeks</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer bg-coal">
+  <div class="container site-footer__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <nav class="site-footer__nav" aria-label="Subsol">
+      <a href="index.html">Acasă</a><a href="index.html#academia">Academia</a><a href="beginner-running.html">Alergare pentru începători</a><a href="ultra-running.html">Trail și competiții</a><a href="community.html">Povești</a><a href="about.html">Despre Denisa</a><a href="components-content.html#jurnal">Jurnal</a><a href="components-conversion.html#discutie-initiala">Contact</a>
+    </nav>
+    <div class="site-footer__social">
+      <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true" data-icon="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.8 7.2h.01"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true" data-icon="i-youtube" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></a>
+      <a href="#" aria-label="Strava"><svg class="icon" aria-hidden="true" data-icon="i-strava" viewBox="0 0 24 24"><path d="m8 4 5 10h-3.5L8 11l-2.5 5M13 14l2 4 2-4"/></svg></a>
+    </div>
+  </div>
+  <p class="site-footer__legal">&copy; 2026 Denisa Dragomir. Alergăm împreună. Progresăm fiecare în ritmul lui.</p>
+</footer>
+</body>
+</html>

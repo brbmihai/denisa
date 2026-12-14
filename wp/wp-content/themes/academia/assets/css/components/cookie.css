@@ -1,0 +1,263 @@
+/* Pressidium Cookie Consent, pe tokenii din tokens.css.
+   Caseta urmează componenta .cookie: hârtie, linie portocalie, Vollkorn,
+   buton primar / contur. Nu adăugăm clase în markup: pluginul își ține #cc--main. */
+
+.pressidium-cc-theme {
+  --cc-font-family: var(--font-body);
+  --cc-font-size: var(--fs-small);
+  --cc-bg: var(--paper-card);
+  --cc-text: var(--text-body);
+  --cc-border-radius: var(--radius-card);
+  --cc-btn-border-radius: var(--radius-btn);
+  --cc-btn-primary-bg: var(--accent-fill);
+  --cc-btn-primary-text: var(--white);
+  --cc-btn-primary-hover-bg: var(--accent-fill-hover);
+  --cc-btn-primary-hover-text: var(--white);
+  --cc-btn-secondary-bg: transparent;
+  --cc-btn-secondary-text: var(--text-on-light);
+  --cc-btn-secondary-hover-bg: rgba(13, 13, 11, .08);
+  --cc-btn-secondary-hover-text: var(--text-on-light);
+  --cc-toggle-bg-off: var(--sand);
+  --cc-toggle-bg-on: var(--accent);
+  --cc-toggle-bg-readonly: var(--alpine-moss);
+  --cc-toggle-knob-bg: var(--white);
+  --cc-toggle-knob-icon-color: var(--paper-card);
+  --cc-block-text: var(--text-body);
+  --cc-cookie-category-block-bg: var(--stone);
+  --cc-cookie-category-block-bg-hover: var(--sand);
+  --cc-section-border: var(--border-light);
+  --cc-cookie-table-border: var(--border-light);
+  --cc-overlay-bg: var(--coal);
+  --cc-overlay-opacity: .72;
+  --cc-consent-modal-box-shadow: var(--shadow-popover);
+  --cc-webkit-scrollbar-bg: var(--sand);
+  --cc-webkit-scrollbar-bg-hover: var(--clay);
+  --cc-z-index: var(--z-cookie);
+}
+
+#cc--main #cm {
+  bottom: var(--cookie-bottom, var(--space-4));
+  left: var(--space-4);
+  right: var(--space-4);
+  width: auto;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
+  color: var(--text-body);
+  background: var(--paper-card);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-popover);
+}
+
+#cc--main #c-ttl,
+#cc--main #s-ttl {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-heading);
+  color: var(--text-on-light);
+}
+
+#cc--main #c-ttl { margin-bottom: var(--space-2); }
+
+#cc--main #c-txt,
+#cc--main #s-bl .p {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-body);
+}
+
+#cc--main #c-bns,
+#cc--main #s-bns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+#cc--main #c-bns { margin-top: var(--space-5); }
+
+#cc--main #s-inr,
+#cc--main #s-inr.bns-t { padding-bottom: 6rem; }
+
+#cc--main #s-bns {
+  height: auto;
+  min-height: 6rem;
+  padding: var(--space-4) var(--space-5);
+}
+
+#cc--main #s-bns .c-bn { float: none; }
+
+#cc--main #s-sv-bn { margin-left: auto; }
+
+#cc--main #c-bns button + button,
+#cc--main #s-bns button + button {
+  margin-left: 0;
+}
+
+#cc--main .c-bn:not(#s-c-bn),
+#cc--main .c-bn:not(#s-c-bn) span {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-align: center;
+}
+
+#cc--main .c-bn:not(#s-c-bn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 22px;
+  border-radius: var(--radius-btn);
+  overflow: visible;
+}
+
+#cc--main #c-p-bn,
+#cc--main #s-all-bn { border: 1px solid transparent; }
+
+#cc--main #c-s-bn,
+#cc--main #s-rall-bn,
+#cc--main #s-sv-bn {
+  background: transparent;
+  color: var(--text-on-light);
+  border: 1px solid var(--text-on-light);
+}
+
+#cc--main #c-s-bn:hover,
+#cc--main #s-rall-bn:hover,
+#cc--main #s-sv-bn:hover {
+  background: rgba(13, 13, 11, .08);
+  color: var(--text-on-light);
+}
+
+#cc--main .cc-link,
+#cc--main .cc-link span {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-label-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label-tight);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--accent-on-light);
+}
+
+#cc--main .cc-link:hover,
+#cc--main .cc-link:focus {
+  background: none;
+  color: var(--accent-on-light);
+  border-bottom-color: transparent;
+}
+
+#cc--main a:not(.cc-link) {
+  color: var(--accent-on-light);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-bottom: 0;
+}
+
+#cc--main #s-hdr {
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border-light);
+}
+
+#cc--main #s-bns { border-top: 1px solid var(--border-light); }
+
+#cc--main #s-bl .b-tl {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-on-light);
+}
+
+#cc--main button:focus-visible,
+#cc--main a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 42.9em) {
+  #cc--main #c-bns,
+  #cc--main #s-bns { flex-direction: column; align-items: stretch; }
+
+  #cc--main #s-inr.bns-t { padding-bottom: 14rem; }
+
+  #cc--main #s-bns { min-height: 14rem; }
+
+  #cc--main #cm .c-bn:not(#s-c-bn),
+  #cc--main #s-bns .c-bn { width: 100%; }
+
+  #cc--main #s-sv-bn { margin-left: 0; }
+
+  #cc--main #c-bns button + button,
+  #cc--main #s-bns button + button { margin-top: 0; }
+}
+
+@media (min-width: 48em) {
+  #cc--main #cm { padding: var(--space-5) var(--space-6); }
+}
+
+/* Două cercuri de 44 px, jos în pagină. Stânga redeschide cookie-urile,
+   dreapta duce sus. Pe mobil urcă deasupra CTA-ului lipicios, prin --cookie-bottom. */
+[data-cookie-reopen],
+[data-back-top] {
+  position: fixed;
+  z-index: var(--z-cookie);
+  bottom: var(--cookie-bottom, 20px);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--paper-card);
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+  cursor: pointer;
+}
+
+[data-cookie-reopen] { left: 20px; }
+[data-back-top] { right: 20px; }
+
+[data-cookie-reopen][hidden],
+[data-back-top][hidden] { display: none; }
+
+[data-cookie-reopen] svg,
+[data-back-top] svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+[data-cookie-reopen] circle { fill: var(--paper-card); }
+
+[data-cookie-reopen]:hover,
+[data-back-top]:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .18);
+  transform: scale(1.08);
+}
+
+[data-cookie-reopen]:focus-visible,
+[data-back-top]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

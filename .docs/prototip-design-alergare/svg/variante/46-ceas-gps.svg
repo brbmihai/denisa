@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Ceas GPS</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M66 10h28l2 18M66 10l-2 18M64 72l2 18h28l2-18" /><rect x="56" y="28" width="48" height="44" rx="12"/><path d="M66 56l8-8 6 6 12-12" class="accent" /><path d="M104 44h4" />
+</svg>

@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Prototip vizual · Academia de Alergare</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --coal: #0d0d0b;
+      --basalt: #171714;
+      --forest: #1e241f;
+      --stone: #e9e2d5;
+      --sand: #dad3ca;
+      --paper: #f4efe4;
+      --ink: #3a3733;
+      --muted: #625c55;
+      --light-muted: #c5beb0;
+      --accent: #9a5220;
+      --accent-fill: #a85a22;
+      --accent-dark: #df8c4f;
+      --border: rgb(13 13 11 / .16);
+      --border-dark: rgb(233 226 213 / .23);
+      --display: Vollkorn, Georgia, serif;
+      --body: Inter, system-ui, sans-serif;
+      --label: .75rem;
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --gutter: clamp(1rem, 3.6vw, 3rem);
+      --section: clamp(2.5rem, 6vw, 5rem);
+      --width: 76rem;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--coal); background: var(--paper); font: 1rem/1.6 var(--body); }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+    h1 { font-size: clamp(2.9rem, 6.7vw, 6.25rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.75rem); letter-spacing: -.045em; }
+    h3 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); letter-spacing: -.025em; }
+    p { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    button, select { font: inherit; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    [hidden] { display: none; }
+
+    .container { width: min(var(--width), 100% - var(--gutter) * 2); margin-inline: auto; }
+    .section { padding-block: var(--section); }
+    .label { font-size: var(--label); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .label--accent { color: var(--accent); }
+    .description { max-width: 56ch; color: var(--muted); }
+    .dark { color-scheme: dark; color: var(--stone); background-color: var(--forest); }
+    .dark .description { color: var(--light-muted); }
+    .dark .label--accent { color: var(--accent-dark); }
+    .surface { background-image: var(--grain); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3);
+      min-height: 44px; padding: var(--space-2) var(--space-4);
+      color: white; background: var(--accent-fill); font-weight: 700; text-decoration: none;
+    }
+    .button:hover { background: var(--accent); }
+
+    .header { border-bottom: 1px solid var(--border-dark); }
+    .header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3); }
+    .brand { display: flex; align-items: center; gap: var(--space-2); font: 1.12rem/1.1 var(--display); }
+    .brand img { width: 35px; }
+    .header nav { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: .86rem; }
+    .header nav a { display: grid; align-items: center; min-height: 44px; text-decoration-color: var(--border-dark); }
+
+    .intro { padding-block: var(--section); }
+    .intro__inner { display: grid; gap: var(--space-8); align-items: center; }
+    .intro__copy { display: grid; align-content: start; gap: var(--space-4); }
+    .intro .button { justify-self: start; }
+    .intro__art { position: relative; display: grid; align-items: center; min-height: 11rem; margin: 0; overflow: hidden; border: 1px solid var(--border-dark); background: rgb(13 13 11 / .18); }
+    .intro__map { position: absolute; inset: auto 0 0 auto; width: min(91%, 28rem); height: auto; opacity: .46; pointer-events: none; }
+    .intro__ridge { position: relative; width: 100%; height: auto; padding: var(--space-3); }
+
+    .context { position: relative; background-color: var(--stone); }
+    .context::before {
+      content: ""; position: absolute; z-index: 1; inset: auto 0 calc(100% - 1px); height: .6rem;
+      background: var(--stone);
+      clip-path: polygon(0 53%, 3% 60%, 7% 32%, 11% 52%, 17% 48%, 24% 76%, 29% 42%, 32% 21%, 37% 47%, 44% 34%, 50% 63%, 56% 45%, 60% 65%, 66% 38%, 72% 54%, 78% 28%, 83% 50%, 88% 40%, 94% 63%, 100% 43%, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+    .section-head { display: grid; gap: var(--space-2); margin-block-end: var(--space-6); }
+    .context__panels { display: grid; gap: var(--space-4); }
+    .sample { display: grid; min-width: 0; border: 1px solid var(--border); background-color: var(--sand); }
+    .sample--home { background-color: var(--stone); }
+    .sample__toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4);
+      padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); background: var(--paper);
+    }
+    .field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--muted); font-size: .84rem; }
+    .field select {
+      max-width: 100%; min-height: 44px; padding: .3em .55em;
+      border: 1px solid var(--border); border-radius: 0; color: var(--coal); background: var(--paper);
+    }
+    .sample__body { position: relative; display: grid; align-content: start; gap: var(--space-6); padding: clamp(1rem, 3.5vw, 2.5rem); overflow: hidden; }
+    .sample__body > :not(.sample__topo) { position: relative; }
+    .sample__topo { position: absolute; width: min(75%, 24rem); top: 0; right: 0; opacity: .5; pointer-events: none; }
+    .sample__body h2 { font-size: clamp(1.9rem, 3.3vw, 3rem); }
+    .sample__body--asphalt { align-content: space-between; background-color: var(--basalt); }
+    .sample__body--asphalt h2 { max-width: 15ch; }
+    .sample__lead { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+    .sample__art { width: 100%; height: 7rem; object-fit: contain; object-position: center; }
+    .sample__art--asphalt { height: 9rem; }
+    .sample__art--small { width: 4rem; height: 3rem; }
+    .steps { display: grid; gap: .6rem; padding-left: 1.35rem; margin: 0; color: var(--ink); }
+    .steps li::marker { color: var(--accent); font-weight: 700; }
+    .path-grid { display: grid; gap: var(--space-3); }
+    .path-card { display: grid; align-content: start; justify-items: start; gap: var(--space-3); background: var(--paper); border: 1px solid var(--border); padding: var(--space-4); }
+    .path-card img { width: 2.9rem; height: 2.45rem; object-fit: contain; object-position: left center; }
+    .path-card p { color: var(--muted); font-size: .95rem; }
+    .path-card a { align-self: end; color: var(--accent); font-size: .84rem; font-weight: 700; }
+    .path-card h3 { text-wrap: initial; }
+
+    .library__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); margin-block-end: var(--space-6); }
+    .library__head .section-head { margin: 0; }
+    .mode { display: flex; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+    .mode legend { color: var(--muted); font-size: .84rem; }
+    .mode label { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-inline: var(--space-3); border: 1px solid var(--border); cursor: pointer; }
+    .mode label:has(:checked) { border-color: var(--accent); background: var(--stone); }
+    .mode input { margin: 0; accent-color: var(--accent); }
+    .art-grid { display: grid; gap: var(--space-3); }
+    .art-card { display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid var(--border); }
+    .art-card__preview { display: grid; place-items: center; min-height: 9.5rem; padding: var(--space-3); background-color: var(--stone); }
+    .art-card__preview img { width: 85%; height: 6rem; object-fit: contain; }
+    .art-card__preview img.art-card__icon { width: 4.65rem; height: 4.65rem; }
+    .library:has([data-dark]:checked) .art-card__preview { color-scheme: dark; background-color: var(--forest); }
+    .art-card__info { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); }
+    .art-card__info h3 { font-size: 1.37rem; }
+    .art-card__info p { color: var(--muted); font-size: .88rem; }
+    .art-card__info a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: .86rem; font-weight: 700; }
+    .filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); }
+    .art-card[hidden] { display: none; }
+    .footer { padding-block: var(--space-6); border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+
+    @media (min-width: 32em) {
+      .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 48em) {
+      .intro__inner { grid-template-columns: 1fr .95fr; }
+      .intro__art { aspect-ratio: 1.6; min-height: 0; }
+      .context__panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sample--wide { grid-column: 1 / -1; }
+      .path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .path-card { grid-template-rows: auto auto 1fr auto; }
+      .sample__body--trail { grid-template-columns: 1.12fr 1fr; align-items: center; }
+      .sample__art { height: auto; max-height: 11rem; }
+      .sample__art--small { height: 3rem; }
+      .art-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 70em) {
+      .art-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header dark">
+    <div class="container header__inner">
+      <div class="brand"><img src="svg/01-varfuri.svg" alt="" width="35" height="35"> Academia de Alergare</div>
+      <nav aria-label="Secțiunile prototipului">
+        <a href="#in-context">În pagini</a>
+        <a href="#colectie">Cele 10 SVG-uri</a>
+        <a href="#variante">50 de variante</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro dark surface" aria-labelledby="titlu">
+      <div class="container intro__inner">
+        <div class="intro__copy">
+          <p class="label label--accent">Prototip vizual</p>
+          <h1 id="titlu">Ilustrații pentru Academie</h1>
+          <p class="description">Zece desene vectoriale pentru secțiunile de început, asfalt și trail. Vezi cum se așază pe hârtie și pe fundal închis.</p>
+          <a class="button" href="#in-context">Vezi ilustrațiile în pagini <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="intro__art">
+          <img class="intro__map" src="svg/10-curbe-de-nivel.svg" alt="" width="380" height="240">
+          <img class="intro__ridge" src="svg/02-creasta.svg" alt="Profil de munte cu un traseu portocaliu punctat" width="420" height="180">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section context surface" id="in-context" aria-labelledby="titlu-context">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titlu-context">Ilustrațiile în pagini</h2>
+          <p class="description">Schimbă fundalul pe Acasă și compară câte două ilustrații pentru Trail, Asfalt și Începători.</p>
+        </div>
+
+        <div class="context__panels">
+          <article class="sample sample--home sample--wide">
+            <div class="sample__toolbar">
+              <p class="label">Acasă</p>
+              <label class="field">Fundal
+                <select id="fundal-acasa">
+                  <option value="topo">Hârtie și curbe în colț</option>
+                  <option value="paper">Doar hârtie</option>
+                </select>
+              </label>
+            </div>
+            <div class="sample__body surface">
+              <img class="sample__topo" id="topo-acasa" src="svg/10-curbe-de-nivel.svg" alt="">
+              <h2>Care este obiectivul tău?</h2>
+              <div class="path-grid">
+                <div class="path-card">
+                  <img src="svg/04-pantof-asfalt.svg" alt="">
+                  <h3>Sunt la început</h3>
+                  <p>Începi cu antrenamente potrivite nivelului tău și construiești treptat o rutină de alergare.</p>
+                  <a href="https://wp.denisadragomir.ro/alergare-pentru-incepatori/">Vezi cum începi <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="path-card">
+                  <img src="svg/08-reper-de-traseu.svg" alt="">
+                  <h3>Am un obiectiv personal</h3>
+                  <p>Vrei să alergi mai repede, mai mult sau să termini o anumită cursă. Planul pornește de la ce poți acum.</p>
+                  <a href="https://wp.denisadragomir.ro/planuri-de-antrenament/">Vezi planurile <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="path-card">
+                  <img src="svg/01-varfuri.svg" alt="">
+                  <h3>Mă pregătesc pentru trail sau concurs</h3>
+                  <p>Ai o cursă în calendar și vrei să ajungi la start pregătit.</p>
+                  <a href="https://wp.denisadragomir.ro/trail-si-ultra/">Vezi cum te pregătești <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="sample sample--wide">
+            <div class="sample__toolbar">
+              <p class="label">Trail și ultra</p>
+              <label class="field">Ilustrație
+                <select data-target="arta-trail">
+                  <option value="02-creasta">Creastă montană</option>
+                  <option value="03-profil-altimetric">Profil altimetric stilizat</option>
+                </select>
+              </label>
+            </div>
+            <div class="sample__body sample__body--trail surface">
+              <div class="sample__lead">
+                <h2>Cum funcționează pregătirea</h2>
+                <ol class="steps">
+                  <li>Discuția inițială</li>
+                  <li>Plan construit pe profilul cursei</li>
+                  <li>Forță și tehnică</li>
+                  <li>Ajustare pe parcurs și strategie de cursă</li>
+                </ol>
+              </div>
+              <img class="sample__art" id="arta-trail" src="svg/02-creasta.svg" alt="">
+            </div>
+          </article>
+
+          <article class="sample">
+            <div class="sample__toolbar">
+              <p class="label">Alergare pe asfalt</p>
+              <label class="field">Ilustrație
+                <select data-target="arta-asfalt">
+                  <option value="07-curba-de-pista">Curbă de pistă</option>
+                  <option value="09-bucla-de-antrenament">Buclă de antrenament</option>
+                </select>
+              </label>
+            </div>
+            <div class="sample__body sample__body--asphalt dark surface">
+              <div class="sample__lead">
+                <h2>Pregătire pentru 5 km, 10 km, semimaraton și maraton</h2>
+                <p class="description">Antrenamente adaptate nivelului tău, timpului disponibil și cursei pentru care te pregătești.</p>
+              </div>
+              <img class="sample__art sample__art--asphalt" id="arta-asfalt" src="svg/07-curba-de-pista.svg" alt="">
+            </div>
+          </article>
+
+          <article class="sample">
+            <div class="sample__toolbar">
+              <p class="label">Începători</p>
+              <label class="field">Ilustrație
+                <select data-target="arta-incepatori">
+                  <option value="04-pantof-asfalt">Pantof de alergare</option>
+                  <option value="06-urma-de-talpa">Urme de talpă</option>
+                </select>
+              </label>
+            </div>
+            <div class="sample__body surface">
+              <img class="sample__art sample__art--small" id="arta-incepatori" src="svg/04-pantof-asfalt.svg" alt="">
+              <h2>Un obiectiv de la care poți porni</h2>
+              <ul class="steps">
+                <li>Să alergi regulat, într-un ritm pe care îl poți susține</li>
+                <li>Prima cursă de 5 km, fără presiunea unui timp anume</li>
+                <li>Un obiectiv ales împreună, după ce povestești unde ești acum</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section library" id="colectie" aria-labelledby="titlu-colectie">
+      <div class="container">
+        <div class="library__head">
+          <div class="section-head">
+            <h2 id="titlu-colectie">Cele 10 SVG-uri</h2>
+            <p class="description">Fiecare desen are fundal transparent și se poate descărca separat.</p>
+          </div>
+          <fieldset class="mode">
+            <legend>Fundalul planșei</legend>
+            <label><input type="radio" name="fundal" id="fundal-deschis" checked> Deschis</label>
+            <label><input type="radio" name="fundal" id="fundal-inchis" data-dark> Închis</label>
+          </fieldset>
+        </div>
+        <div class="art-grid">
+          <article class="art-card">
+            <div class="art-card__preview surface"><img class="art-card__icon" src="svg/01-varfuri.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Două vârfuri</h3>
+              <p>Acasă · cardul pentru trail</p>
+              <a href="svg/01-varfuri.svg" download aria-label="Descarcă SVG-ul Două vârfuri">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img src="svg/02-creasta.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Creastă montană</h3>
+              <p>Trail · lângă pașii de pregătire</p>
+              <a href="svg/02-creasta.svg" download aria-label="Descarcă SVG-ul Creastă montană">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img src="svg/03-profil-altimetric.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Profil altimetric</h3>
+              <p>Trail · alternativă schematică</p>
+              <a href="svg/03-profil-altimetric.svg" download aria-label="Descarcă SVG-ul Profil altimetric">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img class="art-card__icon" src="svg/04-pantof-asfalt.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Pantof de asfalt</h3>
+              <p>Acasă și Începători</p>
+              <a href="svg/04-pantof-asfalt.svg" download aria-label="Descarcă SVG-ul Pantof de asfalt">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img class="art-card__icon" src="svg/05-pantof-trail.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Pantof de trail</h3>
+              <p>Trail · teren tehnic și echipament</p>
+              <a href="svg/05-pantof-trail.svg" download aria-label="Descarcă SVG-ul Pantof de trail">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img class="art-card__icon" src="svg/06-urma-de-talpa.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Urme de talpă</h3>
+              <p>Începători · alternativă la pantof</p>
+              <a href="svg/06-urma-de-talpa.svg" download aria-label="Descarcă SVG-ul Urme de talpă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img src="svg/07-curba-de-pista.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Curbă de pistă</h3>
+              <p>Asfalt · zona de deschidere</p>
+              <a href="svg/07-curba-de-pista.svg" download aria-label="Descarcă SVG-ul Curbă de pistă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img class="art-card__icon" src="svg/08-reper-de-traseu.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Reper de traseu</h3>
+              <p>Acasă · cardul pentru obiectiv personal</p>
+              <a href="svg/08-reper-de-traseu.svg" download aria-label="Descarcă SVG-ul Reper de traseu">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img src="svg/09-bucla-de-antrenament.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Buclă de antrenament</h3>
+              <p>Asfalt · alternativă la pistă</p>
+              <a href="svg/09-bucla-de-antrenament.svg" download aria-label="Descarcă SVG-ul Buclă de antrenament">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card">
+            <div class="art-card__preview surface"><img src="svg/10-curbe-de-nivel.svg" alt=""></div>
+            <div class="art-card__info">
+              <h3>Curbe de nivel</h3>
+              <p>Acasă și Trail · accent de margine</p>
+              <a href="svg/10-curbe-de-nivel.svg" download aria-label="Descarcă SVG-ul Curbe de nivel">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section library" id="variante" aria-labelledby="titlu-variante">
+      <div class="container">
+        <div class="library__head">
+          <div class="section-head">
+            <h2 id="titlu-variante">50 de variante</h2>
+            <p class="description">Creste montane, pantofi de alergare, curbe de pistă și repere de cursă, în același desen liniar. Alege numerele pe care le păstrăm.</p>
+          </div>
+          <div class="filters">
+            <label class="field">Categorie
+              <select id="filtru-variante">
+                <option value="">Toate (50)</option>
+                <option value="creste">Creste montane (12)</option>
+                <option value="pantofi">Pantofi de alergare (10)</option>
+                <option value="pista">Curbe de pistă (10)</option>
+                <option value="altele">Altele (18)</option>
+              </select>
+            </label>
+            <fieldset class="mode">
+              <legend>Fundalul planșei</legend>
+              <label><input type="radio" name="fundal-variante" checked> Deschis</label>
+              <label><input type="radio" name="fundal-variante" data-dark> Închis</label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="art-grid">
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/01-creasta-simpla.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>01 · Creastă simplă</h3>
+              <p>Creste</p>
+              <a href="svg/variante/01-creasta-simpla.svg" download aria-label="Descarcă SVG-ul Creastă simplă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/02-doua-planuri.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>02 · Două planuri</h3>
+              <p>Creste</p>
+              <a href="svg/variante/02-doua-planuri.svg" download aria-label="Descarcă SVG-ul Două planuri">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/03-creasta-cu-soare.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>03 · Creastă cu soare</h3>
+              <p>Creste</p>
+              <a href="svg/variante/03-creasta-cu-soare.svg" download aria-label="Descarcă SVG-ul Creastă cu soare">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/04-varfuri-cu-zapada.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>04 · Vârfuri cu zăpadă</h3>
+              <p>Creste</p>
+              <a href="svg/variante/04-varfuri-cu-zapada.svg" download aria-label="Descarcă SVG-ul Vârfuri cu zăpadă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/05-poteca-spre-varf.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>05 · Potecă spre vârf</h3>
+              <p>Creste</p>
+              <a href="svg/variante/05-poteca-spre-varf.svg" download aria-label="Descarcă SVG-ul Potecă spre vârf">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/06-curbe-de-nivel.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>06 · Curbe de nivel</h3>
+              <p>Creste</p>
+              <a href="svg/variante/06-curbe-de-nivel.svg" download aria-label="Descarcă SVG-ul Curbe de nivel">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/07-trei-varfuri-marca.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>07 · Trei vârfuri (marcă)</h3>
+              <p>Creste</p>
+              <a href="svg/variante/07-trei-varfuri-marca.svg" download aria-label="Descarcă SVG-ul Trei vârfuri (marcă)">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/08-reflexie-in-lac.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>08 · Reflexie în lac</h3>
+              <p>Creste</p>
+              <a href="svg/variante/08-reflexie-in-lac.svg" download aria-label="Descarcă SVG-ul Reflexie în lac">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/09-schita-in-dublu-contur.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>09 · Schiță în dublu contur</h3>
+              <p>Creste</p>
+              <a href="svg/variante/09-schita-in-dublu-contur.svg" download aria-label="Descarcă SVG-ul Schiță în dublu contur">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/10-profil-de-elevatie.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>10 · Profil de elevație</h3>
+              <p>Creste</p>
+              <a href="svg/variante/10-profil-de-elevatie.svg" download aria-label="Descarcă SVG-ul Profil de elevație">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/11-creasta-noaptea.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>11 · Creastă noaptea</h3>
+              <p>Creste</p>
+              <a href="svg/variante/11-creasta-noaptea.svg" download aria-label="Descarcă SVG-ul Creastă noaptea">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="creste">
+            <div class="art-card__preview surface"><img src="svg/variante/12-trei-planuri-in-ceata.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>12 · Trei planuri în ceață</h3>
+              <p>Creste</p>
+              <a href="svg/variante/12-trei-planuri-in-ceata.svg" download aria-label="Descarcă SVG-ul Trei planuri în ceață">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/13-pantof-de-sosea.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>13 · Pantof de șosea</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/13-pantof-de-sosea.svg" download aria-label="Descarcă SVG-ul Pantof de șosea">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/14-pantof-de-trail.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>14 · Pantof de trail</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/14-pantof-de-trail.svg" download aria-label="Descarcă SVG-ul Pantof de trail">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/15-pantof-cu-cuie-pista.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>15 · Pantof cu cuie (pistă)</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/15-pantof-cu-cuie-pista.svg" download aria-label="Descarcă SVG-ul Pantof cu cuie (pistă)">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/16-pantof-in-miscare.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>16 · Pantof în mișcare</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/16-pantof-in-miscare.svg" download aria-label="Descarcă SVG-ul Pantof în mișcare">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/17-talpa-groasa-cu-placa.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>17 · Talpă groasă cu placă</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/17-talpa-groasa-cu-placa.svg" download aria-label="Descarcă SVG-ul Talpă groasă cu placă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/18-pereche.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>18 · Pereche</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/18-pereche.svg" download aria-label="Descarcă SVG-ul Pereche">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/19-talpa-vazuta-de-jos.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>19 · Talpă văzută de jos</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/19-talpa-vazuta-de-jos.svg" download aria-label="Descarcă SVG-ul Talpă văzută de jos">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/20-siret-desfacut.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>20 · Șiret desfăcut</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/20-siret-desfacut.svg" download aria-label="Descarcă SVG-ul Șiret desfăcut">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/21-contur-minimal.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>21 · Contur minimal</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/21-contur-minimal.svg" download aria-label="Descarcă SVG-ul Contur minimal">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pantofi">
+            <div class="art-card__preview surface"><img src="svg/variante/22-pantof-cu-banda-reflectorizanta.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>22 · Pantof cu bandă reflectorizantă</h3>
+              <p>Pantofi</p>
+              <a href="svg/variante/22-pantof-cu-banda-reflectorizanta.svg" download aria-label="Descarcă SVG-ul Pantof cu bandă reflectorizantă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/23-pista-vazuta-de-sus.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>23 · Pistă văzută de sus</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/23-pista-vazuta-de-sus.svg" download aria-label="Descarcă SVG-ul Pistă văzută de sus">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/24-pista-cu-teren.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>24 · Pistă cu teren</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/24-pista-cu-teren.svg" download aria-label="Descarcă SVG-ul Pistă cu teren">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/25-curba-cu-culoare.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>25 · Curbă cu culoare</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/25-curba-cu-culoare.svg" download aria-label="Descarcă SVG-ul Curbă cu culoare">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/26-curba-numerotata.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>26 · Curbă numerotată</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/26-curba-numerotata.svg" download aria-label="Descarcă SVG-ul Curbă numerotată">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/27-curba-in-perspectiva.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>27 · Curbă în perspectivă</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/27-curba-in-perspectiva.svg" download aria-label="Descarcă SVG-ul Curbă în perspectivă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/28-start-decalat.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>28 · Start decalat</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/28-start-decalat.svg" download aria-label="Descarcă SVG-ul Start decalat">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/29-linia-de-sosire.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>29 · Linia de sosire</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/29-linia-de-sosire.svg" download aria-label="Descarcă SVG-ul Linia de sosire">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/30-ovala-cu-sageata.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>30 · Ovală cu săgeată</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/30-ovala-cu-sageata.svg" download aria-label="Descarcă SVG-ul Ovală cu săgeată">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/31-pista-cu-400-m.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>31 · Pistă cu 400 m</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/31-pista-cu-400-m.svg" download aria-label="Descarcă SVG-ul Pistă cu 400 m">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="pista">
+            <div class="art-card__preview surface"><img src="svg/variante/32-culoar-cu-alergator.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>32 · Culoar cu alergător</h3>
+              <p>Pistă</p>
+              <a href="svg/variante/32-culoar-cu-alergator.svg" download aria-label="Descarcă SVG-ul Culoar cu alergător">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/33-drum-in-perspectiva.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>33 · Drum în perspectivă</h3>
+              <p>Altele</p>
+              <a href="svg/variante/33-drum-in-perspectiva.svg" download aria-label="Descarcă SVG-ul Drum în perspectivă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/34-drum-spre-munte.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>34 · Drum spre munte</h3>
+              <p>Altele</p>
+              <a href="svg/variante/34-drum-spre-munte.svg" download aria-label="Descarcă SVG-ul Drum spre munte">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/35-drum-serpuit.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>35 · Drum șerpuit</h3>
+              <p>Altele</p>
+              <a href="svg/variante/35-drum-serpuit.svg" download aria-label="Descarcă SVG-ul Drum șerpuit">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/36-borna-kilometrica.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>36 · Bornă kilometrică</h3>
+              <p>Altele</p>
+              <a href="svg/variante/36-borna-kilometrica.svg" download aria-label="Descarcă SVG-ul Bornă kilometrică">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/37-cronometru.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>37 · Cronometru</h3>
+              <p>Altele</p>
+              <a href="svg/variante/37-cronometru.svg" download aria-label="Descarcă SVG-ul Cronometru">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/38-numar-de-concurs.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>38 · Număr de concurs</h3>
+              <p>Altele</p>
+              <a href="svg/variante/38-numar-de-concurs.svg" download aria-label="Descarcă SVG-ul Număr de concurs">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/39-medalie.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>39 · Medalie</h3>
+              <p>Altele</p>
+              <a href="svg/variante/39-medalie.svg" download aria-label="Descarcă SVG-ul Medalie">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/40-arcada-de-sosire.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>40 · Arcadă de sosire</h3>
+              <p>Altele</p>
+              <a href="svg/variante/40-arcada-de-sosire.svg" download aria-label="Descarcă SVG-ul Arcadă de sosire">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/41-puls.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>41 · Puls</h3>
+              <p>Altele</p>
+              <a href="svg/variante/41-puls.svg" download aria-label="Descarcă SVG-ul Puls">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/42-urme-de-pasi.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>42 · Urme de pași</h3>
+              <p>Altele</p>
+              <a href="svg/variante/42-urme-de-pasi.svg" download aria-label="Descarcă SVG-ul Urme de pași">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/43-bidon.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>43 · Bidon</h3>
+              <p>Altele</p>
+              <a href="svg/variante/43-bidon.svg" download aria-label="Descarcă SVG-ul Bidon">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/44-traseu-pe-harta.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>44 · Traseu pe hartă</h3>
+              <p>Altele</p>
+              <a href="svg/variante/44-traseu-pe-harta.svg" download aria-label="Descarcă SVG-ul Traseu pe hartă">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/45-indicator-de-traseu.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>45 · Indicator de traseu</h3>
+              <p>Altele</p>
+              <a href="svg/variante/45-indicator-de-traseu.svg" download aria-label="Descarcă SVG-ul Indicator de traseu">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/46-ceas-gps.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>46 · Ceas GPS</h3>
+              <p>Altele</p>
+              <a href="svg/variante/46-ceas-gps.svg" download aria-label="Descarcă SVG-ul Ceas GPS">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/47-distantele.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>47 · Distanțele</h3>
+              <p>Altele</p>
+              <a href="svg/variante/47-distantele.svg" download aria-label="Descarcă SVG-ul Distanțele">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/48-con-de-antrenament.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>48 · Con de antrenament</h3>
+              <p>Altele</p>
+              <a href="svg/variante/48-con-de-antrenament.svg" download aria-label="Descarcă SVG-ul Con de antrenament">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/49-alergator-stilizat.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>49 · Alergător stilizat</h3>
+              <p>Altele</p>
+              <a href="svg/variante/49-alergator-stilizat.svg" download aria-label="Descarcă SVG-ul Alergător stilizat">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article class="art-card" data-cat="altele">
+            <div class="art-card__preview surface"><img src="svg/variante/50-trofeu.svg" alt="" loading="lazy"></div>
+            <div class="art-card__info">
+              <h3>50 · Trofeu</h3>
+              <p>Altele</p>
+              <a href="svg/variante/50-trofeu.svg" download aria-label="Descarcă SVG-ul Trofeu">Descarcă SVG <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Academia de Alergare · Prototip pentru evaluare</div>
+  </footer>
+
+  <script>
+    const homeSurface = document.querySelector('#fundal-acasa');
+    const homeContours = document.querySelector('#topo-acasa');
+    homeSurface.addEventListener('change', updateHomeSurface);
+    updateHomeSurface();
+
+    function updateHomeSurface() {
+      homeContours.hidden = homeSurface.value === 'paper';
+    }
+
+    for (const selector of document.querySelectorAll('select[data-target]')) {
+      const illustration = document.getElementById(selector.dataset.target);
+      const updateIllustration = () => {
+        illustration.src = `svg/${selector.value}.svg`;
+      };
+      selector.addEventListener('change', updateIllustration);
+      updateIllustration();
+    }
+
+    const variantFilter = document.querySelector('#filtru-variante');
+    variantFilter.addEventListener('change', () => {
+      for (const card of document.querySelectorAll('#variante .art-card')) {
+        card.hidden = variantFilter.value !== '' && card.dataset.cat !== variantFilter.value;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Traseu pe hartă</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M14 20 L56 12 L104 22 L146 14 V84 L104 92 L56 82 L14 90Z M56 12v70M104 22v70" opacity=".5"/><path d="M30 74 C44 60 40 44 60 44 S80 66 96 56 S112 30 124 34" class="accent" stroke-dasharray="1 4" stroke-width="2"/><path d="M124 22a7 7 0 0 1 7 7c0 6-7 12-7 12s-7-6-7-12a7 7 0 0 1 7-7z" /><circle cx="124" cy="29" r="2"/>
+</svg>

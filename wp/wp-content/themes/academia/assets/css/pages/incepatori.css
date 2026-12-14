@@ -1,0 +1,50 @@
+/* ==========================================================================
+   ALERGARE PENTRU ÎNCEPĂTORI - pagină de conversie pentru alergători la primii pași.
+   Mobile-first, tokens only. Breakpoints (min-width only): 40em / 48em / 64em / 80em.
+   Shared components come from base.css, css/components/conversion.css (steps, faq, cta-band)
+   and css/components/content.css (quote-card). Page-only components documented below:
+     .fear-list/.fear    the four "frici" cards (icon + quote + reassurance)
+     .split              reusable two-column text + photo band (reverses at 48em)
+   ========================================================================== */
+
+/* ---- 1. Hero ---- */
+
+/* ---- 2. Fears ---- */
+.fear-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--card-gap); }
+.fear { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--border-light); }
+.fear__quote { margin: 0; font-family: var(--font-display); font-size: var(--fs-h4); font-style: italic; color: var(--text-on-light); }
+.fear__answer { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-body); max-width: 42ch; }
+
+/* ---- 3. Two-column text + photo band ---- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack-block); align-items: center; }
+.split__media { margin: 0; }
+.split__media picture { display: block; }
+.split__media img { width: 100%; height: auto; display: block; border-radius: var(--radius-card); box-shadow: var(--shadow-soft); object-fit: cover; aspect-ratio: 4 / 5; }
+.split__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--stack-heading); }
+.split__body p { max-width: var(--measure-text); }
+
+/* ---- 4. "Un obiectiv de la care poți porni" checklist (reuses .offer__list/.offer__item) ---- */
+.goal-intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--stack-heading); }
+.goal-intro .offer__list { margin: 0; max-width: 46ch; }
+.goal-intro .offer__item { border-bottom-style: solid; border-color: var(--border-light); font-size: var(--fs-body); }
+.goal-intro .section__head, .split__body .section__head { margin-bottom: 0; }
+
+/* ---- 5. Real story band ---- */
+.story-band { text-align: left; }
+.story-band .quote-card { margin-inline: 0; }
+
+/* ---- RESPONSIVE (mobile-first; 40em / 48em / 64em / 80em enhance) ---- */
+@media (min-width: 40em) {
+  .fear-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 48em) {
+  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  .split--media-right { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .split--media-right .split__media { order: 2; }
+  .split__media img { max-width: 420px; }
+}
+
+@media (min-width: 64em) {
+  .fear-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--card-gap); }
+}

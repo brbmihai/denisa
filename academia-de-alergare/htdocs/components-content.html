@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componente de conținut — Denisa Dragomir</title>
+  <meta name="description" content="Galeria componentelor de conținut: povești, evenimente, jurnal, articol, mărturii, parteneri, galerie, statistici.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/content.css">
+  <style>
+    body { background: var(--paper-cool); }
+    .cg-hero { padding: calc(var(--header-h) + var(--space-8)) 0 var(--section-y-sm); }
+    .cg-hero h1 { margin: var(--space-3) 0 var(--space-4); color: var(--text-on-dark); }
+    .cg-hero .lead { max-width: 62ch; }
+    .cg-toc { padding-block: var(--section-y-sm); background: var(--paper-cool); color: var(--text-body); --heading-color: var(--text-on-light); border-bottom: 1px solid var(--border-light); }
+    .cg-toc ol { counter-reset: t; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 var(--space-7); margin-top: var(--space-6); }
+    .cg-toc li { counter-increment: t; border-bottom: 1px solid var(--border-light); }
+    .cg-toc a { display: flex; gap: var(--space-3); min-height: var(--tap); align-items: center; padding: 12px 0; font-size: var(--fs-small); color: var(--text-on-light); }
+    .cg-toc a::before { content: counter(t, decimal-leading-zero); font-size: var(--fs-label); letter-spacing: .12em; color: var(--accent-on-light); font-weight: 600; }
+    .cg-toc a:hover { color: var(--accent-on-light); }
+    .cg-head { padding-block: var(--section-y-sm) var(--space-7); background: var(--paper-cool); color: var(--text-body); --heading-color: var(--text-on-light); scroll-margin-top: 0; border-top: 6px solid var(--coal); }
+    .cg-head h2 { margin-bottom: var(--stack-heading); }
+    .cg-head p { max-width: var(--measure); font-size: var(--fs-small); line-height: var(--lh-small); }
+    .cg-head code, .cg-classes { font-family: ui-monospace, Menlo, monospace; font-size: var(--fs-label-lg); line-height: 1.8; color: var(--ink-body); }
+    .cg-classes { display: block; margin-top: var(--space-4); padding: 12px 16px; background: var(--paper-card); border-left: 3px solid var(--accent); max-width: 100%; overflow-wrap: anywhere; }
+    .cg-demo { position: relative; padding-block: var(--section-y-sm); }
+    .cg-demo__tag { position: absolute; top: 18px; left: var(--gutter); font-size: var(--fs-label); letter-spacing: .18em; text-transform: uppercase; font-weight: 600; opacity: .6; }
+    .cg-demo .story-hero { padding-top: var(--space-7); }
+    .cg-demo .article-head .breadcrumbs { margin-bottom: var(--space-5); }
+    .cg-sub { margin: var(--stack-block) 0 var(--space-5); font-size: var(--fs-label); letter-spacing: .16em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+    .cg-sub:first-child { margin-top: 0; }
+    .cg-narrow { max-width: 420px; }
+    .cg-two { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-7); align-items: start; }
+    @media (min-width: 64em) { .cg-two { grid-template-columns: minmax(0,1fr) 420px; gap: var(--space-8); } }
+    .cg-note { font-size: var(--fs-xs); opacity: .8; margin-top: var(--space-5); max-width: 70ch; }
+  </style>
+  <script src="js/main.js" defer></script>
+  <script src="js/content.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Meniu"><svg class="icon" aria-hidden="true" data-icon="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="site-nav" id="primary-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Acasă</a></li>
+        <li><a class="site-nav__link" href="index.html#academia">Academia</a></li>
+        <li class="has-dropdown">
+          <button class="site-nav__link site-nav__trigger" aria-expanded="false" aria-haspopup="true">Antrenamente <svg class="icon icon--sm" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="site-nav__dropdown">
+            <li><a href="beginner-running.html">Alergare pentru începători</a></li>
+            <li><a href="ultra-running.html">Trail și competiții</a></li>
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="community.html">Povești</a></li>
+        <li><a class="site-nav__link" href="about.html">Despre Denisa</a></li>
+        <li><a class="site-nav__link" href="components-content.html#jurnal">Jurnal</a></li>
+        <li><a class="site-nav__link" href="components-conversion.html#discutie-initiala">Contact</a></li>
+      </ul>
+      <a class="btn btn--outline-light site-header__cta" href="components-conversion.html#discutie-initiala">Programează o discuție</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="cg-hero bg-dark"><div class="container"><p class="section-label">Sistem de design · Conținut</p><h1 class="h1-home">Componente de conținut</h1>
+<p class="lead">Poveștile alergătorilor, evenimente, jurnal și articol, mărturii, parteneri, galerie, credențiale și statistici. Fiecare componentă apare pe hârtie și pe fundal închis. Textele sunt exemple, de înlocuit cu conținut real.</p></div></section>
+<nav class="cg-toc" aria-label="Cuprins"><div class="container"><p class="section-label section-label--ink">Cuprins</p><ol><li><a href="#povesti">Cardul poveștilor alergătorilor</a></li><li><a href="#poveste-detaliu">Pagina unei povești (blocuri)</a></li><li><a href="#marturii">Mărturii și slider</a></li><li><a href="#evenimente">Evenimente: card, listă, taburi</a></li><li><a href="#eveniment-sumar">Caseta de rezumat a evenimentului</a></li><li><a href="#jurnal">Jurnal: listă și filtre</a></li><li><a href="#jurnal-card">Cardul de articol: variante</a></li><li><a href="#articol">Șablon de articol</a></li><li><a href="#articol-blocuri">Blocuri de articol pe fundal închis</a></li><li><a href="#parteneri">Parteneri și beneficii</a></li><li><a href="#galerie">Galerie și lightbox</a></li><li><a href="#credentiale">Realizări și credențiale</a></li><li><a href="#statistici">Statistici</a></li><li><a href="#breadcrumbs">Breadcrumbs</a></li><li><a href="#pagini">Pagini 404 și mulțumire</a></li></ol></div></nav>
+<section id="povesti" class="cg-head" aria-labelledby="povesti-t">
+  <div class="container">
+    <p class="section-label">01 · Componentă</p>
+    <h2 id="povesti-t">Cardul poveștilor alergătorilor</h2>
+    <p>Fotografie (blob sau polaroid), nume, vârstă, etichetă de traseu (Început / Obiectiv personal / Trail), citat scurt, cifre înainte → după și link. Întregul card este clicabil prin linkul din titlu. Varianta evidențiată ocupă tot rândul grilei.</p>
+    <code class="cg-classes">.story-grid > .story-card [--polaroid | --featured] · __photo __body __meta __quote __flag · .ba (__from __arrow __to __label) · .tag.tag--dot[data-kind=start|goal|trail]</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<p class="cg-sub">Grilă · variantă blob + card evidențiat</p><div class="story-grid">
+<article class="story-card story-card--featured"><span class="story-card__flag hand hand--orange" style="--rot:4deg">povestea lunii</span>
+  <figure class="story-card__photo"><img src="assets/img/member-sonia.jpg" alt="Portretul lui Sonia" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="goal">Obiectiv personal</span><span>Sonia, 38 de ani</span></p>
+    <h3><a class="stretched" href="#">Sonia</a></h3>
+    <blockquote class="story-card__quote"><p>Am învățat că nu trebuie să alerg mai repede ca să progresez, ci mai constant.</p></blockquote>
+    <p class="ba"><span class="ba__from">10</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">42<small>km</small></span><span class="ba__label">de la 10 km la primul maraton</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card">
+  <figure class="story-card__photo"><img src="assets/img/member-maria.jpg" alt="Portretul lui Maria" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="start">Început</span><span>Maria, 42 de ani</span></p>
+    <h3><a class="stretched" href="#">Maria</a></h3>
+    <blockquote class="story-card__quote"><p>Nu credeam că pot alerga 30 de minute. Acum aștept alergarea de sâmbătă.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">5<small>km</small></span><span class="ba__label">alergați fără pauză</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card">
+  <figure class="story-card__photo"><img src="assets/img/member-andrei.jpg" alt="Portretul lui Andrei" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="goal">Obiectiv personal</span><span>Andrei, 35 de ani</span></p>
+    <h3><a class="stretched" href="#">Andrei</a></h3>
+    <blockquote class="story-card__quote"><p>Voiam să-mi cunosc limita. Am coborât sub două ore la semimaraton.</p></blockquote>
+    <p class="ba"><span class="ba__from">2:25</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">1:52<small>h</small></span><span class="ba__label">timp la semimaraton</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card">
+  <figure class="story-card__photo"><img src="assets/img/member-elena.jpg" alt="Portretul lui Elena" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="trail">Trail</span><span>Elena, 51 de ani</span></p>
+    <h3><a class="stretched" href="#">Elena</a></h3>
+    <blockquote class="story-card__quote"><p>Prima cursă de munte, la 51 de ani. Am terminat zâmbind.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">21<small>km</small></span><span class="ba__label">primul trail</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+</div><p class="cg-sub">Variantă polaroid</p><div class="story-grid">
+<article class="story-card story-card--polaroid">
+  <figure class="story-card__photo" data-cap="Maria" style="--rot:-2deg"><img src="assets/img/member-maria.jpg" alt="Portretul lui Maria" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="start">Început</span><span>Maria, 42 de ani</span></p>
+    <h3><a class="stretched" href="#">Maria</a></h3>
+    <blockquote class="story-card__quote"><p>Nu credeam că pot alerga 30 de minute. Acum aștept alergarea de sâmbătă.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">5<small>km</small></span><span class="ba__label">alergați fără pauză</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card story-card--polaroid">
+  <figure class="story-card__photo" data-cap="Andrei" style="--rot:1.5deg"><img src="assets/img/member-andrei.jpg" alt="Portretul lui Andrei" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="goal">Obiectiv personal</span><span>Andrei, 35 de ani</span></p>
+    <h3><a class="stretched" href="#">Andrei</a></h3>
+    <blockquote class="story-card__quote"><p>Voiam să-mi cunosc limita. Am coborât sub două ore la semimaraton.</p></blockquote>
+    <p class="ba"><span class="ba__from">2:25</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">1:52<small>h</small></span><span class="ba__label">timp la semimaraton</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card story-card--polaroid">
+  <figure class="story-card__photo" data-cap="Elena" style="--rot:-1deg"><img src="assets/img/member-elena.jpg" alt="Portretul lui Elena" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="trail">Trail</span><span>Elena, 51 de ani</span></p>
+    <h3><a class="stretched" href="#">Elena</a></h3>
+    <blockquote class="story-card__quote"><p>Prima cursă de munte, la 51 de ani. Am terminat zâmbind.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">21<small>km</small></span><span class="ba__label">primul trail</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+</div>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<p class="cg-sub">Grilă · variantă blob + card evidențiat</p><div class="story-grid">
+<article class="story-card story-card--featured"><span class="story-card__flag hand hand--orange" style="--rot:4deg">povestea lunii</span>
+  <figure class="story-card__photo"><img src="assets/img/member-sonia.jpg" alt="Portretul lui Sonia" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="goal">Obiectiv personal</span><span>Sonia, 38 de ani</span></p>
+    <h3><a class="stretched" href="#">Sonia</a></h3>
+    <blockquote class="story-card__quote"><p>Am învățat că nu trebuie să alerg mai repede ca să progresez, ci mai constant.</p></blockquote>
+    <p class="ba"><span class="ba__from">10</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">42<small>km</small></span><span class="ba__label">de la 10 km la primul maraton</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card">
+  <figure class="story-card__photo"><img src="assets/img/member-maria.jpg" alt="Portretul lui Maria" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="start">Început</span><span>Maria, 42 de ani</span></p>
+    <h3><a class="stretched" href="#">Maria</a></h3>
+    <blockquote class="story-card__quote"><p>Nu credeam că pot alerga 30 de minute. Acum aștept alergarea de sâmbătă.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">5<small>km</small></span><span class="ba__label">alergați fără pauză</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card">
+  <figure class="story-card__photo"><img src="assets/img/member-andrei.jpg" alt="Portretul lui Andrei" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="goal">Obiectiv personal</span><span>Andrei, 35 de ani</span></p>
+    <h3><a class="stretched" href="#">Andrei</a></h3>
+    <blockquote class="story-card__quote"><p>Voiam să-mi cunosc limita. Am coborât sub două ore la semimaraton.</p></blockquote>
+    <p class="ba"><span class="ba__from">2:25</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">1:52<small>h</small></span><span class="ba__label">timp la semimaraton</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card">
+  <figure class="story-card__photo"><img src="assets/img/member-elena.jpg" alt="Portretul lui Elena" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="trail">Trail</span><span>Elena, 51 de ani</span></p>
+    <h3><a class="stretched" href="#">Elena</a></h3>
+    <blockquote class="story-card__quote"><p>Prima cursă de munte, la 51 de ani. Am terminat zâmbind.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">21<small>km</small></span><span class="ba__label">primul trail</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+</div><p class="cg-sub">Variantă polaroid</p><div class="story-grid">
+<article class="story-card story-card--polaroid">
+  <figure class="story-card__photo" data-cap="Maria" style="--rot:-2deg"><img src="assets/img/member-maria.jpg" alt="Portretul lui Maria" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="start">Început</span><span>Maria, 42 de ani</span></p>
+    <h3><a class="stretched" href="#">Maria</a></h3>
+    <blockquote class="story-card__quote"><p>Nu credeam că pot alerga 30 de minute. Acum aștept alergarea de sâmbătă.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">5<small>km</small></span><span class="ba__label">alergați fără pauză</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card story-card--polaroid">
+  <figure class="story-card__photo" data-cap="Andrei" style="--rot:1.5deg"><img src="assets/img/member-andrei.jpg" alt="Portretul lui Andrei" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="goal">Obiectiv personal</span><span>Andrei, 35 de ani</span></p>
+    <h3><a class="stretched" href="#">Andrei</a></h3>
+    <blockquote class="story-card__quote"><p>Voiam să-mi cunosc limita. Am coborât sub două ore la semimaraton.</p></blockquote>
+    <p class="ba"><span class="ba__from">2:25</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">1:52<small>h</small></span><span class="ba__label">timp la semimaraton</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+<article class="story-card story-card--polaroid">
+  <figure class="story-card__photo" data-cap="Elena" style="--rot:-1deg"><img src="assets/img/member-elena.jpg" alt="Portretul lui Elena" loading="lazy"></figure>
+  <div class="story-card__body">
+    <p class="story-card__meta"><span class="tag tag--dot" data-kind="trail">Trail</span><span>Elena, 51 de ani</span></p>
+    <h3><a class="stretched" href="#">Elena</a></h3>
+    <blockquote class="story-card__quote"><p>Prima cursă de munte, la 51 de ani. Am terminat zâmbind.</p></blockquote>
+    <p class="ba"><span class="ba__from">0</span><span class="visually-hidden"> la </span><svg class="icon ba__arrow" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg><span class="ba__to">21<small>km</small></span><span class="ba__label">primul trail</span></p>
+    <span class="link-arrow">Citește povestea <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></span>
+  </div>
+</article>
+</div>
+</div></div>
+<section id="poveste-detaliu" class="cg-head" aria-labelledby="poveste-detaliu-t">
+  <div class="container">
+    <p class="section-label">02 · Componentă</p>
+    <h2 id="poveste-detaliu-t">Pagina unei povești: blocuri</h2>
+    <p>Hero de poveste, patru secțiuni numerotate („De unde am pornit / Obiectivul / Drumul / Rezultatul”), rând de cifre, citat evidențiat, pereche de fotografii și nota de consimțământ cu text mic. Blocurile se pot reordona sau omite.</p>
+    <code class="cg-classes">.story-hero (__inner __photo __meta __hand) · .story-steps > .story-section (__head __num __title __body) · .stats · .pullquote · .photo-pair · .consent-note</code>
+  </div>
+</section>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<div class="story-hero bg-dark" style="margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter)">
+  <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: var(--space-6)"><ol><li><a href="index.html">Acasă</a></li><li><a href="community.html">Poveștile alergătorilor</a></li><li aria-current="page">Maria</li></ol></nav>
+  <div class="story-hero__inner">
+    <div>
+      <div class="tag-list"><span class="tag tag--dot" data-kind="start">Început</span><span class="tag">Membră din 2025</span></div>
+      <h1>Maria</h1>
+      <p class="story-hero__meta">42 de ani<span>·</span>Cluj-Napoca<span>·</span>Contabilă</p>
+      <p class="lead">„Nu credeam că pot alerga 30 de minute fără oprire. Astăzi alerg 5 kilometri și îmi caut singură traseele noi.”</p>
+    </div>
+    <div class="story-hero__photo"><img src="assets/img/about-photo-2.jpg" alt="Maria, la finalul unei alergări de grup">
+      <p class="hand hand--light story-hero__hand" style="--rot:-5deg">primii 5 km!</p></div>
+  </div>
+</div>
+</div></div>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container"><div class="story-steps">
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">01</span><h2 class="story-section__title">De unde am pornit</h2></div>
+    <div class="story-section__body"><p>Lucram opt ore pe zi la birou, urcam două etaje și rămâneam fără aer. Încercasem de trei ori să încep să alerg și de fiecare dată renunțam după o săptămână: mă dureau gambele, mă simțeam ridicolă.</p><p>Text exemplu — de înlocuit cu povestea reală, scrisă împreună cu membrul și aprobată de acesta.</p></div></section>
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">02</span><h2 class="story-section__title">Obiectivul</h2></div>
+    <div class="story-section__body"><p>Mi-am propus ceva mic și concret: să alerg 30 de minute fără să mă opresc, până la ziua mea de naștere. Denisa m-a întrebat ce înseamnă pentru mine „mic” și am construit planul de acolo.</p></div></section>
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">03</span><h2 class="story-section__title">Drumul</h2></div>
+    <div class="story-section__body"><p>Am început cu minute de alergare alternate cu mers, de trei ori pe săptămână. Au fost săptămâni în care am sărit antrenamente și săptămâni în care am alergat mai mult decât planul. Planul s-a ajustat de fiecare dată, fără reproșuri.</p><ul class="cg-flow" style="list-style: disc; padding-left: 1.2em"><li>Săptămânile 1–4: alternanță mers / alergare</li><li>Săptămânile 5–8: blocuri de 10 minute</li><li>Săptămânile 9–12: 30 de minute continuu</li></ul></div></section>
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">04</span><h2 class="story-section__title">Rezultatul</h2></div>
+    <div class="story-section__body"><p>Am alergat 30 de minute în săptămâna a zecea. Mai important: am găsit un grup cu care ies sâmbăta dimineața și un obicei care nu mai depinde de motivație.</p></div></section>
+</div>
+<div class="stats stats--ruled" style="max-width: 1000px; margin: var(--space-8) auto">
+  <div class="stat"><span class="stat__value"><span data-count="12">12</span><small>săpt.</small></span><span class="stat__label">de la prima alergare</span></div>
+  <div class="stat"><span class="stat__value"><span data-count="5">5</span><small>km</small></span><span class="stat__label">cea mai lungă alergare</span></div>
+  <div class="stat"><span class="stat__value"><span data-count="3">3</span><small>/ săpt.</small></span><span class="stat__label">antrenamente</span></div>
+</div>
+<blockquote class="pullquote"><p>Nu am devenit alt om. Am devenit omul care iese la alergat și atât.</p><cite>Maria, 42 de ani</cite></blockquote>
+<div class="photo-pair" style="margin-block: var(--space-8)">
+  <figure class="polaroid polaroid--thick" style="--rot:0deg"><span class="tape"></span><img src="assets/img/life-photo-3.jpg" alt="Maria, la prima alergare, în ianuarie"><figcaption>ianuarie, prima ieșire</figcaption></figure>
+  <figure class="polaroid polaroid--thick" style="--rot:0deg"><span class="tape" style="--tape-x:60%;--tape-r:-5deg"></span><img src="assets/img/beginner-prog-2.jpg" alt="Maria, după 5 kilometri, în aprilie"><figcaption>aprilie, 5 km</figcaption></figure>
+</div>
+<p class="consent-note"><svg class="icon" aria-hidden="true" data-icon="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><span>Povestea, fotografiile și rezultatele sunt publicate cu acordul scris al Mariei. Poți cere oricând modificarea sau eliminarea lor, scriind la <a href="#">[adresă de e-mail — de confirmat]</a>. <a href="#">Politica de confidențialitate</a>.</span></p></div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container"><div class="story-steps">
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">01</span><h2 class="story-section__title">De unde am pornit</h2></div>
+    <div class="story-section__body"><p>Lucram opt ore pe zi la birou, urcam două etaje și rămâneam fără aer. Încercasem de trei ori să încep să alerg și de fiecare dată renunțam după o săptămână: mă dureau gambele, mă simțeam ridicolă.</p><p>Text exemplu — de înlocuit cu povestea reală, scrisă împreună cu membrul și aprobată de acesta.</p></div></section>
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">02</span><h2 class="story-section__title">Obiectivul</h2></div>
+    <div class="story-section__body"><p>Mi-am propus ceva mic și concret: să alerg 30 de minute fără să mă opresc, până la ziua mea de naștere. Denisa m-a întrebat ce înseamnă pentru mine „mic” și am construit planul de acolo.</p></div></section>
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">03</span><h2 class="story-section__title">Drumul</h2></div>
+    <div class="story-section__body"><p>Am început cu minute de alergare alternate cu mers, de trei ori pe săptămână. Au fost săptămâni în care am sărit antrenamente și săptămâni în care am alergat mai mult decât planul. Planul s-a ajustat de fiecare dată, fără reproșuri.</p><ul class="cg-flow" style="list-style: disc; padding-left: 1.2em"><li>Săptămânile 1–4: alternanță mers / alergare</li><li>Săptămânile 5–8: blocuri de 10 minute</li><li>Săptămânile 9–12: 30 de minute continuu</li></ul></div></section>
+  <section class="story-section"><div class="story-section__head"><span class="story-section__num">04</span><h2 class="story-section__title">Rezultatul</h2></div>
+    <div class="story-section__body"><p>Am alergat 30 de minute în săptămâna a zecea. Mai important: am găsit un grup cu care ies sâmbăta dimineața și un obicei care nu mai depinde de motivație.</p></div></section>
+</div>
+<div class="stats stats--ruled" style="max-width: 1000px; margin: var(--space-8) auto">
+  <div class="stat"><span class="stat__value"><span data-x="12">12</span><small>săpt.</small></span><span class="stat__label">de la prima alergare</span></div>
+  <div class="stat"><span class="stat__value"><span data-x="5">5</span><small>km</small></span><span class="stat__label">cea mai lungă alergare</span></div>
+  <div class="stat"><span class="stat__value"><span data-x="3">3</span><small>/ săpt.</small></span><span class="stat__label">antrenamente</span></div>
+</div>
+<blockquote class="pullquote"><p>Nu am devenit alt om. Am devenit omul care iese la alergat și atât.</p><cite>Maria, 42 de ani</cite></blockquote>
+<div class="photo-pair" style="margin-block: var(--space-8)">
+  <figure class="polaroid polaroid--thick" style="--rot:0deg"><span class="tape"></span><img src="assets/img/life-photo-3.jpg" alt="Maria, la prima alergare, în ianuarie"><figcaption>ianuarie, prima ieșire</figcaption></figure>
+  <figure class="polaroid polaroid--thick" style="--rot:0deg"><span class="tape" style="--tape-x:60%;--tape-r:-5deg"></span><img src="assets/img/beginner-prog-2.jpg" alt="Maria, după 5 kilometri, în aprilie"><figcaption>aprilie, 5 km</figcaption></figure>
+</div>
+<p class="consent-note"><svg class="icon" aria-hidden="true" data-icon="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><span>Povestea, fotografiile și rezultatele sunt publicate cu acordul scris al Mariei. Poți cere oricând modificarea sau eliminarea lor, scriind la <a href="#">[adresă de e-mail — de confirmat]</a>. <a href="#">Politica de confidențialitate</a>.</span></p></div></div>
+<section id="marturii" class="cg-head" aria-labelledby="marturii-t">
+  <div class="container">
+    <p class="section-label">03 · Componentă</p>
+    <h2 id="marturii-t">Mărturii și slider</h2>
+    <p>Cardul de mărturie funcționează singur sau în slider. Sliderul este un rând derulabil cu snap, funcțional și fără JavaScript. Cu JS apar butoanele, punctele și starea anunțată de cititoarele de ecran (aria-live).</p>
+    <code class="cg-classes">.testimonial (__who __avatar, --lg) · .t-slider (__viewport __track __slide __controls __btn __status __dots)</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<p class="cg-sub">Card pentru mărturie</p>
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))"><figure class="testimonial"><blockquote><p>Am venit cu emoții și cu un plan făcut de mine, care nu mergea. Denisa m-a ascultat mai întâi. Abia apoi a început să-mi scrie antrenamentele.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-maria.jpg" alt="" loading="lazy"><span><strong>Maria</strong>42 de ani, membră din 2025</span></figcaption></figure><figure class="testimonial"><blockquote><p>Nu m-am simțit niciodată „prea lent”. Aici contează că vii, nu cât de repede alergi.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-andrei.jpg" alt="" loading="lazy"><span><strong>Andrei</strong>35 de ani, semimaraton</span></figcaption></figure></div>
+<p class="cg-sub">Slider compact</p>
+<section class="t-slider" aria-roledescription="carousel" aria-label="Mărturii ale membrilor">
+  <div class="t-slider__viewport" tabindex="0" role="group" aria-label="Mărturii, derulează orizontal"><ul class="t-slider__track">
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Am venit cu emoții și cu un plan făcut de mine, care nu mergea. Denisa m-a ascultat mai întâi. Abia apoi a început să-mi scrie antrenamentele.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-maria.jpg" alt="" loading="lazy"><span><strong>Maria</strong>42 de ani, membră din 2025</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Nu m-am simțit niciodată „prea lent”. Aici contează că vii, nu cât de repede alergi.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-andrei.jpg" alt="" loading="lazy"><span><strong>Andrei</strong>35 de ani, semimaraton</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Planul se schimbă când viața se schimbă. Asta a făcut diferența pentru mine, ca mamă.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-sonia.jpg" alt="" loading="lazy"><span><strong>Sonia</strong>38 de ani, 42 km</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Prima mea cursă de munte, la 51 de ani. Nu aș fi ajuns la start fără grup.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-elena.jpg" alt="" loading="lazy"><span><strong>Elena</strong>51 de ani, trail</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Sâmbăta dimineața este cea mai bună parte a săptămânii mele.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-luca.jpg" alt="" loading="lazy"><span><strong>Luca</strong>29 de ani, grup de sâmbătă</span></figcaption></figure></li>
+  </ul></div>
+  <div class="t-slider__controls" hidden>
+    <button type="button" class="t-slider__btn" data-prev aria-label="Mărturia anterioară"><svg class="icon" aria-hidden="true" data-icon="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="t-slider__btn" data-next aria-label="Mărturia următoare"><svg class="icon" aria-hidden="true" data-icon="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <span class="t-slider__status" role="status" aria-live="polite">Mărturia 1 din 5</span>
+    <span class="t-slider__dots"></span>
+  </div>
+</section>
+<p class="cg-note">Mărturiile se publică doar cu acordul persoanei (vezi <code>.consent-note</code>).</p>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<p class="cg-sub">Card pentru mărturie</p>
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))"><figure class="testimonial"><blockquote><p>Am venit cu emoții și cu un plan făcut de mine, care nu mergea. Denisa m-a ascultat mai întâi. Abia apoi a început să-mi scrie antrenamentele.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-maria.jpg" alt="" loading="lazy"><span><strong>Maria</strong>42 de ani, membră din 2025</span></figcaption></figure><figure class="testimonial"><blockquote><p>Nu m-am simțit niciodată „prea lent”. Aici contează că vii, nu cât de repede alergi.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-andrei.jpg" alt="" loading="lazy"><span><strong>Andrei</strong>35 de ani, semimaraton</span></figcaption></figure></div>
+<p class="cg-sub">Slider compact</p>
+<section class="t-slider" aria-roledescription="carousel" aria-label="Mărturii ale membrilor">
+  <div class="t-slider__viewport" tabindex="0" role="group" aria-label="Mărturii, derulează orizontal"><ul class="t-slider__track">
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Am venit cu emoții și cu un plan făcut de mine, care nu mergea. Denisa m-a ascultat mai întâi. Abia apoi a început să-mi scrie antrenamentele.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-maria.jpg" alt="" loading="lazy"><span><strong>Maria</strong>42 de ani, membră din 2025</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Nu m-am simțit niciodată „prea lent”. Aici contează că vii, nu cât de repede alergi.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-andrei.jpg" alt="" loading="lazy"><span><strong>Andrei</strong>35 de ani, semimaraton</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Planul se schimbă când viața se schimbă. Asta a făcut diferența pentru mine, ca mamă.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-sonia.jpg" alt="" loading="lazy"><span><strong>Sonia</strong>38 de ani, 42 km</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Prima mea cursă de munte, la 51 de ani. Nu aș fi ajuns la start fără grup.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-elena.jpg" alt="" loading="lazy"><span><strong>Elena</strong>51 de ani, trail</span></figcaption></figure></li>
+<li class="t-slider__slide"><figure class="testimonial"><blockquote><p>Sâmbăta dimineața este cea mai bună parte a săptămânii mele.</p></blockquote><figcaption class="testimonial__who"><img class="testimonial__avatar" src="assets/img/member-luca.jpg" alt="" loading="lazy"><span><strong>Luca</strong>29 de ani, grup de sâmbătă</span></figcaption></figure></li>
+  </ul></div>
+  <div class="t-slider__controls" hidden>
+    <button type="button" class="t-slider__btn" data-prev aria-label="Mărturia anterioară"><svg class="icon" aria-hidden="true" data-icon="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="t-slider__btn" data-next aria-label="Mărturia următoare"><svg class="icon" aria-hidden="true" data-icon="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <span class="t-slider__status" role="status" aria-live="polite">Mărturia 1 din 5</span>
+    <span class="t-slider__dots"></span>
+  </div>
+</section>
+<p class="cg-note">Mărturiile se publică doar cu acordul persoanei (vezi <code>.consent-note</code>).</p>
+</div></div>
+<section id="evenimente" class="cg-head" aria-labelledby="evenimente-t">
+  <div class="container">
+    <p class="section-label">04 · Componentă</p>
+    <h2 id="evenimente-t">Alergări și evenimente</h2>
+    <p>Card cu bloc de dată, tip (alergare de grup / întâlnire online / concurs / tabără), locație, distanță, diferență de nivel și dificultate. Starea „trecut” este estompată și trimite la galerie. Taburile „Următoarele / Trecute” sunt accesibile (săgeți, Home, End); fără JS se văd ambele liste.</p>
+    <code class="cg-classes">.event-card [.is-past] (__date __day __month __year __body __cta __status) · .level[data-level=1|2|3] · .tag--dot[data-kind=group|online|race|camp] · .event-tabs[data-tabs] (__list __tab __count __panel)</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<p class="cg-sub">Card — viitor și trecut</p>
+<div class="event-list-stack"><article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">14</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="group">Alergare de grup</span><h3><a class="stretched" href="#">Alergare de duminică în Pădurea Băneasa</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>București</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>8 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+60 m</span><span class="level" data-level="1"><i></i><i></i><i></i><span class="level__txt">Ușor</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article><article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">20</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="online">Întâlnire online</span><h3><a class="stretched" href="#">Q&amp;A cu Denisa: planul pentru primul semimaraton</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Online</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>60 min</span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article><article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">12</span><span class="event-card__month">Oct</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="race">Concurs</span><h3><a class="stretched" href="#">Semimaratonul Brașovului — membrii Academiei</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Brașov</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>21 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+180 m</span><span class="level" data-level="2"><i></i><i></i><i></i><span class="level__txt">Mediu</span></span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article></div>
+<p class="cg-sub">Listă cu taburi (role=tablist, săgeți / Home / End)</p>
+<div class="event-tabs" data-tabs>
+  <div class="event-tabs__list" role="tablist" aria-label="Alergări și evenimente">
+    <button type="button" role="tab" id="tab-up-p" class="event-tabs__tab" aria-selected="true" aria-controls="panel-up-p">Următoarele<span class="event-tabs__count">4</span></button>
+    <button type="button" role="tab" id="tab-past-p" class="event-tabs__tab" aria-selected="false" aria-controls="panel-past-p" tabindex="-1">Trecute<span class="event-tabs__count">3</span></button>
+  </div>
+  <div role="tabpanel" id="panel-up-p" class="event-tabs__panel" aria-labelledby="tab-up-p" tabindex="0"><div class="event-list-stack"><article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">14</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="group">Alergare de grup</span><h3><a class="stretched" href="#">Alergare de duminică în Pădurea Băneasa</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>București</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>8 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+60 m</span><span class="level" data-level="1"><i></i><i></i><i></i><span class="level__txt">Ușor</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">20</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="online">Întâlnire online</span><h3><a class="stretched" href="#">Q&amp;A cu Denisa: planul pentru primul semimaraton</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Online</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>60 min</span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">17</span><span class="event-card__month">Ian</span><span class="event-card__year">2027</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="race">Concurs</span><h3><a class="stretched" href="#">Cross de iarnă, Cluj-Napoca</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Cluj-Napoca</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>10 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+120 m</span><span class="level" data-level="2"><i></i><i></i><i></i><span class="level__txt">Mediu</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">06</span><span class="event-card__month">Mar</span><span class="event-card__year">2027</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="camp">Tabără</span><h3><a class="stretched" href="#">Tabăra de trail din Bucegi (3 nopți)</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Bucegi</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>18 km / zi</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+900 m</span><span class="level" data-level="3"><i></i><i></i><i></i><span class="level__txt">Dificil</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article></div></div>
+  <div role="tabpanel" id="panel-past-p" class="event-tabs__panel" aria-labelledby="tab-past-p" tabindex="0"><div class="event-list-stack"><article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">12</span><span class="event-card__month">Oct</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="race">Concurs</span><h3><a class="stretched" href="#">Semimaratonul Brașovului — membrii Academiei</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Brașov</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>21 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+180 m</span><span class="level" data-level="2"><i></i><i></i><i></i><span class="level__txt">Mediu</span></span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">28</span><span class="event-card__month">Sep</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="group">Alergare de grup</span><h3><a class="stretched" href="#">Prima ieșire în Postăvarul</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Poiana Brașov</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>12 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+450 m</span><span class="level" data-level="3"><i></i><i></i><i></i><span class="level__txt">Dificil</span></span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">05</span><span class="event-card__month">Sep</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="online">Întâlnire online</span><h3><a class="stretched" href="#">Cum alegi pantofii de alergare</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Online</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>45 min</span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article></div></div>
+</div>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<p class="cg-sub">Card — viitor și trecut</p>
+<div class="event-list-stack"><article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">14</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="group">Alergare de grup</span><h3><a class="stretched" href="#">Alergare de duminică în Pădurea Băneasa</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>București</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>8 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+60 m</span><span class="level" data-level="1"><i></i><i></i><i></i><span class="level__txt">Ușor</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article><article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">20</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="online">Întâlnire online</span><h3><a class="stretched" href="#">Q&amp;A cu Denisa: planul pentru primul semimaraton</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Online</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>60 min</span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article><article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">12</span><span class="event-card__month">Oct</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="race">Concurs</span><h3><a class="stretched" href="#">Semimaratonul Brașovului — membrii Academiei</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Brașov</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>21 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+180 m</span><span class="level" data-level="2"><i></i><i></i><i></i><span class="level__txt">Mediu</span></span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article></div>
+<p class="cg-sub">Listă cu taburi (role=tablist, săgeți / Home / End)</p>
+<div class="event-tabs" data-tabs>
+  <div class="event-tabs__list" role="tablist" aria-label="Alergări și evenimente">
+    <button type="button" role="tab" id="tab-up-d" class="event-tabs__tab" aria-selected="true" aria-controls="panel-up-d">Următoarele<span class="event-tabs__count">4</span></button>
+    <button type="button" role="tab" id="tab-past-d" class="event-tabs__tab" aria-selected="false" aria-controls="panel-past-d" tabindex="-1">Trecute<span class="event-tabs__count">3</span></button>
+  </div>
+  <div role="tabpanel" id="panel-up-d" class="event-tabs__panel" aria-labelledby="tab-up-d" tabindex="0"><div class="event-list-stack"><article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">14</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="group">Alergare de grup</span><h3><a class="stretched" href="#">Alergare de duminică în Pădurea Băneasa</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>București</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>8 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+60 m</span><span class="level" data-level="1"><i></i><i></i><i></i><span class="level__txt">Ușor</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">20</span><span class="event-card__month">Dec</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="online">Întâlnire online</span><h3><a class="stretched" href="#">Q&amp;A cu Denisa: planul pentru primul semimaraton</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Online</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>60 min</span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">17</span><span class="event-card__month">Ian</span><span class="event-card__year">2027</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="race">Concurs</span><h3><a class="stretched" href="#">Cross de iarnă, Cluj-Napoca</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Cluj-Napoca</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>10 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+120 m</span><span class="level" data-level="2"><i></i><i></i><i></i><span class="level__txt">Mediu</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card">
+  <div class="event-card__date"><span class="event-card__day">06</span><span class="event-card__month">Mar</span><span class="event-card__year">2027</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="camp">Tabără</span><h3><a class="stretched" href="#">Tabăra de trail din Bucegi (3 nopți)</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Bucegi</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>18 km / zi</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+900 m</span><span class="level" data-level="3"><i></i><i></i><i></i><span class="level__txt">Dificil</span></span></p></div>
+  <div class="event-card__cta"><a class="link-arrow" href="#">Detalii și înscriere <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article></div></div>
+  <div role="tabpanel" id="panel-past-d" class="event-tabs__panel" aria-labelledby="tab-past-d" tabindex="0"><div class="event-list-stack"><article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">12</span><span class="event-card__month">Oct</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="race">Concurs</span><h3><a class="stretched" href="#">Semimaratonul Brașovului — membrii Academiei</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Brașov</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>21 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+180 m</span><span class="level" data-level="2"><i></i><i></i><i></i><span class="level__txt">Mediu</span></span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">28</span><span class="event-card__month">Sep</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="group">Alergare de grup</span><h3><a class="stretched" href="#">Prima ieșire în Postăvarul</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Poiana Brașov</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>12 km</span><span><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg>+450 m</span><span class="level" data-level="3"><i></i><i></i><i></i><span class="level__txt">Dificil</span></span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article>
+<article class="event-card is-past">
+  <div class="event-card__date"><span class="event-card__day">05</span><span class="event-card__month">Sep</span><span class="event-card__year">2026</span></div>
+  <div class="event-card__body"><span class="tag tag--dot" data-kind="online">Întâlnire online</span><h3><a class="stretched" href="#">Cum alegi pantofii de alergare</a></h3><p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Online</span><span><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg>45 min</span></p></div>
+  <div class="event-card__cta"><span class="event-card__status">Eveniment încheiat</span><a class="link-arrow" href="#">Vezi galeria <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+</article></div></div>
+</div>
+</div></div>
+<section id="eveniment-sumar" class="cg-head" aria-labelledby="eveniment-sumar-t">
+  <div class="container">
+    <p class="section-label">05 · Componentă</p>
+    <h2 id="eveniment-sumar-t">Caseta de rezumat a evenimentului</h2>
+    <p>Datele practice într-un loc: dată, loc, punct de întâlnire, distanță, diferență de nivel, nivel, ce să aduci, apel la acțiune „Mă înscriu”.</p>
+    <code class="cg-classes">.event-summary (__head __list __row __cta)</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<div class="cg-two"><aside class="event-summary" aria-labelledby="es-p">
+  <div class="event-summary__head"><p class="label">Alergare de grup</p><h3 id="es-p">Duminică în Pădurea Băneasa</h3></div>
+  <dl class="event-summary__list">
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><dt>Data și ora</dt><dd>Duminică, 14 decembrie 2026, 09:30</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><dt>Locul</dt><dd>Pădurea Băneasa, București</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 3.500L17 12H5"/></svg><dt>Punct de întâlnire</dt><dd>[Intrarea dinspre lac — de confirmat]</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg><dt>Distanță</dt><dd>8 km, în ritm de conversație</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><dt>Diferență de nivel</dt><dd>+60 m</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-runner" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3.5-5-2-3 3-3.5 3 2.5 3 .5M9.5 9.5 6 11M12.5 9.5 14 12l-2.5 4"/></svg><dt>Nivel</dt><dd><span class="level" data-level="1"><i></i><i></i><i></i><span class="level__txt">Ușor — pentru oricine alergă 30 de minute</span></span></dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-bag" viewBox="0 0 24 24"><path d="M7 8h10l1 12H6zM9.500 8V6.500a2.500 2.500 0 0 1 5 0V8"/></svg><dt>Ce să aduci</dt><dd><ul><li>încălțări de alergare</li><li>apă (0,5 l)</li><li>haine în straturi</li></ul></dd></div>
+  </dl>
+  <div class="event-summary__cta"><a class="btn btn--primary" href="#">Mă înscriu</a><p>Locurile sunt limitate. Primești confirmarea pe e-mail.</p></div>
+</aside>
+<div class="stack"><h3 class="h3">Cum folosești caseta</h3><p>Caseta rezumă datele practice ale unui eveniment, lângă descrierea lui. Pe pagina de eveniment se așază în coloana din dreapta; sub 768 px trece sub titlu. Rândurile sunt o listă de definiții (<code>dl</code>), deci cititoarele de ecran citesc perechile etichetă–valoare.</p><p class="small" style="opacity:.7">Câmpurile marcate cu paranteze pătrate se completează la publicare.</p></div></div>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<div class="cg-two"><aside class="event-summary" aria-labelledby="es-d">
+  <div class="event-summary__head"><p class="label">Alergare de grup</p><h3 id="es-d">Duminică în Pădurea Băneasa</h3></div>
+  <dl class="event-summary__list">
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><dt>Data și ora</dt><dd>Duminică, 14 decembrie 2026, 09:30</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><dt>Locul</dt><dd>Pădurea Băneasa, București</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 3.500L17 12H5"/></svg><dt>Punct de întâlnire</dt><dd>[Intrarea dinspre lac — de confirmat]</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg><dt>Distanță</dt><dd>8 km, în ritm de conversație</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><dt>Diferență de nivel</dt><dd>+60 m</dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-runner" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3.5-5-2-3 3-3.5 3 2.5 3 .5M9.5 9.5 6 11M12.5 9.5 14 12l-2.5 4"/></svg><dt>Nivel</dt><dd><span class="level" data-level="1"><i></i><i></i><i></i><span class="level__txt">Ușor — pentru oricine alergă 30 de minute</span></span></dd></div>
+    <div class="event-summary__row"><svg class="icon" aria-hidden="true" data-icon="i-bag" viewBox="0 0 24 24"><path d="M7 8h10l1 12H6zM9.500 8V6.500a2.500 2.500 0 0 1 5 0V8"/></svg><dt>Ce să aduci</dt><dd><ul><li>încălțări de alergare</li><li>apă (0,5 l)</li><li>haine în straturi</li></ul></dd></div>
+  </dl>
+  <div class="event-summary__cta"><a class="btn btn--primary" href="#">Mă înscriu</a><p>Locurile sunt limitate. Primești confirmarea pe e-mail.</p></div>
+</aside>
+<div class="stack"><h3 class="h3">Cum folosești caseta</h3><p>Caseta rezumă datele practice ale unui eveniment, lângă descrierea lui. Pe pagina de eveniment se așază în coloana din dreapta; sub 768 px trece sub titlu. Rândurile sunt o listă de definiții (<code>dl</code>), deci cititoarele de ecran citesc perechile etichetă–valoare.</p><p class="small" style="opacity:.7">Câmpurile marcate cu paranteze pătrate se completează la publicare.</p></div></div>
+</div></div>
+<section id="jurnal" class="cg-head" aria-labelledby="jurnal-t">
+  <div class="container">
+    <p class="section-label">06 · Componentă</p>
+    <h2 id="jurnal-t">Jurnal: listă și filtre</h2>
+    <p>Articol recomandat pe tot rândul, grilă de carduri și filtre pe cele cinci categorii. Filtrarea este anunțată (aria-live) și se face fără reîncărcare.</p>
+    <code class="cg-classes">.journal-filter[data-filter] > .chips > .tag[data-cat][aria-pressed] · .journal-grid > .journal-card[data-category] · .journal-card--featured</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<div data-filter="jg-p" class="journal-filter" hidden>
+  <div class="chips" role="group" aria-label="Filtrează după categorie"><button type="button" class="tag" data-cat="toate" aria-pressed="true">Toate</button><button type="button" class="tag" data-cat="inceput" aria-pressed="false">Începutul alergării</button><button type="button" class="tag" data-cat="antrenamente" aria-pressed="false">Antrenamente</button><button type="button" class="tag" data-cat="trail" aria-pressed="false">Trail</button><button type="button" class="tag" data-cat="competitii" aria-pressed="false">Competiții</button><button type="button" class="tag" data-cat="povesti" aria-pressed="false">Poveștile membrilor</button></div>
+  <p class="journal-filter__status" role="status" aria-live="polite" data-filter-status></p>
+</div>
+<div>
+<div class="journal-grid" id="jg-p">
+<article class="journal-card journal-card--featured" data-category="inceput">
+  <div class="journal-card__media"><img src="assets/img/beginner-prog-1.jpg" alt="" loading="lazy"><span class="journal-card__flag">Articolul lunii</span></div>
+  <div class="journal-card__body">
+    <span class="tag">Începutul alergării</span>
+    <h3><a class="stretched" href="#">Primii 30 de minute: cum începi să alergi fără să te chinui</a></h3>
+    <p class="journal-card__excerpt">Alternezi mersul cu alergarea, respiri pe nas și lași ceasul acasă. Iată planul simplu cu care au pornit cei mai mulți dintre noi, fără dureri și fără rușine.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-11-08">8 nov. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>7 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="antrenamente">
+  <div class="journal-card__media"><img src="assets/img/about-photo-2.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Antrenamente</span>
+    <h3><a class="stretched" href="#">De ce ritmul ușor este cea mai importantă alergare a săptămânii</a></h3>
+    <p class="journal-card__excerpt">Dacă poți vorbi în timp ce alergi, ești unde trebuie. Despre răbdare, bază aerobă și motivul pentru care mulți aleargă prea tare.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-11-01">1 nov. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>6 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="trail">
+  <div class="journal-card__media"><img src="assets/img/life-photo-2.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Trail</span>
+    <h3><a class="stretched" href="#">Cum te pregătești pentru prima coborâre tehnică</a></h3>
+    <p class="journal-card__excerpt">Pași scurți, privirea înainte, genunchii moi. Câteva exerciții pe care le poți face și pe o potecă obișnuită de lângă oraș.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-24">24 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>9 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="competitii">
+  <div class="journal-card__media"><img src="assets/img/life-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Competiții</span>
+    <h3><a class="stretched" href="#">Ziua cursei: ce mănânci, ce porți, ce lași acasă</a></h3>
+    <p class="journal-card__excerpt">O listă practică pentru dimineața dinaintea startului, ca să te concentrezi pe cursă și nu pe detalii.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-15">15 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>5 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="povesti">
+  <div class="journal-card__media"><img src="assets/img/about-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Poveștile membrilor</span>
+    <h3><a class="stretched" href="#">Povestea Elenei: prima cursă de munte, la 51 de ani</a></h3>
+    <p class="journal-card__excerpt">De la plimbări de duminică la o linie de sosire în Postăvarul. Elena ne povestește ce a mers, ce nu și ce ar face altfel.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-05">5 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>8 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="antrenamente">
+  <div class="journal-card__media"><img src="assets/img/beginner-prog-3.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Antrenamente</span>
+    <h3><a class="stretched" href="#">Forță pentru alergători: trei exerciții de zece minute</a></h3>
+    <p class="journal-card__excerpt">Nu ai nevoie de sală. Ai nevoie de zece minute, o saltea și constanță — de două ori pe săptămână.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-09-27">27 sept. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>6 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="competitii">
+  <div class="journal-card__media"><img src="assets/img/life-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Competiții</span>
+    <h3><a class="stretched" href="#">Semimaratonul Brașovului: ce am învățat alături de membrii Academiei</a></h3>
+    <p class="journal-card__excerpt">Zece alergători, un singur start. Ce a mers bine, ce am schimba și ce am luat acasă de la prima noastră cursă împreună.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-09-18">18 sept. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>8 min de citit</span></p>
+  </div>
+</article>
+</div>
+<p class="journal-empty" data-filter-empty hidden>Nu există încă articole în această categorie.</p>
+</div>
+<p class="cg-note">Chips-urile sunt ascunse fără JavaScript (toate articolele rămân vizibile). În producție pot fi linkuri către pagini de categorie.</p>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<div data-filter="jg-d" class="journal-filter" hidden>
+  <div class="chips" role="group" aria-label="Filtrează după categorie"><button type="button" class="tag" data-cat="toate" aria-pressed="true">Toate</button><button type="button" class="tag" data-cat="inceput" aria-pressed="false">Începutul alergării</button><button type="button" class="tag" data-cat="antrenamente" aria-pressed="false">Antrenamente</button><button type="button" class="tag" data-cat="trail" aria-pressed="false">Trail</button><button type="button" class="tag" data-cat="competitii" aria-pressed="false">Competiții</button><button type="button" class="tag" data-cat="povesti" aria-pressed="false">Poveștile membrilor</button></div>
+  <p class="journal-filter__status" role="status" aria-live="polite" data-filter-status></p>
+</div>
+<div>
+<div class="journal-grid" id="jg-d">
+<article class="journal-card journal-card--featured" data-category="inceput">
+  <div class="journal-card__media"><img src="assets/img/beginner-prog-1.jpg" alt="" loading="lazy"><span class="journal-card__flag">Articolul lunii</span></div>
+  <div class="journal-card__body">
+    <span class="tag">Începutul alergării</span>
+    <h3><a class="stretched" href="#">Primii 30 de minute: cum începi să alergi fără să te chinui</a></h3>
+    <p class="journal-card__excerpt">Alternezi mersul cu alergarea, respiri pe nas și lași ceasul acasă. Iată planul simplu cu care au pornit cei mai mulți dintre noi, fără dureri și fără rușine.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-11-08">8 nov. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>7 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="antrenamente">
+  <div class="journal-card__media"><img src="assets/img/about-photo-2.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Antrenamente</span>
+    <h3><a class="stretched" href="#">De ce ritmul ușor este cea mai importantă alergare a săptămânii</a></h3>
+    <p class="journal-card__excerpt">Dacă poți vorbi în timp ce alergi, ești unde trebuie. Despre răbdare, bază aerobă și motivul pentru care mulți aleargă prea tare.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-11-01">1 nov. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>6 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="trail">
+  <div class="journal-card__media"><img src="assets/img/life-photo-2.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Trail</span>
+    <h3><a class="stretched" href="#">Cum te pregătești pentru prima coborâre tehnică</a></h3>
+    <p class="journal-card__excerpt">Pași scurți, privirea înainte, genunchii moi. Câteva exerciții pe care le poți face și pe o potecă obișnuită de lângă oraș.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-24">24 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>9 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="competitii">
+  <div class="journal-card__media"><img src="assets/img/life-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Competiții</span>
+    <h3><a class="stretched" href="#">Ziua cursei: ce mănânci, ce porți, ce lași acasă</a></h3>
+    <p class="journal-card__excerpt">O listă practică pentru dimineața dinaintea startului, ca să te concentrezi pe cursă și nu pe detalii.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-15">15 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>5 min de citit</span></p>
+  </div>
+</article>
+</div>
+<p class="journal-empty" data-filter-empty hidden>Nu există încă articole în această categorie.</p>
+</div>
+<p class="cg-note">Chips-urile sunt ascunse fără JavaScript (toate articolele rămân vizibile). În producție pot fi linkuri către pagini de categorie.</p>
+</div></div>
+<section id="jurnal-card" class="cg-head" aria-labelledby="jurnal-card-t">
+  <div class="container">
+    <p class="section-label">07 · Componentă</p>
+    <h2 id="jurnal-card-t">Cardul de articol: variante</h2>
+    <p>Etichetă de categorie, titlu, rezumat (maxim 3 rânduri), dată și timp de citit, imagine 4:3. Variantă compactă pentru „Citește și”, cu etichetă de steag pentru articole noi.</p>
+    <code class="cg-classes">.journal-card (__media __body __excerpt __flag, --featured, --compact) · .meta-line</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<div class="grid grid--3">
+<article class="journal-card" data-category="trail">
+  <div class="journal-card__media"><img src="assets/img/life-photo-2.jpg" alt="" loading="lazy"><span class="journal-card__flag">Nou</span></div>
+  <div class="journal-card__body">
+    <span class="tag">Trail</span>
+    <h3><a class="stretched" href="#">Cum te pregătești pentru prima coborâre tehnică</a></h3>
+    <p class="journal-card__excerpt">Pași scurți, privirea înainte, genunchii moi. Câteva exerciții pe care le poți face și pe o potecă obișnuită de lângă oraș.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-24">24 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>9 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="competitii">
+  <div class="journal-card__media"><img src="assets/img/life-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Competiții</span>
+    <h3><a class="stretched" href="#">Ziua cursei: ce mănânci, ce porți, ce lași acasă</a></h3>
+    <p class="journal-card__excerpt">O listă practică pentru dimineața dinaintea startului, ca să te concentrezi pe cursă și nu pe detalii.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-15">15 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>5 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card journal-card--compact" data-category="povesti">
+  <div class="journal-card__media"><img src="assets/img/about-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Poveștile membrilor</span>
+    <h3><a class="stretched" href="#">Povestea Elenei: prima cursă de munte, la 51 de ani</a></h3>
+    <p class="journal-card__excerpt">De la plimbări de duminică la o linie de sosire în Postăvarul. Elena ne povestește ce a mers, ce nu și ce ar face altfel.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-05">5 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>8 min de citit</span></p>
+  </div>
+</article>
+</div>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<div class="grid grid--3">
+<article class="journal-card" data-category="trail">
+  <div class="journal-card__media"><img src="assets/img/life-photo-2.jpg" alt="" loading="lazy"><span class="journal-card__flag">Nou</span></div>
+  <div class="journal-card__body">
+    <span class="tag">Trail</span>
+    <h3><a class="stretched" href="#">Cum te pregătești pentru prima coborâre tehnică</a></h3>
+    <p class="journal-card__excerpt">Pași scurți, privirea înainte, genunchii moi. Câteva exerciții pe care le poți face și pe o potecă obișnuită de lângă oraș.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-24">24 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>9 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card" data-category="competitii">
+  <div class="journal-card__media"><img src="assets/img/life-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Competiții</span>
+    <h3><a class="stretched" href="#">Ziua cursei: ce mănânci, ce porți, ce lași acasă</a></h3>
+    <p class="journal-card__excerpt">O listă practică pentru dimineața dinaintea startului, ca să te concentrezi pe cursă și nu pe detalii.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-15">15 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>5 min de citit</span></p>
+  </div>
+</article>
+<article class="journal-card journal-card--compact" data-category="povesti">
+  <div class="journal-card__media"><img src="assets/img/about-photo-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Poveștile membrilor</span>
+    <h3><a class="stretched" href="#">Povestea Elenei: prima cursă de munte, la 51 de ani</a></h3>
+    <p class="journal-card__excerpt">De la plimbări de duminică la o linie de sosire în Postăvarul. Elena ne povestește ce a mers, ce nu și ce ar face altfel.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-05">5 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>8 min de citit</span></p>
+  </div>
+</article>
+</div>
+</div></div>
+<section id="articol" class="cg-head" aria-labelledby="articol-t">
+  <div class="container">
+    <p class="section-label">08 · Componentă</p>
+    <h2 id="articol-t">Șablon de articol</h2>
+    <p>Breadcrumbs, titlu, meta (autor, dată, timp de citit), introducere, copertă, corp de text (h2/h3, liste, citat, figură cu legendă), casetă de sfat în stil de caiet, CTA în text, distribuire, caseta autorului și articole similare.</p>
+    <code class="cg-classes">.article-head · .article-meta · .article-cover · .article-body (h2 h3 ul ol blockquote figure figcaption) · .callout · .inline-cta · .share (__link) · .author-box · .related</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<header class="article-head">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Acasă</a></li><li><a href="#jurnal">Jurnal</a></li><li><a href="#">Antrenamente</a></li><li aria-current="page">De ce ritmul ușor este cea mai importantă alergare</li></ol></nav>
+  <span class="tag">Antrenamente</span>
+  <h1>De ce ritmul ușor este cea mai importantă alergare a săptămânii</h1>
+  <div class="article-meta">
+    <span class="article-meta__author"><img src="assets/img/about-portrait-cutout.jpg" alt="">Denisa Dragomir</span>
+    <span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-11-01">1 noiembrie 2026</time></span>
+    <span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>6 min de citit</span>
+  </div>
+  <p class="lead">Dacă poți vorbi în timp ce alergi, ești unde trebuie. Iată de ce majoritatea alergărilor tale ar trebui să se simtă aproape prea ușoare.</p>
+</header>
+<div class="article-cover"><img src="assets/img/community-hero-clean.jpg" alt="Patru alergători pe o creastă, la apus"></div>
+<div class="article-body" style="margin-top: var(--space-8)">
+  <p>Când am început să antrenez, cea mai frecventă greșeală pe care o vedeam nu era lipsa de efort, ci prea mult efort. Aproape toți alergătorii noi aleargă toate antrenamentele la același ritm: nici lent, nici rapid, ci „destul de obositor”.</p>
+  <h2>Ce înseamnă, de fapt, ritm ușor</h2>
+  <p>Ritmul ușor este cel la care poți ține o conversație în propoziții întregi. Nu e un ritm de plimbare și nu e rușinos. E ritmul la care corpul tău construiește baza pe care se sprijină tot restul.</p>
+  <ul><li>Poți vorbi fără să gâfâi între cuvinte.</li><li>La final, simți că ai fi putut continua încă 10 minute.</li><li>A doua zi, picioarele sunt obosite, dar nu dureroase.</li></ul>
+  <aside class="callout"><p class="callout__title">Sfatul Denisei</p><p>Dacă ai îndoieli, încetinește. Nimeni nu a ratat o cursă pentru că a alergat prea încet la antrenament.</p></aside>
+  <h3>Cum îl găsești fără ceas</h3>
+  <p>Testul vorbirii funcționează la fel de bine ca orice pulsometru. Recită cu voce tare o strofă dintr-o poezie pe care o știi. Dacă nu reușești, ești prea repede.</p>
+  <figure><img src="assets/img/about-photo-2.jpg" alt="Denisa alergând pe o potecă de munte"><figcaption>Ritmul ușor arată așa: privirea sus, umerii relaxați, respirația liniștită.</figcaption></figure>
+  <blockquote><p>Mai întâi construiești consecvența. Viteza vine singură, mai târziu.</p><cite>Denisa Dragomir</cite></blockquote>
+  <h3>Un plan simplu pentru prima lună</h3>
+  <ol><li>Alergi ușor de trei ori pe săptămână, 20–30 de minute.</li><li>Adaugi 5 minute la una dintre alergări în fiecare săptămână.</li><li>În săptămâna a patra, reduci volumul și te odihnești.</li></ol>
+  <div class="inline-cta"><div><h3>Vrei un plan făcut pentru tine?</h3><p>Hai să vorbim despre obiectivul tău. Prima discuție este fără obligații.</p></div><a class="btn btn--primary" href="components-conversion.html#discutie-initiala">Programează o discuție</a></div>
+  <p>Data viitoare când ieși la alergat, lasă ceasul în buzunar și ascultă-ți respirația.</p>
+</div>
+<div style="max-width: var(--measure); margin: var(--space-7) auto"><div class="share"><span class="share__label">Distribuie</span>
+  <a class="share__link" href="#" aria-label="Distribuie pe Facebook"><svg class="icon" aria-hidden="true" data-icon="i-facebook" viewBox="0 0 24 24"><path d="M14 8.500h2.500V5H14a3 3 0 0 0-3 3v2H8.500v3H11v6h3v-6h2.500l.5-3h-3z"/></svg></a>
+  <a class="share__link" href="#" aria-label="Distribuie pe WhatsApp"><svg class="icon" aria-hidden="true" data-icon="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.300-4A8 8 0 1 1 8 18.700z"/></svg></a>
+  <a class="share__link" href="#" aria-label="Trimite prin e-mail"><svg class="icon" aria-hidden="true" data-icon="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+  <button type="button" class="share__link" data-copy-link=""><svg class="icon" aria-hidden="true" data-icon="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg><span data-label>Copiază linkul</span></button></div></div>
+<aside class="author-box" aria-label="Despre autor"><img class="author-box__photo" src="assets/img/about-portrait-cutout.jpg" alt="Denisa Dragomir">
+  <div><p class="label">Scris de</p><h3>Denisa Dragomir</h3><p>Alergătoare, antrenor și mamă. Conduce Academia de alergare și crede că oricine poate progresa în ritmul lui. [Biografie scurtă — de confirmat]</p><a class="link-arrow" href="about.html">Despre Denisa <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div></aside>
+<div class="related" style="margin-top: var(--space-9)"><div class="related__head"><h2 class="h2--sm">Citește și</h2><a class="link-arrow" href="#jurnal">Toate articolele <svg class="icon link-arrow__icon" aria-hidden="true" data-icon="i-arrow-long" viewBox="0 0 28 10"><path d="M1 5h25M22 1l4 4-4 4"/></svg></a></div>
+<div class="journal-grid"><article class="journal-card journal-card--compact" data-category="inceput">
+  <div class="journal-card__media"><img src="assets/img/beginner-prog-1.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Începutul alergării</span>
+    <h3><a class="stretched" href="#">Primii 30 de minute: cum începi să alergi fără să te chinui</a></h3>
+    <p class="journal-card__excerpt">Alternezi mersul cu alergarea, respiri pe nas și lași ceasul acasă. Iată planul simplu cu care au pornit cei mai mulți dintre noi, fără dureri și fără rușine.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-11-08">8 nov. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>7 min de citit</span></p>
+  </div>
+</article><article class="journal-card journal-card--compact" data-category="antrenamente">
+  <div class="journal-card__media"><img src="assets/img/beginner-prog-3.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Antrenamente</span>
+    <h3><a class="stretched" href="#">Forță pentru alergători: trei exerciții de zece minute</a></h3>
+    <p class="journal-card__excerpt">Nu ai nevoie de sală. Ai nevoie de zece minute, o saltea și constanță — de două ori pe săptămână.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-09-27">27 sept. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>6 min de citit</span></p>
+  </div>
+</article><article class="journal-card journal-card--compact" data-category="trail">
+  <div class="journal-card__media"><img src="assets/img/life-photo-2.jpg" alt="" loading="lazy"></div>
+  <div class="journal-card__body">
+    <span class="tag">Trail</span>
+    <h3><a class="stretched" href="#">Cum te pregătești pentru prima coborâre tehnică</a></h3>
+    <p class="journal-card__excerpt">Pași scurți, privirea înainte, genunchii moi. Câteva exerciții pe care le poți face și pe o potecă obișnuită de lângă oraș.</p>
+    <p class="meta-line"><span><svg class="icon" aria-hidden="true" data-icon="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14h6"/></svg><time datetime="2026-10-24">24 oct. 2026</time></span><span><svg class="icon" aria-hidden="true" data-icon="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>9 min de citit</span></p>
+  </div>
+</article></div></div>
+</div></div>
+<section id="articol-blocuri" class="cg-head" aria-labelledby="articol-blocuri-t">
+  <div class="container">
+    <p class="section-label">09 · Componentă</p>
+    <h2 id="articol-blocuri-t">Blocuri de articol pe fundal închis</h2>
+    <p>Caseta de caiet, CTA-ul din text și linkurile de distribuire se adaptează pe fundal închis.</p>
+    <code class="cg-classes">.callout · .inline-cta · .share</code>
+  </div>
+</section>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<div class="article-body" style="color: var(--text-on-dark-muted); --heading-color: var(--text-on-dark)">
+<aside class="callout"><p class="callout__title">Sfatul Denisei</p><p>Notebook-ul se poate așeza pe orice fundal.</p></aside>
+<div class="inline-cta"><div><h3>Hai să vorbim despre obiectivul tău</h3><p>Prima discuție este fără obligații.</p></div><a class="btn btn--primary" href="components-conversion.html#discutie-initiala">Programează o discuție</a></div>
+<div class="share"><span class="share__label">Distribuie</span><a class="share__link" href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true" data-icon="i-facebook" viewBox="0 0 24 24"><path d="M14 8.500h2.500V5H14a3 3 0 0 0-3 3v2H8.500v3H11v6h3v-6h2.500l.5-3h-3z"/></svg></a><a class="share__link" href="#" aria-label="WhatsApp"><svg class="icon" aria-hidden="true" data-icon="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.300-4A8 8 0 1 1 8 18.700z"/></svg></a><a class="share__link" href="#" aria-label="E-mail"><svg class="icon" aria-hidden="true" data-icon="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a><button type="button" class="share__link" data-copy-link=""><svg class="icon" aria-hidden="true" data-icon="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg><span data-label>Copiază linkul</span></button></div>
+</div>
+</div></div>
+<section id="parteneri" class="cg-head" aria-labelledby="parteneri-t">
+  <div class="container">
+    <p class="section-label">10 · Componentă</p>
+    <h2 id="parteneri-t">Parteneri și beneficii</h2>
+    <p>Bandă de logo-uri (aici sigle de substituție, SVG text „[Logo partener]”) și blocul de beneficii pentru parteneri noi.</p>
+    <code class="cg-classes">.partner-strip > li > .partner-logo (svg) · .benefits > .benefit</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<ul class="partner-strip" aria-label="Parteneri"><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 1, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 2, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 3, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 4, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 5, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li></ul>
+<p class="cg-sub">Beneficii pentru parteneri</p>
+<div class="benefits">
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg><h3>Vizibilitate în comunitate</h3><p>Logo-ul tău în fața unei comunități active, la evenimente și în jurnal.</p></div>
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg><h3>Evenimente împreună</h3><p>Alergări de grup și întâlniri online găzduite sau sprijinite de brandul tău.</p></div>
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg><h3>Sănătate la locul de muncă</h3><p>Programe de alergare pentru echipe, potrivite oricărui nivel.</p></div>
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><h3>Impact local</h3><p>Sprijini oameni care încep să se miște și povești care inspiră. [de confirmat]</p></div>
+</div>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<ul class="partner-strip" aria-label="Parteneri"><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 1, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 2, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 3, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 4, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li><li><div class="partner-logo"><svg viewBox="0 0 200 80" role="img" aria-label="Logo partener 5, înlocuiește cu logo real"><rect x="1" y="1" width="198" height="78" rx="4"/><text x="100" y="45" text-anchor="middle">[Logo partener]</text></svg></div></li></ul>
+<p class="cg-sub">Beneficii pentru parteneri</p>
+<div class="benefits">
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg><h3>Vizibilitate în comunitate</h3><p>Logo-ul tău în fața unei comunități active, la evenimente și în jurnal.</p></div>
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg><h3>Evenimente împreună</h3><p>Alergări de grup și întâlniri online găzduite sau sprijinite de brandul tău.</p></div>
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg><h3>Sănătate la locul de muncă</h3><p>Programe de alergare pentru echipe, potrivite oricărui nivel.</p></div>
+  <div class="benefit"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><h3>Impact local</h3><p>Sprijini oameni care încep să se miște și povești care inspiră. [de confirmat]</p></div>
+</div>
+</div></div>
+<section id="galerie" class="cg-head" aria-labelledby="galerie-t">
+  <div class="container">
+    <p class="section-label">11 · Componentă</p>
+    <h2 id="galerie-t">Galerie și lightbox</h2>
+    <p>Grilă cu celule late sau înalte. Lightbox-ul folosește elementul dialog: focus prins în fereastră, Esc, săgeți, swipe, anunț „n / total” și întoarcerea focusului pe miniatură. Fără JS linkurile deschid imaginea.</p>
+    <code class="cg-classes">.gallery > .gallery__cell[--wide|--tall] > a.gallery__item[data-caption] · .lightbox (__fig __img __cap __btn __close __prev __next __count)</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<ul class="gallery" aria-label="Galerie foto"><li class="gallery__cell gallery__cell--wide"><a class="gallery__item" href="assets/img/community-hero-clean.jpg" data-caption="Întâlnirea membrilor, la apus"><img src="assets/img/community-hero-clean.jpg" alt="Întâlnirea membrilor, la apus" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/life-photo-1.jpg" data-caption="Pe poteca din Postăvarul"><img src="assets/img/life-photo-1.jpg" alt="Pe poteca din Postăvarul" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell gallery__cell--tall"><a class="gallery__item" href="assets/img/beginner-prog-1.jpg" data-caption="Alergare de dimineață"><img src="assets/img/beginner-prog-1.jpg" alt="Alergare de dimineață" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/life-photo-2.jpg" data-caption="Pauză după urcare"><img src="assets/img/life-photo-2.jpg" alt="Pauză după urcare" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/about-photo-1.jpg" data-caption="Denisa, la start"><img src="assets/img/about-photo-1.jpg" alt="Denisa, la start" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/life-photo-3.jpg" data-caption="După alergarea de sâmbătă"><img src="assets/img/life-photo-3.jpg" alt="După alergarea de sâmbătă" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell gallery__cell--wide"><a class="gallery__item" href="assets/img/about-photo-2.jpg" data-caption="Coborâre pe potecă"><img src="assets/img/about-photo-2.jpg" alt="Coborâre pe potecă" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/beginner-prog-3.jpg" data-caption="Primii kilometri"><img src="assets/img/beginner-prog-3.jpg" alt="Primii kilometri" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/beginner-prog-2.jpg" data-caption="Ritm ușor"><img src="assets/img/beginner-prog-2.jpg" alt="Ritm ușor" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li></ul><p class="cg-note">Click / Enter deschide lightbox-ul: Esc închide, săgețile stânga / dreapta navighează, focusul revine pe miniatura de la care ai pornit. Pe telefon: swipe.</p>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<ul class="gallery" aria-label="Galerie foto"><li class="gallery__cell gallery__cell--wide"><a class="gallery__item" href="assets/img/community-hero-clean.jpg" data-caption="Întâlnirea membrilor, la apus"><img src="assets/img/community-hero-clean.jpg" alt="Întâlnirea membrilor, la apus" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/life-photo-1.jpg" data-caption="Pe poteca din Postăvarul"><img src="assets/img/life-photo-1.jpg" alt="Pe poteca din Postăvarul" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell gallery__cell--tall"><a class="gallery__item" href="assets/img/beginner-prog-1.jpg" data-caption="Alergare de dimineață"><img src="assets/img/beginner-prog-1.jpg" alt="Alergare de dimineață" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/life-photo-2.jpg" data-caption="Pauză după urcare"><img src="assets/img/life-photo-2.jpg" alt="Pauză după urcare" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/about-photo-1.jpg" data-caption="Denisa, la start"><img src="assets/img/about-photo-1.jpg" alt="Denisa, la start" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/life-photo-3.jpg" data-caption="După alergarea de sâmbătă"><img src="assets/img/life-photo-3.jpg" alt="După alergarea de sâmbătă" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell gallery__cell--wide"><a class="gallery__item" href="assets/img/about-photo-2.jpg" data-caption="Coborâre pe potecă"><img src="assets/img/about-photo-2.jpg" alt="Coborâre pe potecă" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/beginner-prog-3.jpg" data-caption="Primii kilometri"><img src="assets/img/beginner-prog-3.jpg" alt="Primii kilometri" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li><li class="gallery__cell"><a class="gallery__item" href="assets/img/beginner-prog-2.jpg" data-caption="Ritm ușor"><img src="assets/img/beginner-prog-2.jpg" alt="Ritm ușor" loading="lazy"><span class="gallery__zoom"><svg class="icon" aria-hidden="true" data-icon="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500M11 8.500v5M8.500 11h5"/></svg></span></a></li></ul><p class="cg-note">Click / Enter deschide lightbox-ul: Esc închide, săgețile stânga / dreapta navighează, focusul revine pe miniatura de la care ai pornit. Pe telefon: swipe.</p>
+</div></div>
+<section id="credentiale" class="cg-head" aria-labelledby="credentiale-t">
+  <div class="container">
+    <p class="section-label">12 · Componentă</p>
+    <h2 id="credentiale-t">Realizări și credențiale (Denisa)</h2>
+    <p>Fâșie de realizări cu marcaje „[de confirmat]” până la verificarea datelor.</p>
+    <code class="cg-classes">.creds > .cred (__year __title __note) · .placeholder-mark</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<ul class="creds"><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8.500 20h7M10 17h4"/></svg><span class="cred__year">[an]</span><span class="cred__title">Clasare pe podium la [competiție]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="4.500"/><path d="m8.500 3 3.500 6.500L15.500 3M12 12.500v5"/></svg><span class="cred__year">[an]</span><span class="cred__title">Finalistă la [cursă], [distanță]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><span class="cred__year">[an]</span><span class="cred__title">Rezultat în clasamentul general, [serie de curse]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-cert" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="11" rx="1.500"/><path d="M7 9h10M7 12h6M9 16l-1 4 3-1.500 3 1.500-1-4"/></svg><span class="cred__year">[an]</span><span class="cred__title">Certificare de antrenor, [organizație]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-runner" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3.5-5-2-3 3-3.5 3 2.5 3 .5M9.5 9.5 6 11M12.5 9.5 14 12l-2.5 4"/></svg><span class="cred__year">[ani]</span><span class="cred__title">Ani de experiență în coaching, [număr] alergători</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg><span class="cred__year">[an]</span><span class="cred__title">Fondatoarea Academiei de alergare</span><span class="cred__note placeholder-mark">[de confirmat]</span></li></ul><p class="cg-note">Doar rezultate verificate și aprobate de Denisa. Fiecare câmp marcat „[de confirmat]” se înlocuiește înainte de publicare.</p>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<ul class="creds"><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8.500 20h7M10 17h4"/></svg><span class="cred__year">[an]</span><span class="cred__title">Clasare pe podium la [competiție]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="4.500"/><path d="m8.500 3 3.500 6.500L15.500 3M12 12.500v5"/></svg><span class="cred__year">[an]</span><span class="cred__title">Finalistă la [cursă], [distanță]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-mountains" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-4 6 10zM7.5 9l1.5 2 1.5-1.5L12 12M15 9.6l1 1.4 1.2-1"/></svg><span class="cred__year">[an]</span><span class="cred__title">Rezultat în clasamentul general, [serie de curse]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-cert" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="11" rx="1.500"/><path d="M7 9h10M7 12h6M9 16l-1 4 3-1.500 3 1.500-1-4"/></svg><span class="cred__year">[an]</span><span class="cred__title">Certificare de antrenor, [organizație]</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-runner" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3.5-5-2-3 3-3.5 3 2.5 3 .5M9.5 9.5 6 11M12.5 9.5 14 12l-2.5 4"/></svg><span class="cred__year">[ani]</span><span class="cred__title">Ani de experiență în coaching, [număr] alergători</span><span class="cred__note placeholder-mark">[de confirmat]</span></li><li class="cred"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg><span class="cred__year">[an]</span><span class="cred__title">Fondatoarea Academiei de alergare</span><span class="cred__note placeholder-mark">[de confirmat]</span></li></ul><p class="cg-note">Doar rezultate verificate și aprobate de Denisa. Fiecare câmp marcat „[de confirmat]” se înlocuiește înainte de publicare.</p>
+</div></div>
+<section id="statistici" class="cg-head" aria-labelledby="statistici-t">
+  <div class="container">
+    <p class="section-label">13 · Componentă</p>
+    <h2 id="statistici-t">Statistici</h2>
+    <p>Componentă unică ce înlocuiește .stats din v1 și .stat-box din v2: pictogramă opțională, valoare, unitate și etichetă; variante ruled, boxed și centrată.</p>
+    <code class="cg-classes">.stats [--ruled | --boxed | --center] > .stat (__icon __value __label) · [data-count][data-suffix][data-prefix]</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<p class="cg-sub">Linii (ruled)</p><div class="stats stats--ruled"><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg></span><span class="stat__value"><span data-count="120" data-suffix="+">120+</span><small></small></span><span class="stat__label">membri în Academie</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><span class="stat__value"><span data-count="18400" data-suffix="">18.400</span><small>km</small></span><span class="stat__label">alergați împreună în 2026</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg></span><span class="stat__value"><span data-count="48" data-suffix="">48</span><small></small></span><span class="stat__label">alergări de grup pe an</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg></span><span class="stat__value"><span data-count="24" data-suffix="">24</span><small></small></span><span class="stat__label">povești publicate</span></div></div><p class="cg-sub">Cutii (boxed, ca .stat-box)</p><div class="stats stats--boxed"><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg></span><span class="stat__value"><span data-count="120" data-suffix="+">120+</span><small></small></span><span class="stat__label">membri în Academie</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><span class="stat__value"><span data-count="18400" data-suffix="">18.400</span><small>km</small></span><span class="stat__label">alergați împreună în 2026</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg></span><span class="stat__value"><span data-count="48" data-suffix="">48</span><small></small></span><span class="stat__label">alergări de grup pe an</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg></span><span class="stat__value"><span data-count="24" data-suffix="">24</span><small></small></span><span class="stat__label">povești publicate</span></div></div><p class="cg-sub">Centrat, fără decor</p><div class="stats stats--center"><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg></span><span class="stat__value"><span data-count="120" data-suffix="+">120+</span><small></small></span><span class="stat__label">membri în Academie</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><span class="stat__value"><span data-count="18400" data-suffix="">18.400</span><small>km</small></span><span class="stat__label">alergați împreună în 2026</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg></span><span class="stat__value"><span data-count="48" data-suffix="">48</span><small></small></span><span class="stat__label">alergări de grup pe an</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg></span><span class="stat__value"><span data-count="24" data-suffix="">24</span><small></small></span><span class="stat__label">povești publicate</span></div></div><p class="cg-note">Cifre exemplu. Numerele cresc o singură dată la scroll; fără JS sau cu „reduce motion” apare direct valoarea finală.</p>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<p class="cg-sub">Linii (ruled)</p><div class="stats stats--ruled"><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg></span><span class="stat__value"><span data-count="120" data-suffix="+">120+</span><small></small></span><span class="stat__label">membri în Academie</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><span class="stat__value"><span data-count="18400" data-suffix="">18.400</span><small>km</small></span><span class="stat__label">alergați împreună în 2026</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg></span><span class="stat__value"><span data-count="48" data-suffix="">48</span><small></small></span><span class="stat__label">alergări de grup pe an</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg></span><span class="stat__value"><span data-count="24" data-suffix="">24</span><small></small></span><span class="stat__label">povești publicate</span></div></div><p class="cg-sub">Cutii (boxed, ca .stat-box)</p><div class="stats stats--boxed"><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg></span><span class="stat__value"><span data-count="120" data-suffix="+">120+</span><small></small></span><span class="stat__label">membri în Academie</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><span class="stat__value"><span data-count="18400" data-suffix="">18.400</span><small>km</small></span><span class="stat__label">alergați împreună în 2026</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg></span><span class="stat__value"><span data-count="48" data-suffix="">48</span><small></small></span><span class="stat__label">alergări de grup pe an</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg></span><span class="stat__value"><span data-count="24" data-suffix="">24</span><small></small></span><span class="stat__label">povești publicate</span></div></div><p class="cg-sub">Centrat, fără decor</p><div class="stats stats--center"><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-community" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><circle cx="6" cy="13.5" r="2.5"/><circle cx="18" cy="13.5" r="2.5"/><path d="M6.5 20c.5-3 2.8-4.5 5.5-4.5s5 1.5 5.5 4.5"/></svg></span><span class="stat__value"><span data-count="120" data-suffix="+">120+</span><small></small></span><span class="stat__label">membri în Academie</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-route" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM12 7l2 2M10 9.5l2 2M8 12l2 2"/></svg></span><span class="stat__value"><span data-count="18400" data-suffix="">18.400</span><small>km</small></span><span class="stat__label">alergați împreună în 2026</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-events" viewBox="0 0 32 32"><circle cx="16" cy="11" r="3.5"/><circle cx="7.5" cy="14" r="2.8"/><circle cx="24.5" cy="14" r="2.8"/><path d="M9 26c.500-4 3-6.5 7-6.5s6.5 2.5 7 6.5M2.5 23c.5-2.5 2-4 4.5-4.2M29.5 23c-.5-2.5-2-4-4.5-4.2"/></svg></span><span class="stat__value"><span data-count="48" data-suffix="">48</span><small></small></span><span class="stat__label">alergări de grup pe an</span></div><div class="stat"><span class="stat__icon"><svg class="icon" aria-hidden="true" data-icon="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.6 4 9.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.8C20 14.6 12 20 12 20z"/></svg></span><span class="stat__value"><span data-count="24" data-suffix="">24</span><small></small></span><span class="stat__label">povești publicate</span></div></div><p class="cg-note">Cifre exemplu. Numerele cresc o singură dată la scroll; fără JS sau cu „reduce motion” apare direct valoarea finală.</p>
+</div></div>
+<section id="breadcrumbs" class="cg-head" aria-labelledby="breadcrumbs-t">
+  <div class="container">
+    <p class="section-label">14 · Componentă</p>
+    <h2 id="breadcrumbs-t">Breadcrumbs</h2>
+    <p>Listă ordonată în nav cu aria-label, pagina curentă marcată cu aria-current. Titlurile lungi se taie cu puncte de suspensie.</p>
+    <code class="cg-classes">nav.breadcrumbs > ol > li > a · li[aria-current=page]</code>
+  </div>
+</section>
+<div class="cg-demo bg-paper"><span class="cg-demo__tag">Pe hârtie</span><div class="container">
+<div class="cg-flow">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Acasă</a></li><li aria-current="page">Jurnal</li></ol></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb (nivel 3)"><ol><li><a href="index.html">Acasă</a></li><li><a href="community.html">Poveștile alergătorilor</a></li><li aria-current="page">Maria</li></ol></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb (nivel 4)"><ol><li><a href="index.html">Acasă</a></li><li><a href="#jurnal">Jurnal</a></li><li><a href="#">Antrenamente</a></li><li aria-current="page">De ce ritmul ușor este cea mai importantă alergare a săptămânii</li></ol></nav></div>
+</div></div>
+<div class="cg-demo bg-dark"><span class="cg-demo__tag">Pe fundal închis</span><div class="container">
+<div class="cg-flow">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Acasă</a></li><li aria-current="page">Jurnal</li></ol></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb (nivel 3)"><ol><li><a href="index.html">Acasă</a></li><li><a href="community.html">Poveștile alergătorilor</a></li><li aria-current="page">Maria</li></ol></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb (nivel 4)"><ol><li><a href="index.html">Acasă</a></li><li><a href="#jurnal">Jurnal</a></li><li><a href="#">Antrenamente</a></li><li aria-current="page">De ce ritmul ușor este cea mai importantă alergare a săptămânii</li></ol></nav></div>
+</div></div>
+<section id="pagini" class="cg-head" aria-labelledby="pagini-t"><div class="container"><p class="section-label">15 · Pagini complete</p><h2 id="pagini-t">Pagini 404 și mulțumire</h2><p>Pagini întregi, construite din componentele sistemului: <a href="404.html" style="text-decoration: underline">404.html</a> și <a href="multumim.html" style="text-decoration: underline">multumim.html</a> (confirmarea după trimiterea unui formular).</p><code class="cg-classes">.util-hero (__num __check __actions) · .steps-next · .link-list</code></div></section>
+</main>
+<footer class="site-footer bg-coal">
+  <div class="container site-footer__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <nav class="site-footer__nav" aria-label="Subsol">
+      <a href="index.html">Acasă</a><a href="index.html#academia">Academia</a><a href="beginner-running.html">Alergare pentru începători</a><a href="ultra-running.html">Trail și competiții</a><a href="community.html">Povești</a><a href="about.html">Despre Denisa</a><a href="components-content.html#jurnal">Jurnal</a><a href="components-conversion.html#discutie-initiala">Contact</a>
+    </nav>
+    <div class="site-footer__social">
+      <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true" data-icon="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.8 7.2h.01"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true" data-icon="i-youtube" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></a>
+      <a href="#" aria-label="Strava"><svg class="icon" aria-hidden="true" data-icon="i-strava" viewBox="0 0 24 24"><path d="m8 4 5 10h-3.5L8 11l-2.5 5M13 14l2 4 2-4"/></svg></a>
+    </div>
+  </div>
+  <p class="site-footer__legal">&copy; 2026 Denisa Dragomir. Alergăm împreună. Progresăm fiecare în ritmul lui.</p>
+</footer>
+</body>
+</html>

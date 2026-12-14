@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Trei planuri în ceață</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M4.0 84.0 L21.6 27.6 L41.6 51.5 L61.1 26.4 L75.6 52.8 L94.5 14.0 L115.8 62.4 L136.8 31.2 L156.0 84.0" opacity=".35"/><path d="M4.0 84.0 L18.6 44.2 L38.6 58.8 L62.6 46.7 L79.6 59.3 L94.4 37.3 L116.8 64.5 L137.4 26.0 L156.0 84.0" opacity=".6"/><path d="M4.0 84.0 L21.9 39.2 L38.8 67.9 L61.7 34.0 L80.5 61.3 L101.2 47.0 L120.7 64.8 L140.2 43.9 L156.0 84.0" /><path d="M4 84h152" />
+</svg>

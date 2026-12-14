@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Arcadă de sosire</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M24 92V36 Q24 20 40 20 H120 Q136 20 136 36 V92 M34 92V40 Q34 30 44 30 H116 Q126 30 126 40 V92" /><text x="80" y="27.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="1.5" class="spot">SOSIRE</text><path d="M10 92h140" />
+</svg>

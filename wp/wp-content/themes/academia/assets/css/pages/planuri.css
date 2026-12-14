@@ -1,0 +1,14 @@
+/* ==========================================================================
+   PLANURI DE ANTRENAMENT - Academia de alergare. Mobile-first, tokens only.
+   Breakpoints (min-width only): 40em / 48em / 64em / 80em. No max-width queries.
+   Shared components come from base.css, conversion.css, content.css
+   (.pricing/.price-card, .steps/.step, .faq, .benefits/.benefit, .cta-band
+   all auto-adapt to the bg-* context they sit in - see conversion.css §0).
+   Page-only components (documented below):
+     .plans-common__note  the one-line framing above the 3 cards; the shared benefits
+                           are repeated, compact, inside each .price-card
+   .plans-hero and .price-card__alts live in conversion.css (shared with Alergare pe asfalt).
+   ========================================================================== */
+
+/* ---- Framing line above the 3 cards ---- */
+.plans-common__note { margin: 0 0 var(--stack-block); font-size: var(--fs-xs); color: var(--text-muted); }

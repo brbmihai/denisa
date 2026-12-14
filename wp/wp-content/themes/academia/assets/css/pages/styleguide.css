@@ -1,0 +1,136 @@
+/* ==========================================================================
+   STYLEGUIDE - layout chrome for the living styleguide page only.
+   This file NEVER restyles a design-system component: every class here is
+   prefixed `sg-` and only arranges real components (swatches, specimen rows,
+   grids, demo bars). Colour, type and space come from tokens.css; no hex, no
+   px font-size, no max-width query. Mobile-first, min-width only: 40 / 48 /
+   64 / 80em, same breakpoints as the rest of the theme.
+   Contents
+     1 Table of contents / intro        6 Buttons row
+     2 Colour swatches                  7 Spacing bars
+     3 Surface + contrast matrix        8 Component demo wrappers
+     4 Typography rows                  9 Torn-edge demo chips
+     5 Ratio badges (pass/fail)        10 Icon grid
+   ========================================================================== */
+
+/* ---------- 1. INTRO ---------- */
+.sg-intro__meta { margin-top: var(--stack-cta); }
+
+/* ---------- 2. COLOUR SWATCHES ---------- */
+.sg-grid { display: grid; grid-template-columns: 1fr; gap: var(--card-gap); }
+.sg-grid--swatches { grid-template-columns: repeat(2, 1fr); }
+.sg-grid--icons { grid-template-columns: repeat(2, 1fr); }
+
+.sg-swatch { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.sg-swatch__fill { aspect-ratio: 1; border-radius: var(--radius-card); border: 1px solid var(--border-light-strong); }
+.sg-swatch__meta { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-xs); min-width: 0; }
+.sg-swatch__name { font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); }
+.sg-swatch__hex { letter-spacing: .04em; color: var(--text-muted); text-transform: uppercase; }
+
+/* one rule per primitive / accent token - the only way to bind a data attribute to a var() in CSS */
+.sg-swatch__fill[data-token="coal"] { background: var(--coal); }
+.sg-swatch__fill[data-token="basalt"] { background: var(--basalt); }
+.sg-swatch__fill[data-token="forest-night"] { background: var(--forest-night); }
+.sg-swatch__fill[data-token="stone"] { background: var(--stone); }
+.sg-swatch__fill[data-token="sand"] { background: var(--sand); }
+.sg-swatch__fill[data-token="clay"] { background: var(--clay); }
+.sg-swatch__fill[data-token="burnt-orange"] { background: var(--burnt-orange); }
+.sg-swatch__fill[data-token="alpine-moss"] { background: var(--alpine-moss); }
+.sg-swatch__fill[data-token="glacier-fog"] { background: var(--glacier-fog); }
+.sg-swatch__fill[data-token="paper-deep"] { background: var(--paper-deep); }
+.sg-swatch__fill[data-token="paper-sand"] { background: var(--paper-sand); }
+.sg-swatch__fill[data-token="ink-body"] { background: var(--ink-body); }
+.sg-swatch__fill[data-token="ink-muted"] { background: var(--ink-muted); }
+.sg-swatch__fill[data-token="panel-dark"] { background: var(--panel-dark); }
+.sg-swatch__fill[data-token="white"] { background: var(--white); }
+.sg-swatch__fill[data-token="paper-card"] { background: var(--paper-card); }
+.sg-swatch__fill[data-token="paper-note"] { background: var(--paper-note); }
+.sg-swatch__fill[data-token="paper-tex"] { background: var(--paper-tex); }
+.sg-swatch__fill[data-token="paper-cool"] { background: var(--paper-cool); }
+.sg-swatch__fill[data-token="ink-graphic"] { background: var(--ink-graphic); }
+.sg-swatch__fill[data-token="notebook"] { background: var(--notebook); }
+.sg-swatch__fill[data-token="notebook-line"] { background: var(--notebook-line); }
+.sg-swatch__fill[data-token="coil"] { background: var(--coil); }
+.sg-swatch__fill[data-token="paper-shade"] { background: var(--paper-shade); }
+.sg-swatch__fill[data-token="accent-on-light"] { background: var(--accent-on-light); }
+.sg-swatch__fill[data-token="accent-fill"] { background: var(--accent-fill); }
+.sg-swatch__fill[data-token="accent-fill-hover"] { background: var(--accent-fill-hover); }
+.sg-swatch__fill[data-token="accent-hover"] { background: var(--accent-hover); }
+
+/* ---------- 3. SURFACE + CONTRAST MATRIX ---------- */
+.sg-surfaces { display: grid; grid-template-columns: 1fr; gap: var(--card-gap); }
+.sg-surface { padding: var(--card-pad); border-radius: var(--radius-card); display: grid; gap: var(--space-3); align-content: start; }
+.sg-surface__name { margin: 0 0 var(--space-2); }
+.sg-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); padding-block: var(--space-2); border-bottom: 1px dashed; border-bottom-color: currentColor; opacity: 1; }
+.sg-row > :first-child { margin: 0; max-width: 34ch; }
+.sg-fail-demo { color: var(--burnt-orange); font-weight: var(--fw-medium); }
+.sg-faint { color: var(--text-on-dark-faint); }
+.sg-misuse-demo { color: var(--text-muted); }
+
+/* ---------- 4/5. RATIO BADGES + TYPE ROWS ---------- */
+.sg-ratio { flex: none; font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); white-space: nowrap; }
+.sg-ratio--ok { color: var(--form-success); }
+.sg-ratio--fail { color: var(--form-error); }
+
+.sg-fs-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-5); padding-block: var(--space-4); border-bottom: 1px solid var(--border-light); }
+.sg-fs-row > :first-child { margin: 0; min-width: 0; }
+.sg-fs-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: var(--fs-xs); color: var(--text-muted); text-align: right; }
+.sg-fs-meta__token { font-weight: var(--fw-semibold); color: var(--text-on-light); }
+.sg-fs-sample[data-fs="xs"] { font-size: var(--fs-xs); }
+.sg-fs-sample[data-fs="label-lg"] { font-size: var(--fs-label-lg); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase; }
+.sg-fs-sample[data-fs="display-num"] { font-size: var(--fs-display-num); font-family: var(--font-display); font-weight: var(--fw-light); line-height: 1; }
+
+/* ---------- 6. BUTTONS ---------- */
+.sg-btn-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+
+/* ---------- 7. SPACING BARS ---------- */
+.sg-space-row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding-block: var(--space-3); border-bottom: 1px solid var(--border-light); }
+.sg-space-row__meta { font-size: var(--fs-xs); color: var(--text-muted); min-width: 14ch; }
+.sg-space-bar { flex: none; height: var(--space-3); background: var(--accent); border-radius: 2px; }
+.sg-space-bar[data-space="stack-heading"] { width: var(--stack-heading); }
+.sg-space-bar[data-space="stack-text"] { width: var(--stack-text); }
+.sg-space-bar[data-space="stack-cta"] { width: var(--stack-cta); }
+.sg-space-bar[data-space="stack-block"] { width: var(--stack-block); }
+.sg-space-bar[data-space="card-pad"] { width: var(--card-pad); }
+.sg-space-bar[data-space="card-pad-lg"] { width: var(--card-pad-lg); }
+.sg-space-bar[data-space="card-gap"] { width: var(--card-gap); }
+.sg-space-bar[data-space="grid-gap-lg"] { width: var(--grid-gap-lg); }
+.sg-space-bar[data-space="gutter"] { width: var(--gutter); }
+.sg-space-bar[data-space="section-y-sm"] { width: var(--section-y-sm); }
+.sg-space-bar[data-space="section-y"] { width: var(--section-y); }
+.sg-space-bar[data-space="section-y-lg"] { width: var(--section-y-lg); }
+
+/* ---------- 8. COMPONENT DEMO WRAPPERS ---------- */
+.sg-note { font-size: var(--fs-xs); margin-top: var(--space-3); max-width: var(--measure-text); }
+.sg-demo-block { margin-top: var(--stack-block); }
+/* --rot follows the real convention (see assets/css/pages/home.css .home-goal__hand,
+   .plan-sheet): a page stylesheet sets the custom property, never an inline style= attr. */
+.sg-polaroid { --rot: -2deg; max-width: 320px; }
+
+/* ---------- 9. TORN-EDGE DEMO CHIPS ---------- */
+.sg-torn-row { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--stack-block); }
+/* No border-radius / overflow:hidden here on purpose: .torn-top paints its ragged
+   strip ABOVE the element's own box (bottom: calc(100% - 1px), see base.css §9) -
+   exactly like a real full-bleed section. Clipping overflow would hide the tear. */
+.sg-torn-chip { position: relative; flex: 1 1 220px; height: var(--space-9); display: flex; align-items: center; justify-content: center; }
+.sg-torn-chip .label { color: var(--text-on-dark); }
+.sg-torn-chip.bg-paper .label, .sg-torn-chip.bg-paper-alt .label { color: var(--text-on-light); }
+
+/* ---------- 10. ICON GRID ---------- */
+.sg-icon-cell { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; padding: var(--space-4); border: 1px solid var(--border-light-strong); border-radius: var(--radius-card); }
+.sg-icon-cell__sizes { display: flex; align-items: center; gap: var(--space-3); }
+.sg-icon-cell__name { font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* ---------- RESPONSIVE (mobile-first; min-width only) ---------- */
+@media (min-width: 40em) {
+  .sg-grid--swatches { grid-template-columns: repeat(3, 1fr); }
+  .sg-grid--icons { grid-template-columns: repeat(4, 1fr); }
+  .sg-surfaces { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 64em) {
+  .sg-grid--swatches { grid-template-columns: repeat(5, 1fr); }
+  .sg-grid--icons { grid-template-columns: repeat(7, 1fr); }
+}
+@media (min-width: 80em) {
+  .sg-surfaces { grid-template-columns: repeat(3, 1fr); }
+}

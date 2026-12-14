@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <title>Curbă de pistă</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; --wash: #66755f; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; --wash: #9aa690; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+      .soft { opacity: .38; }
+      .faint { opacity: .19; }
+      .wash { fill: var(--wash); fill-opacity: .11; stroke: none; }
+    </style>
+    <path class="wash" d="M-10 176h138c61 0 99-17 121-56C279 67 326 38 430 44v56c-75-3-109 13-136 48-36 47-90 59-163 59H-10Z"/>
+    <path class="faint" d="M-10 135h131c48 0 75-13 91-46 23-48 83-85 218-82"/>
+    <path class="soft" d="M-10 153h134c53 0 86-14 104-49 27-51 81-85 202-81"/>
+    <path class="soft" d="M-10 176h138c61 0 99-17 121-56C279 67 326 38 430 44"/>
+    <path d="M-10 194h140c72 0 119-18 145-58 27-42 68-69 155-65"/>
+    <path class="soft" d="M-10 207h141c73 0 127-12 163-59 27-35 61-51 136-48"/>
+    <path class="accent" stroke-width="2.6" d="m110 153 14 54m3-31 16-1m-13 18 17-1"/>
+    <path class="accent" stroke-width="2.4" d="M211 182c26-9 48-25 64-46 9-12 22-25 34-33m-12 2 12-2-3 11"/>
+</svg>

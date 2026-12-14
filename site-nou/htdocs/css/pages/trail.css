@@ -1,0 +1,52 @@
+/* trail-si-ultra.html — Trail și ultra
+   Mobile-first. Breakpoints: 40em / 48em / 64em / 80em. Zero max-width media queries.
+   Uses shared components from css/components/conversion.css + content.css + base.css utilities.
+   Page-specific: hero--trail, goal-list, trail-demands layout (photos + demands). */
+
+/* ---------- Hero ---------- */
+
+/* ---------- 2. Obiectivul tău — "De unde pornești" ---------- */
+.trail-goals__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--card-gap); list-style: none; margin: var(--stack-block) 0 0; padding: 0; }
+.trail-goals__item { display: flex; align-items: flex-start; gap: var(--space-4); padding-top: var(--space-5); border-top: 2px solid var(--accent); }
+.trail-goals__item p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-on-light); }
+
+/* ---------- 3. Ce cere cu adevărat alergarea montană ----------
+   Head + lead, then the two photos (shared .photo-pair) beside the five demands
+   (shared .benefits). The decorative elevation zig-zag is gone — it filled a screen
+   and said nothing. */
+.trail-demands__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack-block); align-items: start; margin-top: var(--stack-block); }
+.trail-demands__photos { max-width: 420px; gap: var(--space-6); }
+
+/* ---------- 4. Cum funcționează pregătirea ---------- */
+.trail-steps .cta-row { align-items: center; }
+.trail-plan-pointer p { max-width: var(--measure-text); }
+.trail-plan-pointer .btn,
+.trail-plan-pointer .link-arrow { margin-top: var(--space-3); }
+
+/* ---------- 5. O poveste reală ---------- */
+.trail-story { max-width: 760px; margin-inline: auto; position: relative; }
+.trail-story blockquote { margin: 0; }
+.trail-story blockquote p { margin: 0; }
+.trail-story blockquote p + p { margin-top: var(--space-4); }
+.trail-story__photo { max-width: 360px; margin: 0 auto var(--stack-block); }
+.trail-story__photo img { width: 100%; height: auto; display: block; border-radius: var(--radius-card); }
+
+/* ---------- Responsive (mobile-first: base = mobile; 40em / 48em / 64em enhance) ---------- */
+@media (min-width: 40em) {
+  .trail-goals__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trail-demands__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); max-width: none; }
+}
+
+@media (min-width: 48em) {
+  .trail-story__photo { float: right; margin: 0 0 var(--space-5) var(--space-7); width: 42%; max-width: 320px; }
+}
+
+@media (min-width: 64em) {
+  .trail-goals__list { gap: var(--space-8); }
+  /* Photos stacked on the left, the five demands as one column on the right:
+     no orphan fifth card, and the two columns end at roughly the same height. */
+  .trail-demands__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  .trail-demands__photos { grid-template-columns: minmax(0, 1fr); max-width: 400px; }
+  .trail-demands__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .trail-demands__list .benefit p { max-width: 52ch; }
+}

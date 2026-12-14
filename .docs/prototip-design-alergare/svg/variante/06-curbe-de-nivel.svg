@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Curbe de nivel</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M4.0 80.0 L20.7 24.0 L43.7 61.1 L58.0 29.8 L76.6 52.4 L101.2 27.3 L118.3 52.2 L135.0 34.9 L156.0 80.0" /><path d="M4.0 80.0 L20.7 38.0 L43.7 65.8 L58.0 42.4 L76.6 59.3 L101.2 40.5 L118.3 59.1 L135.0 46.2 L156.0 80.0" opacity="0.55"/><path d="M4.0 80.0 L20.7 52.0 L43.7 70.5 L58.0 54.9 L76.6 66.2 L101.2 53.6 L118.3 66.1 L135.0 57.4 L156.0 80.0" opacity="0.30"/><path d="M4.0 80.0 L20.7 66.0 L43.7 75.3 L58.0 67.5 L76.6 73.1 L101.2 66.8 L118.3 73.0 L135.0 68.7 L156.0 80.0" opacity="0.05"/>
+</svg>

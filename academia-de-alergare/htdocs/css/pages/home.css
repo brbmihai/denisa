@@ -1,0 +1,162 @@
+/* ==========================================================================
+   HOME — Academia de alergare (v3). Mobile-first, tokens only.
+   Breakpoints (min-width only): 40em / 48em / 64em / 80em. No max-width queries.
+   Shared components come from base.css, conversion.css, content.css.
+   Homepage-only components (documented below):
+     .home-hero      split hero (copy + framed photo) + .home-hero__trust line
+     .home-pains     3 pain points with icon (problem block)
+     .coach-grid > .coach-card   REPEATABLE coach card; add more <article class="coach-card"> for a team
+     .plan-sheet     notebook-style SAMPLE weekly plan card (rows Luni–Duminică)
+     .price-band     single "de la X lei / lună" anchor band + guarantee line
+     .fit            two-column "pentru cine este / nu este"
+   ========================================================================== */
+
+/* ---- 1. Hero ---- */
+.home-hero { position: relative; overflow: hidden; }
+.home-hero__inner { display: grid; gap: var(--stack-block); align-items: center;
+  padding-top: calc(var(--header-h) + var(--stack-block)); padding-bottom: var(--section-y-sm); }
+.home-hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
+.home-hero__copy h1 { margin: var(--space-3) 0 var(--stack-heading); font-size: var(--fs-h1); max-width: 15ch; }
+.home-hero__copy .lead { max-width: var(--measure-lead); color: var(--text-on-dark-muted); margin: 0; }
+.home-hero__copy .cta-row { width: 100%; }
+.home-hero__copy .cta-row .btn { width: 100%; }
+.home-hero__copy .cta-row { gap: var(--space-3) var(--space-4); }
+.home-hero__trust { display: flex; gap: var(--space-2); align-items: flex-start; margin: var(--space-5) 0 0;
+  font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-on-dark-muted); }
+.home-hero__trust .icon { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+.home-hero__media { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft); }
+.home-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.home-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,13,11,.35), transparent 45%); }
+
+/* ---- 2. Numbers ---- */
+.home-numbers .section-label { margin-bottom: var(--stack-heading); }
+
+.home-numbers__note { margin: var(--stack-heading) 0 0; }
+
+/* ---- 3. Problem ---- */
+.home-problem__grid { display: grid; gap: var(--stack-block); }
+.home-problem .section__head { margin-bottom: 0; }
+.home-pains { display: grid; gap: var(--card-gap); }
+.home-pains__item { display: flex; gap: var(--space-4); align-items: flex-start; padding-block: var(--space-4);
+  border-top: 1px solid var(--border-light); font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-body); }
+.home-pains__item strong { display: block; margin-bottom: var(--space-1); font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--text-on-light); }
+.home-pains__icon { flex: none; width: 30px; }
+.home-pains__icon .icon { width: 30px; height: 30px; stroke-width: 1.2; color: var(--accent-on-light); }
+.home-problem__hand { margin: 0; font-size: var(--fs-hand-sm); }
+
+/* ---- 5. Coach (repeatable card) ---- */
+.coach-grid { display: grid; gap: var(--card-gap); grid-template-columns: minmax(0, 1fr); }
+.coach-card { display: grid; gap: var(--stack-block); align-items: center; }
+.coach-card__photo { margin: 0; aspect-ratio: 1; max-width: 240px; width: 100%; overflow: hidden; border-radius: var(--radius-card); background: var(--panel-dark); }
+.coach-card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.coach-card__body { display: grid; gap: var(--stack-text); justify-items: start; }
+.coach-card__body > * { margin: 0; }
+.coach-card__role { font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--accent); }
+.coach-card__name { font-size: var(--fs-h2-sm); }
+.coach-card__quote { font-family: var(--font-display); font-size: var(--fs-lead); line-height: var(--lh-snug); color: var(--text-on-dark); }
+.coach-card__creds { display: grid; gap: var(--space-3); width: 100%; padding: var(--space-4) 0; border-block: 1px solid var(--border-dark); }
+.coach-card__creds li { display: flex; gap: var(--space-3); align-items: center; font-size: var(--fs-small); color: var(--text-on-dark-muted); }
+.coach-card__creds .icon { flex: none; width: 22px; height: 22px; color: var(--accent); }
+
+/* ---- 6. Steps CTA ---- */
+.home-cta-row { margin-top: var(--stack-block); }
+
+/* ---- 7. Offer + sample plan ---- */
+.home-offer__grid { display: grid; gap: var(--stack-block); align-items: start; }
+.plan-sheet { position: relative; padding: calc(var(--card-pad) + var(--space-3)) var(--card-pad) var(--card-pad);
+  background: var(--notebook); color: var(--text-on-light); border-radius: var(--radius-card); box-shadow: var(--shadow-paper);
+  transform: rotate(var(--rot, 0deg)); }
+.plan-sheet__coil { position: absolute; top: -8px; left: var(--card-pad); right: var(--card-pad); height: 16px;
+  background: repeating-linear-gradient(90deg, var(--coil) 0 8px, transparent 8px 22px); border-radius: 8px; opacity: .85; }
+.plan-sheet__badge { display: inline-block; margin: 0 0 var(--space-3); padding: 2px var(--space-3); border: 1px dashed var(--accent-on-light);
+  border-radius: var(--radius-tag); font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--accent-on-light); }
+.plan-sheet__title { font-size: var(--fs-h3); margin: 0 0 var(--space-1); }
+.plan-sheet__meta { margin: 0 0 var(--space-4); font-size: var(--fs-small); color: var(--ink-muted); }
+.plan-sheet__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.plan-sheet__row { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr) auto; gap: var(--space-3); align-items: baseline;
+  padding: var(--space-3) 0; border-bottom: 1px solid var(--notebook-line); font-size: var(--fs-small); line-height: var(--lh-small); }
+.plan-sheet__day { font-weight: var(--fw-semibold); color: var(--text-on-light); }
+.plan-sheet__dur { font-variant-numeric: tabular-nums; color: var(--ink-muted); white-space: nowrap; }
+.plan-sheet__row.is-rest .plan-sheet__what { color: var(--ink-muted); }
+.plan-sheet__note { margin: var(--space-4) 0 0; font-size: var(--fs-xs); line-height: var(--lh-small); color: var(--ink-muted); }
+
+/* ---- 8. Stories ---- */
+.story-card .home-story__ba { margin: 0; padding-block: var(--space-3); border-block: 1px solid var(--border-light); font-size: var(--fs-small); color: var(--text-body); }
+.home-testimonial { margin: var(--stack-block) 0 0; }
+
+/* ---- 9. Community ---- */
+.home-community__top { display: grid; gap: var(--stack-block); }
+.home-community__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.home-community__photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-card); box-shadow: var(--shadow-paper); }
+.home-community__photos img:nth-child(2) { margin-top: var(--space-5); }
+.home-community__sub { margin: var(--stack-block) 0 var(--stack-heading); font-size: var(--fs-h3); }
+
+/* ---- 10. Price band ---- */
+.home-price__grid { display: grid; gap: var(--stack-block); align-items: center; }
+.home-price .section__head { margin-bottom: 0; }
+.price-band { display: grid; justify-items: start; gap: var(--space-3); padding: var(--card-pad-lg); background: var(--paper-card);
+  color: var(--text-on-light); border-radius: var(--radius-card); box-shadow: var(--shadow-paper); }
+.price-band > * { margin: 0; }
+.price-band__from { font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--accent-on-light); }
+.price-band__amount { font-family: var(--font-display); font-size: var(--fs-display-num); line-height: 1; color: var(--text-on-light); }
+.price-band__unit { font-family: var(--font-body); font-size: var(--fs-body); color: var(--text-muted); }
+.price-band__list { display: grid; gap: var(--space-2); margin: var(--space-2) 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-body); }
+.price-band__list li { display: flex; gap: var(--space-2); align-items: center; }
+.price-band__list .icon { flex: none; width: 18px; height: 18px; color: var(--accent-on-light); }
+.price-band__guarantee { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3); width: 100%; border: 1px dashed var(--accent-on-light);
+  border-radius: var(--radius-card); font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-body); }
+.price-band__guarantee .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--accent-on-light); }
+.price-band .btn { width: 100%; margin-top: var(--space-2); white-space: normal; }
+.price-band { min-width: 0; }
+.price-band__more a { color: var(--accent-on-light); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- 10b. For whom ---- */
+.fit { display: grid; gap: var(--card-gap); }
+.fit__col { padding: var(--card-pad); border-radius: var(--radius-card); border: 1px solid var(--border-light); background: var(--paper-card); }
+.fit__col h3 { margin: 0 0 var(--stack-heading); font-size: var(--fs-h3); }
+.fit__col ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-body); }
+.fit__col li { position: relative; padding-left: var(--space-5); }
+.fit__col li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 2px; background: var(--accent-on-light); }
+.fit__col--no li::before { background: var(--text-muted); }
+.fit__col--yes { border-color: var(--accent-on-light); }
+
+/* ---- 11. FAQ ---- */
+.home-faq__grid { display: grid; gap: var(--stack-block); }
+.home-faq .section__head { margin-bottom: 0; }
+
+/* ---- 12. Final CTA ---- */
+.home-avail { display: flex; gap: var(--space-2); align-items: center; margin: var(--space-4) 0 0; color: var(--text-on-dark-muted); }
+.home-avail .icon { width: 18px; height: 18px; color: var(--accent); }
+
+@media (min-width: 40em) {
+  .coach-card__creds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-pains { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-pains__item { flex-direction: column; }
+  .story-grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-grid--home .story-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 48em) {
+  .coach-card__photo { max-width: 360px; }
+  .home-numbers .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-hero__copy .cta-row { flex-wrap: nowrap; }
+  .home-hero__copy .cta-row .btn { width: auto; white-space: nowrap; }
+  .coach-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  .home-community__top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .home-community__top .section__head { margin-bottom: 0; }
+  .plan-sheet { --rot: 1deg; }
+}
+
+@media (min-width: 64em) {
+  .home-hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); padding-bottom: var(--section-y); }
+  .home-hero__media { aspect-ratio: 1 / 1; }
+  .home-problem__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .home-problem__hand { grid-column: 1 / -1; }
+  .home-offer__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); }
+  .home-price__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); }
+  .home-faq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-8); align-items: start; }
+  .story-grid--home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story-grid--home .story-card:last-child { grid-column: auto; }
+}

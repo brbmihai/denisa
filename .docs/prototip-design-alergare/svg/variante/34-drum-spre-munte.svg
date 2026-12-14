@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Drum spre munte</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M4.0 44.0 L20.6 20.8 L38.8 33.7 L58.4 21.5 L84.1 30.5 L103.4 14.0 L118.5 32.2 L137.8 18.9 L156.0 44.0" /><path d="M30 96 L74 44 M130 96 L86 44" /><path d="M80 90v-8M80 74v-6M80 60v-4M80 51v-2" class="accent" />
+</svg>

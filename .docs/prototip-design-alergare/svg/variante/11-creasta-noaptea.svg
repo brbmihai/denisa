@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Creastă noaptea</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M4.0 80.0 L18.4 32.5 L41.0 61.0 L57.6 32.5 L77.5 62.0 L95.7 46.7 L119.5 54.2 L137.3 30.0 L156.0 80.0" /><path d="M4 80h152" /><path d="M20 14h.01" stroke-width="2.5"/><path d="M46 22h.01" stroke-width="2.5"/><path d="M80 10h.01" stroke-width="2.5"/><path d="M118 18h.01" stroke-width="2.5"/><path d="M142 12h.01" stroke-width="2.5"/><path d="M128 20a9 9 0 1 0 9 11 7 7 0 0 1-9-11z" class="accent" />
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <title>Două vârfuri</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; --wash: #66755f; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; --wash: #9aa690; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+      .soft { opacity: .38; }
+      .faint { opacity: .19; }
+      .wash { fill: var(--wash); fill-opacity: .11; stroke: none; }
+    </style>
+    <path class="wash" d="M5 51 24 20l10 15 8-11 17 27Z"/>
+    <path d="M5 51 24 20l10 15 8-11 17 27H5Z"/>
+    <path class="soft" d="m18 30 6 3 3-4 3 2m8-1 4 3 3-4m-10 8 8 14"/>
+    <path class="accent" d="m16 50 8-8 5 2 5-7"/>
+</svg>

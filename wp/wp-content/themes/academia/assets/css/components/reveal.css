@@ -1,0 +1,35 @@
+/* ==========================================================================
+   REVEAL - secțiunile se așază pe pagină ca niște foi puse una peste alta.
+   Un singur gest: ridicare scurtă + estompare, pe curba sistemului, la --t-slow.
+   Distanța variază pe material; curba, niciodată.
+
+   Starea ascunsă trăiește în spatele clasei .reveal-on, pusă de js/reveal.js
+   înainte de prima randare. Fără JS (sau dacă scriptul cade), pagina se vede
+   întreagă: conținutul nu depinde de animație. Hero-urile nu intră în sistem -
+   sunt deasupra pliului, iar fotografia lor e elementul LCP.
+
+   De ce @keyframes și nu transition: multe unități (.path-card, .price-card)
+   au deja un `transition` propriu pentru hover. O declarație de transition aici
+   l-ar înlocui. Animația rulează pe lângă el.
+
+   Se animează `opacity` și `translate`. `translate` e proprietatea independentă,
+   nu `transform`: polaroidurile, notele de mână și foaia de plan își păstrează
+   rotația proprie, iar ridicarea se compune peste ea.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-rise {
+    from { opacity: 0; translate: 0 var(--reveal-y, 16px); }
+    to   { opacity: 1; translate: none; }
+  }
+
+  .reveal-on [data-reveal] { opacity: 0; }
+  .reveal-on [data-reveal].is-in { animation: reveal-rise var(--t-slow) both; }
+
+  /* O foaie e mai grea decât un rând de text. */
+  .reveal-on [data-reveal="media"] { --reveal-y: 22px; }
+
+  /* Notele scrise de mână se așază ultimele, ca o adnotare pusă după citire. */
+  .reveal-on [data-reveal="hand"] { --reveal-y: 10px; }
+  .reveal-on [data-reveal="hand"].is-in { animation-delay: .14s; }
+}

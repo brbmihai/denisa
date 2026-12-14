@@ -1,0 +1,402 @@
+/* ==========================================================================
+   CONVERSION COMPONENTS — forms, path selector, process steps, offer, pricing,
+   newsletter, FAQ, cookie banner, language switch, sticky CTA, CTA band.
+   Requires tokens.css + base.css. Optional JS: js/conversion.js (all components
+   are usable without it, except validation / cookie logic).
+   Context-aware: components read --form-* / --cv-* custom properties. Defaults are
+   "paper"; they flip automatically inside .bg-dark / .bg-coal / .bg-forest or
+   with .on-dark (use .on-paper to force paper inside a dark section).
+
+   Contents
+     0 Tokens (moved)           6 Initial-discussion + partner form layout
+     1 Form kit               7 Path selector     8 Process steps
+     2 Choices (check/radio)  9 Offer card        10 Pricing
+     3 Radio cards            11 Newsletter       12 FAQ
+     4 Buttons: loading       13 Cookie banner    14 Language switch
+     5 Form status + success  15 Sticky CTA       16 CTA band
+   ========================================================================== */
+
+/* ---------- 0. TOKENS ---------- */
+/* Tokens (--form-*, --cv-*, --z-cookie, --z-sticky-cta) and their dark/paper context
+   overrides live in css/tokens.css sections 12-13. */
+
+/* ---------- 1. FORM KIT ----------
+   <div class="field">
+     <label class="field__label" for="x">Nume <span class="req" aria-hidden="true">*</span></label>
+     <input class="input" id="x" name="x" required aria-describedby="x-help">
+     <p class="field__help" id="x-help">…</p>
+     <p class="field__error" id="x-err" hidden></p>          (JS fills + unhides)
+   </div>
+   Controls: .input  .textarea  .select > select.input + icon.   States: [aria-invalid="true"] / .is-valid / :disabled */
+.form { display: grid; gap: var(--space-6); color: var(--form-text); text-align: left; }
+.form__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-5); }
+.form__full { grid-column: 1 / -1; }
+.form__note { font-size: var(--fs-xs); color: var(--form-help); }
+.form fieldset, fieldset.field, .field-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.field__label, .field__legend { display: block; padding: 0; font-family: var(--font-body); font-size: var(--fs-label-lg); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label-tight); text-transform: uppercase; line-height: 1.4; color: var(--form-label); }
+.field__legend { margin-bottom: var(--space-2); float: none; width: 100%; }
+.req { color: var(--form-req); margin-left: 2px; font-weight: var(--fw-semibold); }
+.opt { line-height: 1; font-weight: var(--fw-regular); letter-spacing: .04em; text-transform: none; color: var(--form-help); margin-left: 6px; font-size: var(--fs-xs); }
+.input {
+  display: block; width: 100%; min-height: max(var(--form-h), var(--tap)); padding: 14px 16px;
+  font-family: var(--font-body); font-size: 16px; line-height: 1.4; color: var(--form-text);
+  background: var(--form-bg); border: 1px solid var(--form-border); border-radius: var(--form-radius);
+  box-shadow: 0 0 0 0 transparent; outline: 2px solid transparent; outline-offset: 2px;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+  appearance: none; -webkit-appearance: none;
+}
+.input::placeholder { color: var(--form-placeholder); opacity: 1; }
+.input:hover { border-color: var(--form-border-hover); }
+.input:focus { border-color: var(--form-focus); box-shadow: 0 0 0 3px var(--form-ring); }
+.input:focus-visible { outline-color: var(--form-focus); }
+.textarea { min-height: 140px; resize: vertical; line-height: 1.55; }
+.select { position: relative; display: block; }
+.select .input { padding-right: 48px; cursor: pointer; text-overflow: ellipsis; }
+.select .input option { color: var(--coal); background: var(--stone); }
+.select .icon { position: absolute; right: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; pointer-events: none; color: var(--form-text); }
+.field__help, .field__error, .field__success { font-size: var(--fs-xs); line-height: var(--lh-small); margin: 0; }
+.field__help { color: var(--form-help); }
+.field__error, .field__success { display: flex; gap: 8px; align-items: flex-start; font-weight: var(--fw-medium); }
+.field__error { color: var(--form-error); }
+.field__success { color: var(--form-success); }
+.field__error[hidden], .field__success[hidden] { display: none; }
+.field__error::before, .field__success::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor;
+  -webkit-mask: var(--field-icon) center / contain no-repeat; mask: var(--field-icon) center / contain no-repeat; }
+.field__error { --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cpath d='M8 4.5v4M8 11v.01'/%3E%3C/svg%3E"); }
+.field__success { --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cpath d='m5 8.2 2 2L11 6'/%3E%3C/svg%3E"); }
+.input[aria-invalid="true"], .field.is-invalid .input { border-color: var(--form-error); background-color: var(--form-error-bg); }
+.input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--form-error-bg); }
+.field.is-valid .input:not(:focus) { border-color: var(--form-success); }
+.input:disabled, .input[readonly] { background: var(--form-bg-disabled); border-style: dashed; cursor: not-allowed; opacity: .7; }
+.field.is-disabled .field__label { opacity: .6; }
+fieldset[aria-invalid="true"] .field__legend { color: var(--form-error); }
+
+/* ---------- 2. CHOICES (checkbox / radio / consent / switch) ----------
+   <label class="choice"><input type="checkbox" name="…"> <span>Text</span></label>   radio: type="radio"
+   .choice--consent: GDPR (larger text block + link)    .choice-group: inline wrap of radios */
+.choice { position: relative; display: flex; align-items: flex-start; gap: 14px; min-height: var(--tap); cursor: pointer; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--form-text); }
+.choice input { flex: none; appearance: none; -webkit-appearance: none; width: var(--form-check-size); height: var(--form-check-size); margin: 0; margin-top: 1px;
+  display: grid; place-content: center; background: var(--form-bg); border: 1px solid var(--form-border); border-radius: 3px; cursor: pointer;
+  outline: 2px solid transparent; outline-offset: 3px; transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast); }
+.choice input[type="radio"] { border-radius: 50%; }
+.choice input:hover { border-color: var(--form-border-hover); }
+.choice input:focus-visible { outline-color: var(--form-focus); box-shadow: 0 0 0 3px var(--form-ring); }
+.choice input::after { content: ""; width: 6px; height: 11px; margin-top: -2px; border: solid var(--white); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform var(--t-fast); }
+.choice input[type="radio"]::after { width: 10px; height: 10px; margin: 0; border: 0; border-radius: 50%; background: var(--white); transform: scale(0); }
+.choice input:checked { background: var(--accent); border-color: var(--accent); }
+.choice input:checked::after { transform: rotate(45deg) scale(1); }
+.choice input[type="radio"]:checked::after { transform: scale(1); }
+.choice input[aria-invalid="true"] { border-color: var(--form-error); box-shadow: 0 0 0 3px var(--form-error-bg); }
+.choice input:disabled { opacity: .5; cursor: not-allowed; border-style: dashed; }
+.choice:has(input:disabled) { cursor: not-allowed; color: var(--form-help); }
+.choice a, .form a.inline-link { color: var(--cv-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.choice a:hover { text-decoration-thickness: 2px; }
+.choice--consent { padding: var(--space-4) var(--space-4); border: 1px solid var(--cv-border); border-radius: var(--radius-card); background: var(--form-bg); font-size: var(--fs-xs); }
+.choice--consent input { margin-top: 0; }
+.choice-group { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+.field--consent[aria-invalid], .field--consent.is-invalid .choice--consent { border-color: var(--form-error); }
+.field.is-invalid .choice--consent { border-color: var(--form-error); background: var(--form-error-bg); }
+
+/* switch (cookie settings): <label class="switch"><input type="checkbox" role="switch"><span class="switch__track"></span> label</label> */
+.switch { display: flex; align-items: center; gap: 14px; cursor: pointer; font-size: var(--fs-small); color: var(--cv-text); }
+.switch input { position: absolute; opacity: 0; width: 44px; height: 24px; margin: 0; cursor: pointer; }
+.switch__track { position: relative; flex: none; width: 44px; height: 24px; border-radius: 12px; border: 1px solid var(--form-border); background: var(--form-bg); transition: background var(--t-fast), border-color var(--t-fast); }
+.switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--cv-muted); transition: transform var(--t-fast), background var(--t-fast); }
+.switch input:checked + .switch__track { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + .switch__track::after { transform: translateX(20px); background: var(--white); }
+.switch input:focus-visible + .switch__track { outline: 2px solid var(--form-focus); outline-offset: 3px; }
+.switch input:disabled + .switch__track { opacity: .55; }
+.switch input:disabled { cursor: not-allowed; }
+
+/* ---------- 3. RADIO CARDS ----------
+   <fieldset class="field"><legend class="field__legend">…</legend>
+     <div class="radio-cards">
+       <label class="radio-card"><input type="radio" name="drum" value="incepator">
+         <span class="radio-card__body"><span class="radio-card__title">…</span><span class="radio-card__desc">…</span></span></label> … */
+.radio-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.radio-card { position: relative; display: block; cursor: pointer; }
+.radio-card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.radio-card__body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); align-items: start; height: 100%; padding: var(--card-pad);
+  background: var(--form-bg); border: 1px solid var(--form-border); border-radius: var(--radius-card); color: var(--form-text);
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast); }
+.radio-card__title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-medium); line-height: 1.15; color: var(--form-text); padding-right: 28px; }
+.radio-card__desc { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--form-help); }
+.radio-card__body::after { content: ""; position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--form-border);
+  background: transparent center / 12px no-repeat; transition: background-color var(--t-fast), border-color var(--t-fast); }
+.radio-card:hover .radio-card__body { border-color: var(--form-border-hover); transform: translateY(-2px); }
+.radio-card input:checked + .radio-card__body { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.radio-card input:checked + .radio-card__body::after { border-color: var(--accent); background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.3 2.4 2.4 4.6-5'/%3E%3C/svg%3E"); }
+.radio-card input:focus-visible + .radio-card__body { outline: 2px solid var(--form-focus); outline-offset: 3px; }
+.radio-card input:disabled + .radio-card__body { opacity: .5; border-style: dashed; }
+.radio-card input:disabled { cursor: not-allowed; }
+
+fieldset[aria-invalid="true"] .radio-card__body { border-color: var(--form-error); }
+
+/* ---------- 4. BUTTON LOADING STATE ---------- (use with base .btn)  <button class="btn btn--primary" type="submit">Trimite</button> */
+.btn { cursor: pointer; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn.is-loading { position: relative; cursor: progress; opacity: 1; pointer-events: none; }
+.btn.is-loading .btn__label { opacity: .75; }
+.btn.is-loading::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: cv-spin .7s linear infinite; }
+.btn--block { width: 100%; }
+.btn__label { line-height: 1.3; }
+.btn--primary .icon, .btn--primary.btn--arrow .icon { color: var(--white); }
+@keyframes cv-spin { to { transform: rotate(360deg); } }
+.btn--secondary.on-dark, .on-dark .btn--secondary, .bg-dark .btn--secondary, .bg-coal .btn--secondary, .bg-forest .btn--secondary { border-color: var(--border-dark-strong); color: var(--text-on-dark); }
+.btn--secondary.on-dark:hover, .on-dark .btn--secondary:hover, .bg-dark .btn--secondary:hover, .bg-coal .btn--secondary:hover, .bg-forest .btn--secondary:hover { background: rgba(233, 226, 213, .1); }
+
+/* ---------- 5. FORM STATUS + SUCCESS ----------
+   <div class="form-wrap"> <form class="form" novalidate data-form>…<p class="form__status" role="status" aria-live="polite"></p></form>
+   <div class="form-success" data-success hidden tabindex="-1">…</div></div> */
+.form__status { font-size: var(--fs-small); line-height: var(--lh-small); font-weight: var(--fw-medium); min-height: 1.4em; margin: 0; }
+.form__status.is-error { color: var(--form-error); padding: 12px 16px; background: var(--form-error-bg); border-left: 3px solid var(--form-error); border-radius: var(--radius-btn); }
+.form__actions { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4); }
+.form__actions .btn { width: 100%; }
+.form-success { display: grid; justify-items: start; gap: var(--space-3); padding: var(--card-pad); background: var(--cv-surface); color: var(--cv-muted);
+  border: 1px solid var(--cv-border); border-left: 4px solid var(--form-success); border-radius: var(--radius-card); box-shadow: var(--cv-shadow); outline: none; }
+.form-success[hidden] { display: none; }
+.form-success h3 { color: var(--cv-text); font-size: var(--fs-h2-sm); margin: 0; }
+.form-success p { margin: 0; max-width: 52ch; }
+.form-success .btn { margin-top: var(--space-3); }
+.form-success--compact { padding: var(--space-4) var(--space-5); grid-template-columns: auto 1fr; align-items: center; gap: var(--space-4); }
+.form-success--compact h3 { font-size: var(--fs-h4); }
+
+/* ---------- 6. FORM LAYOUTS (initial discussion / partner) ----------
+   <form class="form form--card" data-form="discussion" novalidate> …  .form--card adds a paper sheet (with .tape) */
+.form--card { margin-inline: calc(var(--gutter) * -.5); padding: var(--space-6) calc(var(--gutter) * .5); background: var(--cv-surface); border: 1px solid var(--cv-border); border-radius: var(--radius-card); box-shadow: var(--cv-shadow); position: relative; }
+.form__title { font-size: var(--fs-h2-sm); color: var(--heading-color, var(--cv-text)); margin: 0 0 var(--stack-heading); }
+.form--card .form__title { color: var(--cv-text); }
+.form__intro { margin: 0; color: var(--cv-muted); max-width: 58ch; }
+.form__section { display: grid; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px dashed var(--cv-border); }
+.form__section-title { font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--cv-accent-text); margin: 0; }
+.form .tape { top: -12px; right: 8%; }
+
+/* ---------- 7. AUDIENCE PATH SELECTOR ----------
+   <div class="paths"><article class="path-card"><svg class="icon">…</svg><h3>…</h3><p>…</p>
+     <a class="path-card__cta" href="…">Vezi drumul <svg class="icon link-arrow__icon">…</svg></a></article>×3</div>
+   <p class="paths__more"><a href="…">Companii și parteneri →</a></p> */
+.paths { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--card-gap); }
+.path-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: calc(var(--card-pad) + 8px) var(--card-pad) var(--card-pad); background: var(--cv-surface);
+  border: 1px solid var(--cv-border); border-radius: var(--radius-card); box-shadow: var(--cv-shadow); color: var(--cv-muted);
+  transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base); }
+.path-card::before { content: ""; position: absolute; left: var(--card-pad); top: 0; width: 56px; height: 3px; background: var(--accent); }
+.path-card:hover, .path-card:focus-within { transform: translateY(-6px); border-color: var(--accent); }
+.path-card h3 { color: var(--cv-text); font-size: var(--fs-h3); margin: 0; }
+.path-card p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); flex: 1; }
+.path-card__cta { display: inline-flex; align-items: center; gap: 16px; min-height: var(--tap); margin-top: var(--space-3); font-size: var(--fs-label-lg); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--cv-accent-text); }
+.path-card__cta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }  /* whole card is the link */
+.path-card__cta:focus-visible { outline: none; }
+.path-card:has(.path-card__cta:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+.path-card__cta .icon { width: 28px; height: 10px; stroke: currentColor; stroke-width: 1.25; transition: transform var(--t-fast); }
+.path-card:hover .path-card__cta .icon { transform: translateX(5px); }
+.paths__more { margin-top: var(--stack-cta); text-align: center; font-size: var(--fs-small); color: var(--cv-muted); }
+.paths__more a { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); padding: 10px 4px; font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase; font-size: var(--fs-label-lg);
+  color: var(--cv-accent-text); border-bottom: 1px solid currentColor; }
+.paths__more a:hover { color: var(--accent); }
+
+/* ---------- 8. PROCESS STEPS (4) ----------
+   <ol class="steps"><li class="step"><span class="step__num" aria-hidden="true">1</span><h3 class="step__title">…</h3><p class="step__text">…</p></li>…</ol>
+   Mobile: vertical with dotted trail; from 64em horizontal. */
+.steps { --gap: var(--space-7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.step { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding-left: 80px; min-height: 56px; color: var(--cv-muted); }
+.step__num { z-index: 1; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--accent);
+  font-family: var(--font-display); font-size: 30px; font-weight: var(--fw-medium); font-variant-numeric: lining-nums; line-height: 1; color: var(--cv-text); background: var(--torn-bg, transparent); }
+.step:not(:last-child)::before { content: ""; position: absolute; top: 68px; left: 27px; bottom: calc(-1 * var(--gap) + 12px); border-left: 2px dotted var(--cv-line); }
+.step:not(:last-child)::after { content: ""; position: absolute; left: 22px; bottom: calc(-1 * var(--gap) + 8px); width: 10px; height: 10px; border: solid var(--cv-line); border-width: 2px 2px 0 0; transform: rotate(135deg); }
+.step__title { font-size: var(--fs-h4); color: var(--cv-text); margin: var(--space-3) 0 0; line-height: 1.2; }
+.step__text { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); max-width: var(--measure-text); }
+.step__num--current { background: var(--accent); color: var(--white); }
+
+/* ---------- 9. OFFER / "CE PRIMEȘTI" CARD ----------
+   <div class="offer"><span class="tape" aria-hidden="true"></span><p class="section-label">…</p><h3 class="offer__title">Ce primești</h3>
+     <ul class="offer__list"><li class="offer__item"><span>Text</span></li>…</ul> [CTA]</div> */
+.offer { position: relative; max-width: 560px; padding: var(--card-pad-lg); background: var(--cv-surface); border: 1px solid var(--cv-border); border-radius: var(--radius-card); box-shadow: var(--cv-shadow); color: var(--cv-muted); }
+.offer .tape { right: 12%; }
+.offer__title { font-size: var(--fs-h2-sm); color: var(--cv-text); margin: var(--space-2) 0 var(--space-6); }
+.offer__list { display: grid; gap: 0; list-style: none; margin: 0 0 var(--stack-cta); padding: 0; }
+.offer__item { display: flex; align-items: flex-start; gap: var(--space-4); padding: 16px 0; border-bottom: 1px dashed var(--cv-border); font-size: var(--fs-body); line-height: var(--lh-snug); color: var(--cv-text); }
+.offer__item:last-child { border-bottom: 0; }
+.offer__item small { display: block; margin-top: 4px; font-size: var(--fs-xs); color: var(--cv-muted); }
+.offer__hand { position: absolute; right: var(--space-5); bottom: calc(var(--space-5) * -1); --rot: -4deg; transform: rotate(var(--rot)); }
+
+/* ---------- 10. PRICING (3 tiers, placeholder prices) ----------
+   <div class="pricing"><article class="price-card [price-card--featured]"><span class="price-card__badge">Cel mai ales</span>
+     <h3 class="price-card__name">…</h3><p class="price-card__for">…</p>
+     <p class="price-card__price"><span class="price-card__amount">[preț]</span> <span class="price-card__unit">lei / lună</span></p>
+     <p class="price-card__note">…</p><ul class="price-card__list"><li>…</li></ul><a class="btn btn--primary">…</a>
+     <p class="price-card__pref">…</p></article>×3</div>
+   <p class="pricing__guarantee">[garanție — de confirmat]</p> */
+.pricing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); max-width: 480px; margin-inline: auto; align-items: stretch; }
+.price-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: calc(var(--card-pad) + 8px) var(--card-pad) var(--card-pad); background: var(--cv-surface);
+  border: 1px solid var(--cv-border); border-radius: var(--radius-card); box-shadow: var(--cv-shadow); color: var(--cv-muted); }
+.price-card--featured { --cv-surface: var(--coal); --cv-border: var(--accent); --cv-text: var(--text-on-dark); --cv-muted: var(--text-on-dark-muted); --cv-accent-text: var(--accent-hover);
+  --cv-shadow: 0 18px 36px rgba(0, 0, 0, .35); background: var(--tex-dark-grain), var(--coal); background-size: 260px 260px, auto; border-width: 2px; order: -1; padding-block: calc(var(--card-pad) + var(--space-6)) calc(var(--card-pad) + var(--space-3)); }
+.price-card__badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); padding: 7px 16px; background: var(--accent); color: var(--white); border-radius: var(--radius-tag);
+  font-size: var(--fs-tag); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; white-space: nowrap; }
+.price-card__name { font-size: var(--fs-h3); color: var(--cv-text); margin: 0; }
+.price-card__for { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); }
+.price-card__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: var(--space-3) 0 0; padding-top: var(--space-4); border-top: 1px dashed var(--cv-border); color: var(--cv-text); }
+.price-card__amount { font-family: var(--font-display); font-size: clamp(44px, 12vw, 54px); font-weight: var(--fw-medium); line-height: 1; }
+.price-card__unit { font-size: var(--fs-small); font-weight: var(--fw-medium); letter-spacing: .04em; color: var(--cv-muted); }
+.price-card__note { margin: 0; font-size: var(--fs-xs); color: var(--cv-muted); }
+.price-card__list { display: grid; gap: var(--space-3); list-style: none; margin: var(--space-4) 0 var(--space-6); padding: 0; flex: 1; align-content: start; }
+.price-card__list li { position: relative; padding-left: 32px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--cv-text); }
+.price-card__list li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m7.5 12.3 3 3 6-6.3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m7.5 12.3 3 3 6-6.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.price-card .btn { width: 100%; }
+.price-card__pref { margin: var(--space-3) 0 0; text-align: center; font-size: var(--fs-xs); line-height: var(--lh-small); color: var(--cv-muted); }
+.price-card:not(.price-card--featured) .btn--primary { background: transparent; border-color: var(--cv-text); color: var(--cv-text); }
+.price-card:not(.price-card--featured) .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.pricing__guarantee { display: flex; align-items: center; justify-content: center; gap: 12px; margin: var(--stack-block) auto 0; max-width: 60ch; text-align: center; font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--cv-text); }
+.pricing__note { margin: var(--space-3) auto 0; text-align: center; font-size: var(--fs-xs); color: var(--cv-muted); }
+.ph { background: rgba(200, 106, 43, .14); border-radius: 2px; padding: 0 .2em; }  /* placeholder highlight, remove at launch */
+
+/* ---------- 11. NEWSLETTER ----------
+   inline:  <form class="newsletter newsletter--inline" data-form="newsletter" novalidate> row = .newsletter__row (input + button), consent below.
+   band:    <section class="newsletter newsletter--band bg-dark"> <div class="container newsletter__inner"> copy + form */
+.newsletter { color: var(--cv-muted); }
+.newsletter__title { font-size: var(--fs-h3); color: var(--cv-text); margin: 0 0 var(--space-2); }
+.newsletter__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.newsletter__row .btn { width: 100%; min-height: var(--form-h); }
+.newsletter .choice { margin-top: var(--space-4); font-size: var(--fs-xs); }
+.newsletter__magnet { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border: 1px dashed var(--accent); border-radius: var(--radius-tag); color: var(--cv-accent-text);
+  font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase; }
+.newsletter__magnet .icon { width: 18px; height: 18px; }
+.newsletter--inline { max-width: 640px; }
+.newsletter--inline .newsletter__magnet { margin-bottom: var(--space-4); }
+.newsletter--band { padding-block: var(--section-y-sm); }
+.newsletter__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+.newsletter--band h2 { margin: var(--space-3) 0 var(--space-4); }
+.newsletter--band .hand { display: inline-block; margin-top: var(--space-3); }
+.newsletter__panel { padding: var(--card-pad); background: var(--cv-surface); border: 1px solid var(--cv-border); border-radius: var(--radius-card); box-shadow: var(--cv-shadow); }
+.newsletter__panel .newsletter__row { grid-template-columns: 1fr; }
+.newsletter__panel .btn { width: 100%; }
+
+/* ---------- 12. FAQ ACCORDION ----------
+   <div class="faq" data-faq [data-single]><details class="faq__item"><summary class="faq__q">Întrebare</summary><div class="faq__a"><p>…</p></div></details>… */
+.faq { border-top: 1px solid var(--cv-border); max-width: 860px; }
+.faq__item { border-bottom: 1px solid var(--cv-border); }
+.faq__q { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap); padding: 20px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: var(--fw-medium); line-height: 1.3; color: var(--cv-text); }
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after { content: ""; flex: none; width: 36px; height: 36px; border: 1px solid var(--cv-border); border-radius: 50%; background:
+  linear-gradient(var(--cv-accent-text), var(--cv-accent-text)) center / 12px 1.5px no-repeat, linear-gradient(var(--cv-accent-text), var(--cv-accent-text)) center / 1.5px 12px no-repeat;
+  transition: transform var(--t-base), background-color var(--t-fast), border-color var(--t-fast); }
+.faq__q:hover::after { border-color: var(--accent); }
+.faq__q:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.faq__item[open] .faq__q::after { transform: rotate(45deg); border-color: var(--accent); }
+.faq__a { padding: 0 0 var(--space-6); color: var(--cv-muted); font-size: var(--fs-body); line-height: var(--lh-body); max-width: 70ch; }
+.faq__a p { margin: 0; }
+.faq__a p + p { margin-top: var(--space-4); }
+.faq__item[open] .faq__a { animation: cv-fade .35s var(--ease); }
+@keyframes cv-fade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 13. COOKIE CONSENT BANNER ----------
+   <div class="cookie" data-cookie role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden> … buttons [data-cookie-accept] [data-cookie-refuse] [data-cookie-settings]
+   .cookie--static = in-flow (documentation); JS shows the live banner by removing [hidden]. */
+.cookie { position: fixed; z-index: var(--z-cookie); left: var(--space-3); right: var(--space-3); bottom: var(--cookie-bottom, var(--space-3)); max-width: 760px; margin-inline: auto;
+  max-height: calc(100dvh - var(--cookie-bottom, var(--space-3)) - var(--space-3)); overflow-y: auto; padding: var(--space-5) var(--space-4); background: var(--paper-card); color: var(--text-body); border: 1px solid var(--border-light); border-top: 3px solid var(--accent);
+  border-radius: var(--radius-card); box-shadow: 0 18px 44px rgba(0, 0, 0, .4); --form-bg: rgba(255,255,255,.5); --form-border: var(--border-light-strong); --cv-text: var(--text-on-light); --cv-muted: var(--text-muted); --cv-accent-text: var(--accent-on-light); --cv-border: var(--border-light); }
+.cookie[hidden] { display: none; }
+.cookie--static { position: relative; inset: auto; left: auto; right: auto; bottom: auto; max-height: none; margin: 0; box-shadow: var(--shadow-soft); }
+.cookie__title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-medium); color: var(--text-on-light); margin: 0 0 var(--space-2); }
+.cookie__text { margin: 0 0 var(--space-5); font-size: var(--fs-small); line-height: var(--lh-small); }
+.cookie__text a { color: var(--accent-on-light); text-decoration: underline; text-underline-offset: 3px; }
+.cookie__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.cookie__actions .btn { flex: 1 1 140px; padding: 14px 22px; min-height: 48px; }
+.cookie .btn--secondary { border-color: var(--text-on-light); color: var(--text-on-light); }
+.cookie__link { margin-left: 0; min-height: var(--tap); padding: 12px 4px; background: none; border: 0; font: inherit; font-size: var(--fs-label-lg); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label-tight); text-transform: uppercase;
+  color: var(--accent-on-light); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.cookie__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cookie__settings { display: grid; gap: 0; margin: 0 0 var(--space-4); border-top: 1px solid var(--border-light); }
+.cookie__settings[hidden] { display: none; }
+.cookie__row { display: grid; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--border-light); }
+.cookie__row p { margin: 0 0 0 58px; font-size: var(--fs-xs); color: var(--text-muted); }
+.cookie .switch { font-weight: var(--fw-semibold); color: var(--text-on-light); }
+.cookie .switch__track { background: rgba(255,255,255,.5); border-color: var(--border-light-strong); }
+.cookie .switch__track::after { background: var(--text-muted); }
+
+/* ---------- 14. LANGUAGE SWITCH (RO / EN) ----------
+   <div class="lang-switch" role="group" aria-label="Limba"><a href="…" lang="ro" hreflang="ro" aria-current="true">RO</a><span aria-hidden="true">/</span><a href="…" lang="en" hreflang="en">EN</a></div>
+   Inherits colour from the header (dark or --light). Place after .site-nav__list or inside the nav. */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-label); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); line-height: 1; color: inherit; }
+.lang-switch > span { opacity: .45; }
+.lang-switch a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: inherit; opacity: .7; transition: opacity var(--t-fast), color var(--t-fast); }
+.lang-switch a:hover { opacity: 1; color: var(--accent); }
+.lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; opacity: 1; }
+.lang-switch a[aria-current] { opacity: 1; }
+.lang-switch a[aria-current]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 11px; height: 2px; background: var(--accent); }
+.lang-switch--globe::before { content: ""; width: 16px; height: 16px; margin-right: 6px; background: currentColor; opacity: .7;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") center / contain no-repeat; }
+.site-nav .lang-switch { margin-left: -8px; }
+
+/* ---------- 15. STICKY MOBILE CTA ----------
+   <div class="sticky-cta" data-sticky-cta><a class="btn btn--primary btn--block" href="…">Programează o discuție</a></div>
+   Visible below 48em only. With JS: appears after 320px of scroll and hides near the footer / [data-sticky-hide]. */
+.sticky-cta { display: block; position: fixed; z-index: var(--z-sticky-cta); left: 0; right: 0; bottom: 0; padding: 12px var(--space-4) calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(13, 13, 11, .96); border-top: 1px solid var(--border-dark); box-shadow: 0 -8px 20px rgba(0, 0, 0, .3); transition: transform var(--t-base), opacity var(--t-base); }
+.sticky-cta .btn { width: 100%; white-space: normal; }
+.sticky-cta[data-enhanced]:not(.is-visible) { transform: translateY(110%); opacity: 0; pointer-events: none; }
+@media (min-width: 48em) { .sticky-cta { display: none; } }
+.sticky-cta--static { display: block; position: relative; inset: auto; box-shadow: none; }
+
+/* ---------- 16. CTA BAND ----------
+   <section class="cta-band bg-coal torn-top"><div class="container cta-band__inner"><div><h2>Discutăm despre antrenamente</h2><p class="lead">…</p></div><a class="btn btn--primary btn--arrow">…</a></div></section> */
+.cta-band { position: relative; padding-block: var(--section-y-sm); }
+.cta-band__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--stack-cta); }
+.cta-band h2 { margin: var(--space-2) 0 var(--stack-heading); max-width: 22ch; }
+.cta-band .lead { max-width: var(--measure-lead); margin: 0; }
+.cta-band .btn { width: 100%; }
+.cta-band__actions { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; gap: var(--space-4); }
+.cta-band .hand { --rot: -3deg; margin-left: 0; }
+.cta-band.bg-paper h2, .cta-band.bg-paper-alt h2 { color: var(--text-on-light); }
+
+/* ---------- RESPONSIVE (mobile-first: base = mobile; 40em / 48em / 64em enhance) ---------- */
+@media (min-width: 40em) {
+  .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .paths > .path-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form--card { margin-inline: 0; padding: var(--card-pad-lg); }
+  .form__actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
+  .form__actions .btn { width: auto; }
+  .newsletter__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .newsletter__row .btn { width: auto; }
+  .cta-band .btn { width: auto; }
+}
+@media (min-width: 48em) {
+  .faq__a { padding-right: 56px; }
+  .step__text { max-width: 46ch; }
+  .cookie { left: var(--space-4); right: var(--space-4); bottom: var(--cookie-bottom, var(--space-4)); padding: var(--space-5) var(--space-6); }
+  .cookie--static { left: auto; right: auto; }
+  .cookie__link { margin-left: auto; }
+  .cookie__actions .btn { flex: none; }
+  .cta-band { padding-block: var(--section-y); }
+  .cta-band__inner { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-7); }
+  .cta-band__actions { align-self: auto; }
+  .cta-band .hand { margin-left: var(--space-5); }
+  .site-nav .lang-switch { margin-left: 0; }
+}
+@media (min-width: 64em) {
+  .paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paths > .path-card:last-child:nth-child(odd) { grid-column: auto; }
+  .steps { --gap: var(--space-6); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .step { padding-left: 0; min-height: 0; gap: var(--space-3); }
+  .step__num { position: relative; }
+  .step:not(:last-child)::before { top: 27px; left: 68px; right: calc(-1 * var(--gap) + 12px); bottom: auto; border-left: 0; border-top: 2px dotted var(--cv-line); }
+  .step:not(:last-child)::after { top: 22px; left: auto; right: calc(-1 * var(--gap) + 8px); bottom: auto; transform: rotate(45deg); }
+  .step__text { max-width: 28ch; }
+  .pricing { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: var(--card-gap); }
+  .price-card--featured { margin-block: calc(var(--space-4) * -1); order: 0; }
+  .price-card__for { min-height: 3.2em; }
+  .newsletter__inner { grid-template-columns: 1.1fr 1fr; gap: var(--space-8); }
+  .newsletter--band { padding-block: var(--section-y); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-loading::before { animation-duration: 1.6s !important; animation: cv-spin 1.6s linear infinite !important; }
+}

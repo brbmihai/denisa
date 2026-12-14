@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# WP-CLI for the LIVE copy in old/ — READ-ONLY use (export, listing). Never write here.
+exec php8.1 /media/mihai/data/www/denisadragomir/.scripts/wp-cli.phar --path=/media/mihai/data/www/denisadragomir/old "$@"

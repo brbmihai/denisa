@@ -1,0 +1,40 @@
+/* ==========================================================================
+   JURNAL - pagina nu exista în site-nou/htdocs (nu are design static propriu,
+   vezi WP-CONTRACT.md). Componentele sunt deja desenate, neutilizate, în
+   components/content.css (.journal-*, .breadcrumbs, .article-*, .author-box,
+   .share, .related__head, .gallery, .lightbox) - acest fișier adaugă DOAR
+   spațierea dintre ele pe care content.css nu o definește (acolo componentele
+   sunt randate izolat, într-o galerie de componente, niciodată una după alta
+   într-o pagină reală). Mobile-first, `min-width` only, tokeni only.
+   Se încarcă pe home.php, single.php, archive.php, category.php, search.php
+   (profilurile __blog/__single din inc/profiles.php).
+   ========================================================================== */
+
+/* Breadcrumbs independente (category.php/search.php/archive.php): content.css
+   le dă margine doar quando sunt în `.article-head` (single.php). */
+.breadcrumbs { margin-bottom: var(--space-5); }
+
+/* Indexul de jurnal și arhiva de categorie: titlul e o secțiune, lista alta.
+   Spațiul dintre text și listă e marginea lui .section__head (--stack-block)
+   plus padding-block la ambele (2 × --section-y). Marginea nu poate rămâne
+   cu padding-block-end: 0 - iese din secțiune și lasă --bg-dark la vedere.
+   O aducem la 0 și lăsăm jumătate din ea ca padding, înăuntrul hârtiei:
+   stack-block/2 + section-y, jumătate din spațiul de dinainte. */
+body.blog #main > .section:first-of-type,
+body.category #main > .section:first-of-type {
+  padding-block-end: calc(var(--stack-block) / 2);
+}
+
+body.blog #main > .section:first-of-type .section__head,
+body.category #main > .section:first-of-type .section__head {
+  margin-bottom: 0;
+}
+
+/* Articol: spațiul dintre blocurile care, în content.css, sunt randate
+   singure în galeria de componente - niciodată unul lângă celălalt. */
+.article-cover + .article-body { margin-top: var(--stack-block); }
+
+.article-body + .share { max-width: var(--measure); margin: var(--stack-cta) auto 0; }
+
+.author-box + .related { margin-top: var(--stack-block); padding-top: var(--space-6); border-top: 1px solid var(--border-light); }
+:is(.bg-dark, .bg-coal, .bg-forest) .author-box + .related { border-color: var(--border-dark); }

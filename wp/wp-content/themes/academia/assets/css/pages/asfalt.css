@@ -1,0 +1,25 @@
+/* ==========================================================================
+   ALERGARE PE ASFALT - pregătire pentru 5 km, 10 km, semimaraton și maraton.
+   Mobile-first, tokens only. Breakpoints (min-width only): 40em / 48em / 64em.
+   Shared: .plans-hero, .steps, .pricing/.price-card, .faq, .cta-band (conversion.css),
+   .benefits, .quote-card (content.css). Page-only:
+     .asphalt-examples__list  the community quotes, as cards on paper
+   ========================================================================== */
+
+/* ---- 1. Hero: rândul de încredere stă sub buton, nu lângă el ---- */
+.plans-hero__inner .cta-row { flex-direction: column; align-items: flex-start; }
+.plans-hero__inner .hero__trust { margin: 0; }
+
+/* ---- 2. Distanțele: four .benefit, list markup ---- */
+ul.benefits { list-style: none; margin: 0; padding: 0; }
+
+/* ---- 3. Exemple reale ---- */
+.asphalt-examples__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--card-gap); align-items: start; margin-bottom: var(--stack-block); }
+.asphalt-examples .quote-card { margin: 0; background: var(--paper-card); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+
+/* ---- 5. Recomandarea de plan, deasupra CTA-ului final ---- */
+.asphalt-plan-pointer p { max-width: var(--measure-text); margin: 0 0 var(--space-5); }
+
+@media (min-width: 64em) {
+  .asphalt-examples__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

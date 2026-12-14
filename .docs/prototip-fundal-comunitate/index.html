@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Fundaluri pentru Comunitate · Academia de Alergare</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --coal: #0d0d0b;
+      --forest: #1e241f;
+      --basalt: #171714;
+      --paper: #f4efe4;
+      --stone: #e9e2d5;
+      --deep-paper: #cec7b8;
+      --muted: #625c55;
+      --border: rgb(13 13 11 / .18);
+      --accent: #9a5220;
+      --orange: #e39b69;
+      --font-display: Vollkorn, Georgia, serif;
+      --font-body: Inter, system-ui, sans-serif;
+      --gutter: clamp(1rem, 3.8vw, 3.5rem);
+      --s2: .5rem;
+      --s3: .75rem;
+      --s4: 1rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--coal); background: var(--paper); font: 1rem/1.6 var(--font-body); }
+    img { display: block; max-width: 100%; }
+    h1, h2, p, blockquote { margin: 0; }
+    h1, h2, blockquote { font-family: var(--font-display); font-weight: 400; }
+    h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 1.02; letter-spacing: -.052em; }
+    h2 { font-size: 1.6rem; line-height: 1.15; }
+    a { color: inherit; text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .container { width: min(100% - var(--gutter) * 2, 74rem); margin-inline: auto; }
+    .label { font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .description { color: var(--muted); max-width: 62ch; }
+    .header { padding-block: clamp(2rem, 5vw, 4rem); color: var(--stone); background: var(--grain), var(--forest); }
+    .header__inner { display: grid; gap: var(--s3); }
+    .header .label { color: var(--orange); }
+    .header .description { color: var(--stone); }
+    .header a { justify-self: start; font-size: .88rem; }
+    .workbench { display: grid; gap: var(--s6); padding-block: var(--s8); }
+    .workbench__controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); border: 0; margin: 0; padding: 0; }
+    .workbench__controls legend { margin-bottom: var(--s2); }
+    .choice { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s2); min-height: 44px; padding: var(--s2); border: 1px solid var(--border); cursor: pointer; font-size: .86rem; line-height: 1.3; }
+    .choice:has(:checked) { border-color: var(--accent); background: var(--stone); }
+    .choice input, .mobile-toggle input { margin: 0; accent-color: var(--accent); }
+    .mobile-toggle { display: inline-flex; gap: var(--s2); justify-self: start; align-items: center; min-height: 44px; font-size: .88rem; cursor: pointer; }
+    .preview { container: citat / inline-size; width: 100%; margin-inline: auto; border: 1px solid var(--border); }
+    .workbench:has(#mobil:checked) .preview { max-width: 390px; }
+
+    .quote {
+      position: relative; isolation: isolate; display: grid; align-items: start; min-height: 24rem;
+      padding: clamp(1.5rem, 5cqi, 4rem);
+      overflow: hidden; background: var(--grain), var(--deep-paper);
+    }
+    .quote::after {
+      content: ""; z-index: 1; pointer-events: none; position: absolute; inset: auto 0 0; height: .55rem;
+      background: var(--basalt);
+      clip-path: polygon(0 41%, 8% 30%, 18% 55%, 28% 22%, 39% 51%, 49% 39%, 59% 68%, 69% 24%, 79% 45%, 87% 35%, 100% 52%, 100% 100%, 0 100%);
+    }
+    .quote__asset { display: none; position: absolute; z-index: -2; pointer-events: none; object-fit: contain; object-position: center bottom; }
+    .quote__asset--archive { inset: auto 0 1rem; width: min(100%, 38rem); margin-inline: auto; mix-blend-mode: multiply; }
+    .quote__asset--generated { inset: auto 0 .45rem; width: min(100%, 42rem); margin-inline: auto; mix-blend-mode: multiply; opacity: .73; }
+    .workbench:has(#actual:checked) .quote { background-image: url("../prototip-design-alergare/svg/10-curbe-de-nivel.svg"), var(--grain); background-size: 38rem auto, auto; }
+    .quote__asset--current { inset: auto auto .6rem 0; width: min(70%, 20rem); mix-blend-mode: multiply; filter: brightness(1.18); mask-image: radial-gradient(closest-side, black 50%, transparent); }
+    .quote__asset--photo { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 40%; }
+    .quote__copy { display: grid; gap: .15em; max-width: 24ch; font-size: clamp(1.55rem, 4cqi, 3rem); line-height: 1.26; letter-spacing: -.026em; }
+    .quote__copy::before { content: "„"; font-size: 1.7em; line-height: .65; color: var(--accent); }
+    .quote__follow { padding: var(--s6) clamp(1.5rem, 5cqi, 4rem); background: var(--grain), var(--basalt); color: var(--stone); }
+    .quote__follow p { font-family: var(--font-display); font-size: clamp(1.12rem, 2.4cqi, 1.7rem); }
+
+    .workbench:has(#arhiva:checked) .quote__asset--archive,
+    .workbench:has(#creion:checked) .quote__asset--generated,
+    .workbench:has(#actual:checked) .quote__asset--current,
+    .workbench:has(#foto:checked) .quote__asset--photo { display: block; }
+    .workbench:has(#foto:checked) .quote { color: var(--paper); align-items: center; background: var(--basalt); }
+    .workbench:has(#foto:checked) .quote::before {
+      content: ""; z-index: -1; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgb(13 13 11 / .18), rgb(13 13 11 / .81)), linear-gradient(rgb(13 13 11 / .25), rgb(13 13 11 / .52));
+    }
+    .workbench:has(#foto:checked) .quote__copy::before { color: var(--orange); }
+
+    .variant { display: none; gap: var(--s2); }
+    .variant p { color: var(--muted); max-width: 68ch; }
+    .variant a { justify-self: start; color: var(--accent); font-weight: 700; font-size: .88rem; }
+    .workbench:has(#arhiva:checked) .variant--archive,
+    .workbench:has(#creion:checked) .variant--generated,
+    .workbench:has(#actual:checked) .variant--current,
+    .workbench:has(#foto:checked) .variant--photo { display: grid; }
+    .notes { display: grid; gap: var(--s3); padding-block: var(--s6) var(--s8); border-top: 1px solid var(--border); }
+    .notes p { max-width: 72ch; color: var(--muted); }
+    .notes summary { cursor: pointer; }
+
+    @media (min-width: 42em) {
+      .workbench__controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .choice { padding-inline: var(--s3); }
+    }
+    @container citat (min-width: 42em) {
+      .quote { align-items: center; justify-items: end; min-height: clamp(24rem, 42cqi, 32rem); }
+      .quote__copy { width: 100%; max-width: 52%; }
+      .quote__asset--archive, .quote__asset--generated, .quote__asset--current { inset: auto auto 1rem 0; width: 48%; margin: 0; }
+      .quote__asset--generated { bottom: .1rem; width: 51%; }
+      .quote__asset--current { width: 34%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <p class="label">Academia de Alergare · Comunitate</p>
+      <h1>Un munte în fundal</h1>
+      <p class="description">Patru tratamente pentru aceeași secțiune. Compară schițele pe hârtie cu o panoramă întunecată.</p>
+      <a href="../prototip-design-alergare/index.html">Vezi și planșa cu SVG-uri ↗</a>
+    </div>
+  </header>
+
+  <main class="container workbench">
+    <fieldset class="workbench__controls">
+      <legend class="label">Alege fundalul</legend>
+      <label class="choice"><input type="radio" name="varianta" id="arhiva" checked> Schiță din arhivă</label>
+      <label class="choice"><input type="radio" name="varianta" id="creion"> Munte în creion</label>
+      <label class="choice"><input type="radio" name="varianta" id="foto"> Panoramă întunecată</label>
+      <label class="choice"><input type="radio" name="varianta" id="actual"> Varianta actuală</label>
+    </fieldset>
+    <label class="mobile-toggle"><input type="checkbox" id="mobil"> Previzualizare mobilă · 390 px</label>
+
+    <div class="preview">
+      <section class="quote" aria-label="Citat din comunitate">
+        <img class="quote__asset quote__asset--archive" src="media/schita-arhiva.webp" width="1165" height="407" alt="">
+        <img class="quote__asset quote__asset--generated" src="media/munte-creion.webp" width="1400" height="700" alt="">
+        <img class="quote__asset quote__asset--photo" src="media/panorama-arhiva.jpg" width="375" height="247" alt="">
+        <img class="quote__asset quote__asset--current" src="media/schita-actuala.webp" width="335" height="195" alt="">
+        <blockquote class="quote__copy"><p>În comunitatea asta nu există străini.<br>Doar prieteni pe care nu i-ai întâlnit încă pe traseu.</p></blockquote>
+      </section>
+      <div class="quote__follow"><p>Dacă te regăsești într-o poveste, hai să vorbim.</p></div>
+    </div>
+
+    <div class="variant variant--archive">
+      <h2>Schiță din arhivă</h2>
+      <p>Grafică transparentă de 1165 × 407 px, potrivită pentru zona liberă din stânga citatului. Are linia cea mai apropiată de mockup.</p>
+      <a href="media/schita-arhiva.webp" download>Descarcă WebP-ul transparent ↓</a>
+    </div>
+    <div class="variant variant--generated">
+      <h2>Munte în creion</h2>
+      <p>O creastă cu relief și potecă, generată separat și estompată pe hârtie. Pe mobil, muntele apare sub citat.</p>
+      <a href="media/munte-creion.webp" download>Descarcă WebP-ul transparent ↓</a>
+    </div>
+    <div class="variant variant--photo">
+      <h2>Panoramă întunecată</h2>
+      <p>Imagine de test din arhivă, 375 × 247 px. Arată direcția unui fundal fotografic pe toată lățimea. O fotografie mai mare ar păstra detaliul pe desktop.</p>
+    </div>
+    <div class="variant variant--current">
+      <h2>Varianta actuală</h2>
+      <p>Schița de 335 × 195 px folosită de WordPress, cu mască moale și cu topografia pe hârtie. Previzualizarea redă compoziția aproximativ.</p>
+    </div>
+
+    <aside class="notes" aria-label="Detalii de producție">
+      <p>Citatul este text HTML în toate variantele. Ilustrația este decorativă.</p>
+      <details>
+        <summary>Promptul folosit pentru muntele în creion</summary>
+        <p>ImageGen. Create a single standalone transparent-background raster illustration for a Romanian running academy's Community quote section. Large wide landscape composition around 2:1, an authentic hand-drawn fine sepia graphite and dry-ink sketch of a rugged Romanian Carpathian limestone mountain ridge seen from a footpath, one prominent asymmetric peak left of center, secondary smaller ridge dissolving to the right, a handful of fine cross-hatched rock facets and a subtle winding path in the lower foothills. It should feel like a field notebook engraving, warm muted brown-charcoal (#565047) with soft edges, understated and airy. Broad low silhouette, descending to right; all strokes fade out toward the bottom and sides to sit cleanly on warm cream CSS paper. True transparent background; no visible paper rectangle, no background color, no typography, logos, people, border, vignette, overlay labels, icons, frames or UI. Draw the mountain only, with enough negative space at the edges but the sketch filling most of the canvas width. Strongly prioritize crisp confident major ridgeline and light delicate hatching rather than heavy shadows or excessive high-frequency detail.</p>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>

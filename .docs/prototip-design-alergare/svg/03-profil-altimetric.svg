@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <title>Profil de urcare și coborâre</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; --wash: #66755f; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; --wash: #9aa690; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+      .soft { opacity: .38; }
+      .faint { opacity: .19; }
+      .wash { fill: var(--wash); fill-opacity: .11; stroke: none; }
+    </style>
+    <path class="wash" d="M15 124v-13l26-4 20-17 24 4 23-21 18 1 36-35 22 10 19-23 27 21 15 27 22 9 16-7 25 27 37 8v13Z"/>
+    <path class="faint" d="M15 124h330M15 94h330M15 64h330M15 34h330"/>
+    <path d="m15 111 26-4 20-17 24 4 23-21 18 1 36-35 22 10 19-23 27 21 15 27 22 9 16-7 25 27 37 8"/>
+    <path class="accent" stroke-width="2.6" d="m126 74 36-35 22 10 19-23 27 21 15 27"/>
+    <path class="accent soft" stroke-dasharray="3 4" d="M203 32v92"/>
+    <circle class="spot" cx="203" cy="26" r="3.7"/>
+    <path class="soft" d="M15 124v6m82-6v6m83-6v6m82-6v6m83-6v6"/>
+</svg>

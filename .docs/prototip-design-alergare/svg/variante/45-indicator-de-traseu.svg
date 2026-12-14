@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Indicator de traseu</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M80 92V14" /><path d="M80 24h44l8 7-8 7H80z" /><path d="M80 46H40l-8 7 8 7h40z" /><text x="104" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" class="spot">21,1</text><text x="58" y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="currentColor" stroke="none">5 km</text>
+</svg>

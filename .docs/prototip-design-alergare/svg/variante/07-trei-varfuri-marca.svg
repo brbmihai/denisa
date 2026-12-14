@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Trei vârfuri (marcă)</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M14 82 L58 20 L72 40 L84 28 L120 82 M58 20 L50 32 L57 36 L61 31 L68 38 M84 28 L78 37 L84 40 L88 36 L94 42 M8 82h144" /><circle cx="122" cy="26" r="8" class="accent"/>
+</svg>

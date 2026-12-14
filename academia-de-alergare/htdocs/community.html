@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community — Denisa Dragomir</title>
+  <meta name="description" content="Stories from the Denisa Dragomir trail running community: different paths, same spirit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages/community.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="page-community">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Meniu"><svg class="icon" aria-hidden="true" data-icon="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="site-nav" id="primary-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Acasă</a></li>
+        <li><a class="site-nav__link" href="index.html#academia">Academia</a></li>
+        <li class="has-dropdown">
+          <button class="site-nav__link site-nav__trigger" aria-expanded="false" aria-haspopup="true">Antrenamente <svg class="icon icon--sm" aria-hidden="true" data-icon="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="site-nav__dropdown">
+            <li><a href="beginner-running.html">Alergare pentru începători</a></li>
+            <li><a href="ultra-running.html">Trail și competiții</a></li>
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="community.html" aria-current="page">Povești</a></li>
+        <li><a class="site-nav__link" href="about.html">Despre Denisa</a></li>
+        <li><a class="site-nav__link" href="components-content.html#jurnal">Jurnal</a></li>
+        <li><a class="site-nav__link" href="components-conversion.html#discutie-initiala">Contact</a></li>
+      </ul>
+      <a class="btn btn--outline-light site-header__cta" href="components-conversion.html#discutie-initiala">Programează o discuție</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="c-hero">
+    <img class="c-hero__img" src="assets/img/community-hero-clean.jpg" alt="Four trail runners jogging along a mountain ridge at sunset">
+    <div class="c-hero__shade"></div>
+    <div class="c-hero__inner">
+      <h1>Community</h1>
+      <p class="lead">Different paths.<br>Same spirit.</p>
+      <p class="hand hand--orange c-hero__note" style="--rot:-6deg">We lift<br>each other<br><span class="hand-underline">higher.</span></p>
+    </div>
+  </section>
+
+  <!-- FILTER TABS -->
+  <div class="c-tabs bg-dark">
+    <div class="c-tabs__row" role="group" aria-label="Filter stories">
+      <button class="tab is-active" type="button" data-filter="all" aria-pressed="true">All stories</button>
+      <button class="tab" type="button" data-filter="first-ultra" aria-pressed="false">First ultra</button>
+      <button class="tab" type="button" data-filter="podiums" aria-pressed="false">Podiums</button>
+      <button class="tab" type="button" data-filter="moms" aria-pressed="false">Moms who run</button>
+      <button class="tab" type="button" data-filter="comeback" aria-pressed="false">Comeback stronger</button>
+    </div>
+  </div>
+
+  <!-- MEMBER STORIES -->
+  <section class="c-stories bg-dark" aria-label="Member stories">
+    <svg class="trail" viewBox="0 0 1440 2000" preserveAspectRatio="none" aria-hidden="true">
+      <path class="trail__line" d="M262 372C300 400 360 395 420 345C450 330 480 330 520 345C600 380 700 430 800 470C850 490 880 540 840 580"/>
+      <path class="trail__line" d="M960 520C1010 560 1100 580 1160 560C1230 540 1280 430 1230 360C1190 300 1150 270 1128 240"/>
+      <path class="trail__line" d="M1240 590C1320 700 1300 840 1200 880C1100 920 1050 800 1000 860C940 930 960 1040 880 1030C760 1010 640 880 520 920C400 960 250 880 120 960C60 995 50 1020 70 1050"/>
+      <path class="trail__line trail__line--accent" d="M330 440C380 520 470 560 440 700C410 820 560 900 520 1050"/>
+      <path class="trail__line trail__line--accent" d="M120 1010C100 1100 40 1220 90 1320C140 1420 240 1480 300 1560C360 1640 400 1780 410 2000"/>
+      <path class="trail__line trail__line--accent" d="M335 1130C420 1200 520 1150 600 1230C660 1290 700 1320 770 1350"/>
+      <path class="trail__line trail__line--accent" d="M820 1370C900 1440 960 1500 1000 1620C1040 1740 1040 1850 1000 2000"/>
+      <path class="trail__line" d="M1240 1470C1180 1400 1120 1320 1070 1250C1030 1190 1100 1100 1010 1050"/>
+      <path class="trail__line trail__line--accent" d="M1160 1900C1180 1960 1200 1980 1240 2000"/>
+      <g class="trail__dot"><circle cx="262" cy="372" r="7"/><circle cx="520" cy="345" r="7"/><circle cx="960" cy="520" r="7"/><circle cx="1240" cy="590" r="7"/><circle cx="1010" cy="1050" r="7"/><circle cx="70" cy="1050" r="7"/></g>
+      <g class="trail__dot trail__dot--sm"><circle cx="640" cy="400" r="4"/><circle cx="820" cy="480" r="4"/><circle cx="440" cy="700" r="4"/><circle cx="1200" cy="880" r="4"/><circle cx="520" cy="920" r="4"/><circle cx="120" cy="1250" r="4"/><circle cx="600" cy="1230" r="4"/><circle cx="1000" cy="1620" r="4"/></g>
+      <path class="trail__arrow" d="M1128 240l-10 22 10-5 10 5z"/>
+      <g class="trail__doodle"><path d="M330 560l22-34 14 18 10-12 20 28zM352 526l-6 9 5 3 3-4"/><path d="M215 1560l26-40 16 22 12-14 24 32z"/><path d="M180 1350l8-8 6 8-6 12M196 1346l10-6M200 1362l12-4"/></g>
+      <g class="trail__flag"><path d="M1352 760v34M1352 760l16 6-16 7"/><path d="M60 1210v30M60 1210l14 5-14 6"/><path d="M458 1160v30M458 1160l14 5-14 6"/><path d="M1112 1790v32M1112 1790l15 5-15 7"/></g>
+    </svg>
+    <ul class="c-stories__list">
+      <li class="member member--1" data-tags="first-ultra" style="--x:3.5%;--y:5.4%">
+        <figure class="member__photo"><img src="assets/img/member-ana.jpg" alt="Portrait of Ana" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">ANA, 34</h3>
+          <p>5 years running<br>From 0 to 42K<br>First ultra in 2024</p>
+        </div>
+      </li>
+      <li class="member member--2" data-tags="first-ultra" style="--x:29.7%;--y:8.6%">
+        <figure class="member__photo"><img src="assets/img/member-luca.jpg" alt="Portrait of Luca" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">LUCA, 28</h3>
+          <p>3 years running<br>From 5K to 50K<br>Loves the Alps</p>
+        </div>
+      </li>
+      <li class="member member--3" data-tags="podiums" style="--x:57.6%;--y:14.5%">
+        <figure class="member__photo"><img src="assets/img/member-maria.jpg" alt="Portrait of Maria" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">MARIA, 41</h3>
+          <p>8 years running<br>World Masters Mountain Running<br>Top 10</p>
+        </div>
+      </li>
+      <li class="member member--4" data-tags="podiums" style="--x:82.5%;--y:23.8%">
+        <figure class="member__photo"><img src="assets/img/member-andrei.jpg" alt="Portrait of Andrei" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">ANDREI, 38</h3>
+          <p>12 years running<br>3rd place<br>World Mountain &amp; Trail Running Championship</p><span class="member__flag" role="img" aria-label="Romania"></span>
+        </div>
+      </li>
+      <li class="member member--5" data-tags="comeback" style="--x:0.8%;--y:49.2%">
+        <figure class="member__photo"><img src="assets/img/member-rares.jpg" alt="Portrait of Rares" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">RARES, 46</h3>
+          <p>10 years running<br>From injury to new strength</p>
+        </div>
+      </li>
+      <li class="member member--6" data-tags="moms comeback" style="--x:24.2%;--y:42.3%">
+        <figure class="member__photo"><img src="assets/img/member-sonia.jpg" alt="Portrait of Sonia" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">SONIA, 36</h3>
+          <p>4 years running<br>Back to running after becoming a mom</p>
+        </div>
+      </li>
+      <li class="member member--7" data-tags="first-ultra" style="--x:52.5%;--y:53.8%">
+        <figure class="member__photo"><img src="assets/img/member-elena.jpg" alt="Portrait of Elena" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">ELENA, 33</h3>
+          <p>2 years running<br>First Skyrace completed</p>
+        </div>
+      </li>
+      <li class="member member--8" data-tags="" style="--x:78.2%;--y:72.7%">
+        <figure class="member__photo"><img src="assets/img/member-vlad.jpg" alt="Portrait of Vlad" loading="lazy"></figure>
+        <div class="member__text">
+          <h3 class="member__name">VLAD, 31</h3>
+          <p>6 years running<br>From road to mountains<br>Happy every day</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="c-quote torn-top torn--b" aria-label="Community quote">
+    <img class="c-quote__sketch" src="assets/img/community-sketch-clean.jpg" alt="" aria-hidden="true">
+    <blockquote class="c-quote__text">
+      <span class="c-quote__mark c-quote__mark--open" aria-hidden="true">&ldquo;</span>
+      <p>In this community, there are no strangers.<br>Only friends you haven&rsquo;t met on the trail yet.</p>
+      <span class="c-quote__mark c-quote__mark--close" aria-hidden="true">&rdquo;</span>
+    </blockquote>
+  </section>
+</main>
+
+
+<footer class="site-footer bg-coal">
+  <div class="container site-footer__inner">
+    <a class="logo" href="index.html" aria-label="Denisa Dragomir — acasă">
+      <svg class="icon logo__mark" aria-hidden="true" data-icon="i-mark" viewBox="0 0 48 28"><path d="M1 27 15 6l5 7 4-5 11 19M15 6l-4 5 3 2 2-2 3 3M24 8l-3 4 3 2 3-2 2 3M1 27h46"/></svg>
+      <span class="logo__name">Denisa</span><span class="logo__sub">Dragomir</span>
+    </a>
+    <nav class="site-footer__nav" aria-label="Subsol">
+      <a href="index.html">Acasă</a><a href="index.html#academia">Academia</a><a href="beginner-running.html">Alergare pentru începători</a><a href="ultra-running.html">Trail și competiții</a><a href="community.html">Povești</a><a href="about.html">Despre Denisa</a><a href="components-content.html#jurnal">Jurnal</a><a href="components-conversion.html#discutie-initiala">Contact</a>
+    </nav>
+    <div class="site-footer__social">
+      <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true" data-icon="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.8 7.2h.01"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true" data-icon="i-youtube" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></a>
+      <a href="#" aria-label="Strava"><svg class="icon" aria-hidden="true" data-icon="i-strava" viewBox="0 0 24 24"><path d="m8 4 5 10h-3.5L8 11l-2.5 5M13 14l2 4 2-4"/></svg></a>
+    </div>
+  </div>
+  <p class="site-footer__legal">&copy; 2026 Denisa Dragomir. Alergăm împreună. Progresăm fiecare în ritmul lui.</p>
+</footer>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.c-tabs .tab'),items=document.querySelectorAll('.member'),root=document.querySelector('.c-stories');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    var f=t.getAttribute('data-filter');
+    tabs.forEach(function(x){var on=x===t;x.classList.toggle('is-active',on);x.setAttribute('aria-pressed',on)});
+    items.forEach(function(m){var tg=(m.getAttribute('data-tags')||'').split(' ');m.classList.toggle('is-dim',f!=='all'&&tg.indexOf(f)<0)});
+    root.setAttribute('data-filter',f);
+  })});
+})();
+</script>
+</body>
+</html>

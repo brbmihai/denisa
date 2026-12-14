@@ -1,0 +1,13 @@
+{
+	"name": "Academia de alergare by Denisa Dragomir",
+	"short_name": "Academia",
+	"lang": "ro",
+	"start_url": "/",
+	"display": "browser",
+	"background_color": "#E9E2D5",
+	"theme_color": "#171714",
+	"icons": [
+		{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+		{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+	]
+}

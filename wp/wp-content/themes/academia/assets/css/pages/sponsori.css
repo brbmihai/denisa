@@ -1,0 +1,18 @@
+/* Sponsori - hero + Red Bull (fotografie, logo, link). */
+
+.hero--sponsori .hero__bg { object-position: 33% 30%; }
+
+.sponsor { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack-block); align-items: center; }
+.sponsor__media { margin: 0; }
+.sponsor__media picture { display: block; }
+.sponsor__media img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.sponsor__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--stack-heading); }
+.sponsor__body p { max-width: var(--measure-text); }
+.sponsor__body h2 { margin: 0; }
+.sponsor__logo { display: block; padding: var(--space-4) var(--space-5); background: var(--white); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.sponsor__logo img { display: block; width: 280px; max-width: 100%; height: auto; }
+
+@media (min-width: 48em) {
+  .sponsor { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  .sponsor__media img { max-width: 420px; }
+}

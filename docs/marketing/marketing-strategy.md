@@ -1,0 +1,3 @@
+# Marketing strategy
+
+Recommendations to validate, not evidence of performance. Acquire through useful Romanian running content, search, relevant partnerships and authentic athlete stories with permission. Route relevant visitors to beginner, trail or plans pages. Convert by showing the service, process, plan distinctions and verified proof, then offer a suitable plan or initial conversation. Retain through a clear onboarding, feedback expectations and relevant community support; investigate cancellations and referrals before changing offers. Measure qualified leads, paid starts and retention by source, not clicks alone. Record baseline and experiments in [experiments](experiments.md); do not infer results from competitors.

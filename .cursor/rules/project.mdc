@@ -1,0 +1,85 @@
+---
+description: The site is WordPress in wp/. old/ is the former site, already harvested. site-nou/ is a generated HTML sketch. Do not add more rule files.
+alwaysApply: true
+---
+
+# Denisa Dragomir
+
+**`wp/` is the site.** Local URL `https://wp.denisadragomir.ro`, DB `academia`, prefix `wpa_`, PHP 8.1-FPM. Astra parent + `academia` child theme; Astra's CSS is off. WP-CLI: `.scripts/wpn`. Only `wp-content/themes/academia/` is in git.
+
+**Work in `wp/wp-content/themes/academia/`.** How the theme is built: `.docs/RUNBOOK-wp.md`. Cookie consent, GTM and Turnstile: `.docs/SITE-INTEGRATIONS.md`.
+
+`old/` is where the previous WordPress site lived. Everything needed from it is already in `wp/`. Do not edit `old/`, deploy it, or export from it again.
+
+`site-nou/` is generated HTML, an idea for the new site. It is not the design, not a parity target, and not a place to edit. `academia-de-alergare/` is an earlier design pass; original photos and the community testimonial texts still live there. `.ignore-archives/` is retired.
+
+`CLAUDE.md` at the repo root is a symlink to this file. This is the only agent rule.
+
+## One rule file
+
+Do not create another file under `.cursor/rules/`. Do not split this file. New notes and runbooks go in `.docs/`. Keep this file limited to facts the agent must follow on every task.
+
+## Asking for feedback
+
+When you need Mihai to decide, approve, or choose, every item you ask about must be answerable without opening another file:
+
+- Its ID (if any), page, and exact source (field, option, or file:line).
+- The current text, verbatim.
+- The proposed text, verbatim, plus any alternative.
+- One line on why it changes.
+
+Do not refer to items only by ID or group ("C053a–c", "the points about Denisa"). Do not ask "should I apply these?" over a list he cannot see.
+
+## Layout
+
+| Path | Role |
+|------|------|
+| `wp/` | **The site.** `https://wp.denisadragomir.ro` |
+| `wp/wp-content/themes/academia/` | Theme: templates, `assets/css/`, `assets/js/`, Secure Custom Fields in `inc/fields/` |
+| `.docs/` | Runbook, integrations, secrets. Never commit or print `.docs/.env` or `.docs/wp-integrations.env` |
+| `.docs/deploy.md` | Files an agent changed that still need upload. Append a row on every theme or `wp/` code edit |
+| `.scripts/` | `wpn` for this site. `deploy-old*` and `wpo` belong to the former site; do not point them at `wp/` |
+| `old/` | Former site. Content already transferred. Do not change |
+| `site-nou/` | Generated HTML sketch. Not the site |
+| `academia-de-alergare/` | Earlier pass. Photo and testimonial store |
+| `.ignore-archives/` | Retired |
+
+## Design
+
+The design is what the theme renders. Styles live in `assets/css/` (`tokens.css`, `base.css`, `components/`, `pages/`). Visitor-facing text and photos are the values stored in WordPress (Secure Custom Fields), not the markdown under `site-nou/docs/`.
+
+1. `assets/css/base.css` already styles `h1`–`h4`, `p`, `a`, `button`, `nav`, `header`, `footer`.
+2. A parent sets the variant (`.bg-paper`, `.bg-coal`, `.bg-dark`, `.bg-forest`, `.site-header--light`). Do not repeat color or type on every child.
+3. Reuse an existing component (`.btn`, `.section`, `.lead`, `.label`) when the element cannot express it.
+4. Do not add a class that only renames the element, and do not invent a type-scale class.
+
+```html
+<h1>Alergăm împreună.</h1>
+<p class="lead">…</p>
+<a class="btn btn--primary" href="...">Programează o discuție</a>
+```
+
+Romanian only, with diacritics. Mobile-first, `min-width` queries only. Color, type, and space come from `assets/css/tokens.css`. Unconfirmed facts stay `[…, de confirmat]`. All community testimonials stay verbatim.
+
+**Punctuation:** Never use the em dash (U+2014, `—`). In visitor copy use a comma for breaks inside a sentence; use a spaced hyphen (` - `) in titles, labels, and short label-like pairs (SEO titles, plan names, aria-labels). Placeholders use `[…, de confirmat]`, not an em dash.
+
+**Accent orange (contrast):** `--burnt-orange` / `--accent` is the brand swatch; graphics, lines, focus, links on dark. **Do not** pair it with white at 12px (`--fs-label` on `.btn`). Small orange **text** on paper uses `--accent-on-light`. Filled controls with white uppercase labels (`.btn--primary`, cookie primary, badges with white type) use `--accent-fill` and hover `--accent-fill-hover`. `--accent-hover` is for links and accents on dark, not white-on-orange fills.
+
+## Images
+
+When adding a photograph, size it to the box it paints. Do not drop the original into `assets/img/`.
+
+1. Measure the widest CSS box: container, gutter, grid track, and every breakpoint. The widest box is often just below a layout change, not on a large desktop. The file's long side is that CSS size × 2, and no wider.
+2. Crop to the box's aspect ratio and keep the subject in frame. The file matches `aspect-ratio` and the `width` / `height` attributes, so `object-fit: cover` does not crop a second time.
+3. Write `{slug}-{width}.webp` and `{slug}-{width}.jpg` in `assets/img/`. WebP quality 82, progressive JPEG quality 85, metadata stripped. `srcset` covers the box at 1× and at 2×. `sizes` matches the CSS box. Set `width` and `height`. Lazy-load unless the image is the LCP.
+4. Output it with `academia_picture()`. An SCF image field may replace the theme file; leave it empty to keep this crop.
+
+## Analytics and cookie consent (`wp/`)
+
+Cookie consent is **Pressidium Cookie Consent** (self-hosted, GPL). It owns the banner, the preference center, the consent log and Consent Mode v2. The footer button `[data-pressidium-settings]` reopens it. Do not put back the old `.cookie` banner or `localStorage` key `cookie-consent`. **Google Tag Manager** (`GTM-WCG5CJR2`) is printed late in `<head>` by `inc/gtm-consent.php`, after Pressidium’s default-denied consent; override the container ID in **Date generale**. GA4/Ads/Meta tags live in GTM, not as separate WP plugins. **Cloudflare Turnstile** on the contact form is in `inc/form-handler.php` (site + secret keys in **Date generale**). Do not add another cookie or form-spam plugin that replaces these.
+
+## Deploy
+
+Production deploy targets **`wp/`**. It is not wired yet. `wp.denisadragomir.ro` is local only (`/etc/hosts`) until go-live. Do not deploy `old/`.
+
+**Deploy log:** `.docs/deploy.md`. Before you finish a task, if you created, edited, or deleted a file that must ship (anything under `wp/wp-content/themes/academia/`: PHP, templates, `assets/css/`, `assets/js/`, `assets/img/`, `inc/`, or any other `wp/` file you changed so it can be uploaded), append or update one row under **De urcat**. Columns: date `YYYY-MM-DD`, path from the repo root, one short line on what changed. One row per path; update that row if you touch the file again. Mark deletions with `șters`. Do not log edits that stay in `.docs/`, `.cursor/`, or markdown. Do not move a row to **Urcat** unless Mihai says that path was deployed.

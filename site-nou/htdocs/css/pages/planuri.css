@@ -1,0 +1,30 @@
+/* ==========================================================================
+   PLANURI DE ANTRENAMENT — Academia de alergare. Mobile-first, tokens only.
+   Breakpoints (min-width only): 40em / 48em / 64em / 80em. No max-width queries.
+   Shared components come from base.css, conversion.css, content.css
+   (.pricing/.price-card, .steps/.step, .faq, .benefits/.benefit, .cta-band
+   all auto-adapt to the bg-* context they sit in — see conversion.css §0).
+   Page-only components (documented below):
+     .plans-hero       text-only hero (no photo slot for this page in foto-mapping.md)
+     .plans-common__note  the one-line framing above the 3 cards; the full shared-feature
+                           list lives once, in section #ce-include
+   ========================================================================== */
+
+/* ---- 1. Hero (text-only, no media — see foto-mapping.md) ---- */
+.plans-hero { position: relative; overflow: hidden; }
+.plans-hero__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--stack-heading);
+  padding-top: calc(var(--header-h) + var(--stack-block)); padding-bottom: var(--section-y-sm); }
+.plans-hero__inner h1 { margin: var(--space-3) 0 0; font-size: var(--fs-h1); max-width: 18ch; }
+.plans-hero__inner .lead { max-width: var(--measure-lead); color: var(--text-on-dark-muted); margin: 0; }
+.plans-hero__inner .cta-row { width: 100%; }
+.plans-hero__inner .cta-row .btn { width: 100%; }
+
+/* ---- 2. Framing line above the 3 cards ---- */
+.plans-common__note { margin: 0 0 var(--stack-block); font-size: var(--fs-xs); color: var(--text-muted); }
+
+@media (min-width: 48em) {
+  .plans-hero__inner .cta-row { width: auto; }
+  .plans-hero__inner .cta-row .btn { width: auto; }
+}
+
+

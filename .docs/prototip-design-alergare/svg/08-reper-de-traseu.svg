@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <title>Reper pe un traseu</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; --wash: #66755f; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; --wash: #9aa690; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+      .soft { opacity: .38; }
+      .faint { opacity: .19; }
+      .wash { fill: var(--wash); fill-opacity: .11; stroke: none; }
+    </style>
+    <path class="wash" d="M46 20c0 8-10 17-10 17S26 28 26 20a10 10 0 0 1 20 0Z"/>
+    <path d="M46 20c0 8-10 17-10 17S26 28 26 20a10 10 0 0 1 20 0Z"/>
+    <circle cx="36" cy="20" r="3.3"/>
+    <path class="accent" d="M14 52h24c6 0 6-8 0-8H24c-7 0-7-8 0-8h4" stroke-dasharray="2 4"/>
+    <circle class="spot" cx="12" cy="52" r="3"/>
+    <path class="soft" d="M49 32h6m-3-3v6"/>
+</svg>

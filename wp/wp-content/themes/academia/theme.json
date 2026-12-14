@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"custom": false,
+			"customGradient": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "coal", "name": "Negru-cărbune (fundal cel mai închis)", "color": "#0D0D0B" },
+				{ "slug": "basalt", "name": "Bazalt (suprafață închisă)", "color": "#171714" },
+				{ "slug": "forest-night", "name": "Verde-negru", "color": "#1E241F" },
+				{ "slug": "panel-dark", "name": "Card întunecat", "color": "#2F322C" },
+				{ "slug": "stone", "name": "Hârtie deschisă", "color": "#E9E2D5" },
+				{ "slug": "paper-sand", "name": "Hârtie alternativă", "color": "#DAD3CA" },
+				{ "slug": "sand", "name": "Hârtie secundară", "color": "#D5C7B5" },
+				{ "slug": "paper-deep", "name": "Hârtie adâncă", "color": "#CEC7B8" },
+				{ "slug": "paper-card", "name": "Hârtie de card", "color": "#F4EFE4" },
+				{ "slug": "burnt-orange", "name": "Accent - portocaliu ars", "color": "#C86A2B" },
+				{ "slug": "accent-fill", "name": "Accent umplut (buton primary)", "color": "#A85A22" },
+				{ "slug": "accent-fill-hover", "name": "Accent umplut hover", "color": "#B35F24" },
+				{ "slug": "accent-on-light", "name": "Accent pe hârtie", "color": "#9A5220" },
+				{ "slug": "accent-hover", "name": "Accent hover (link pe întunecat)", "color": "#D4753A" },
+				{ "slug": "clay", "name": "Accent cald (lut)", "color": "#A06B45" },
+				{ "slug": "alpine-moss", "name": "Verde estompat", "color": "#66755F" },
+				{ "slug": "glacier-fog", "name": "Gri rece", "color": "#DDE3E3" },
+				{ "slug": "ink-body", "name": "Cerneală (text pe hârtie)", "color": "#3A3733" },
+				{ "slug": "ink-muted", "name": "Cerneală estompată", "color": "#625C55" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"fontSizes": [
+				{ "slug": "small", "name": "Text mic", "size": "15px" },
+				{ "slug": "body", "name": "Text", "size": "16px" },
+				{ "slug": "lead", "name": "Lead", "size": "20px" },
+				{ "slug": "h3", "name": "Titlu mic", "size": "26px" },
+				{ "slug": "h2", "name": "Titlu", "size": "33px" },
+				{ "slug": "h1", "name": "Titlu mare", "size": "48px" }
+			]
+		}
+	}
+}

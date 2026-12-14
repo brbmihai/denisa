@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Pistă cu teren</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M40 28 H120 A22 22 0 0 1 120 72 H40 A22 22 0 0 1 40 28Z" /><path d="M40 23 H120 A27 27 0 0 1 120 77 H40 A27 27 0 0 1 40 23Z" /><path d="M40 18 H120 A32 32 0 0 1 120 82 H40 A32 32 0 0 1 40 18Z" /><path d="M40 13 H120 A37 37 0 0 1 120 87 H40 A37 37 0 0 1 40 13Z" /><path d="M40 34 H120 A16 16 0 0 1 120 66 H40 A16 16 0 0 1 40 34Z" class="accent" opacity=".5"/><path d="M80 34v32" class="accent" />
+</svg>

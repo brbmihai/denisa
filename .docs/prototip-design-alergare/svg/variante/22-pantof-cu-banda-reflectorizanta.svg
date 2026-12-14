@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>Pantof cu bandă reflectorizantă</title>
+    <style>
+      svg { color: #1e241f; --accent: #9a5220; }
+      @media (prefers-color-scheme: dark) {
+        svg { color: #e9e2d5; --accent: #df8c4f; }
+      }
+      .accent { stroke: var(--accent); }
+      .spot { fill: var(--accent); stroke: none; }
+    </style>
+    <path d="M24 72 Q20 80 30 80 L126 80 Q144 80 147 69" /><path d="M24 72 C21 60 22 48 28 41 L40 40 Q46 48 56 44 L70 33 Q77 29 83 34 L96 46 Q118 52 135 58 Q147 62 147 69" /><path d="M23 69 Q70 66 104 69 T147 67" /><path d="M60 41l6 6M67 36l6 6M74 32l6 6" /><path d="M28 41 L25 34 L31 35" /><path d="M30 52 Q34 50 36 58" class="accent" stroke-width="3"/><path d="M48 60 Q80 48 112 58" class="accent" stroke-dasharray="6 4"/>
+</svg>
