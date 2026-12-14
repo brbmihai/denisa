@@ -63,7 +63,7 @@ La un mediu nou: importă un dump din `.docs/Backups/`.
 Câmpurile se definesc cu helperii din `inc/fields/` (secțiune + comutator, text, imagine + alt).
 Cheile câmpurilor (`field_academia_…`) nu se schimbă: meta salvată le referă.
 
-Datele comune (CTA din header, email, telefon, oraș, rețele, titlurile și rândul de copyright din
+Datele comune (CTA din header, email, telefon, rețele, titlurile și rândul de copyright din
 subsol, sufixul titlurilor SEO, ID-ul GTM, pagina 404 cu titlul și descrierea ei) stau pe pagina de
 opțiuni **Date generale**, nu pe fiecare pagină. Textele bannerului de cookie-uri stau în
 **Pressidium Cookie Consent**.

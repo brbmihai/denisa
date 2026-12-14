@@ -112,12 +112,6 @@ function academia_register_global_fields() {
 					'instructions' => __( 'Același număr, dar lipit și cu prefix internațional - ca să funcționeze apelarea de pe telefon. Ex.: +40762605372', 'academia' ),
 				),
 				array(
-					'key'          => 'field_academia_city',
-					'label'        => __( 'Oraș', 'academia' ),
-					'name'         => 'city',
-					'type'         => 'text',
-				),
-				array(
 					'key'          => 'field_academia_tab_social',
 					'label'        => __( 'Social media', 'academia' ),
 					'type'         => 'tab',

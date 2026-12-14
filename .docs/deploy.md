@@ -11,10 +11,10 @@ Un fișier are un singur rând în **De urcat**. Dacă se mai schimbă înainte 
 | Data | Cale | Schimbare |
 |------|------|-----------|
 | 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/_helpers.php` | nou: constructori comuni pentru câmpurile SCF (tab + comutator, text, textarea, imagine, locație pe pagină) |
-| 2026-12-14 | `wp/wp-content/themes/academia/inc/fields.php` | încarcă inc/fields/_helpers.php înaintea grupurilor de câmpuri |
+| 2026-12-14 | `wp/wp-content/themes/academia/inc/fields.php` | încarcă inc/fields/_helpers.php; câmpurile de subsol și SEO în Date generale; câmpurile GA4 direct și Oraș scoase |
 | 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/asfalt.php` | câmpuri rescrise cu constructorii din _helpers.php, registrul de câmpuri neschimbat |
 | 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/comunitate.php` | câmpuri rescrise cu constructorii din _helpers.php, registrul de câmpuri neschimbat |
-| 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/contact.php` | câmpuri rescrise cu constructorii din _helpers.php, registrul de câmpuri neschimbat |
+| 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/contact.php` | câmpuri rescrise cu constructorii din _helpers.php; instrucțiunea nu mai pomenește orașul |
 | 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/despre.php` | câmpuri rescrise cu constructorii din _helpers.php, registrul de câmpuri neschimbat |
 | 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/home.php` | câmpuri rescrise cu constructorii din _helpers.php, registrul de câmpuri neschimbat; instrucțiunea răspunsului FAQ arată acum linkul /planuri-de-antrenament/ |
 | 2026-12-14 | `wp/wp-content/themes/academia/inc/fields/incepatori.php` | câmpuri rescrise cu constructorii din _helpers.php, registrul de câmpuri neschimbat; instrucțiunea răspunsului FAQ folosește href="/planuri-de-antrenament/" |
@@ -86,6 +86,9 @@ Un fișier are un singur rând în **De urcat**. Dacă se mai schimbă înainte 
 | 2026-12-14 | `wp/wp-content/themes/ipsum/` | șters, temă inactivă |
 | 2026-12-14 | `wp/wp-content/themes/twentytwentythree/` | șters, temă inactivă |
 | 2026-12-14 | `wp/wp-content/themes/twentytwentyfour/` | șters, temă inactivă |
+| 2026-12-14 | `wp/wp-content/themes/academia/assets/img/trail-suport-cursa-ploaie-{320,400,640,800}` (.jpg/.webp) | șters, nefolosit |
+| 2026-12-14 | `wp/wp-content/themes/academia/assets/img/trail-suport-bucurie-{480,800}` (.jpg/.webp) | șters, nefolosit |
+| 2026-12-14 | `wp/wp-content/themes/academia/assets/img/comunitate-suport-creasta-{480,800}` (.jpg/.webp) | șters, nefolosit |
 
 ## Urcat
 

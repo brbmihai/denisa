@@ -4,7 +4,7 @@
 
 Toate propunerile au fost aplicate în WordPress la **2026-12-11** (backup: `.docs/Backups/pre-copy-optimizare-2026-12-11-2246.sql`). PL-02 include și condiția din șablon `page-planuri-de-antrenament.php` ca să nu rămână un `<p>` gol.
 
-Am comparat textele afișate de site-ul WordPress local cu datele SCF și cu [istoricul editorial](CHECKLIST-continut.md). Textele au deja o voce recognoscibilă, de exemplu în „Alergi în ritmul tău”. Am propus intervenții unde clarifică oferta, reduc o repetiție sau corectează o așteptare. Analiza urmează [strategia de conversie](../docs/marketing/conversion-strategy.md), [deciziile editoriale](../docs/marketing/decisions.md) și [registrul de fapte](../docs/marketing/verified-facts.md).
+Am comparat textele afișate de site-ul WordPress local cu datele SCF și cu [istoricul editorial](CHECKLIST-continut.md). Textele au deja o voce recognoscibilă, de exemplu în „Alergi în ritmul tău”. Am propus intervenții unde clarifică oferta, reduc o repetiție sau corectează o așteptare. Analiza urmează [strategia de conversie](marketing/conversion-strategy.md), [deciziile editoriale](marketing/decisions.md) și [registrul de fapte](marketing/verified-facts.md).
 
 ## Acasă · /
 

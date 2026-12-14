@@ -5,6 +5,6 @@ Academia de Alergare is the commercial brand and personalized running coaching s
 
 A useful positioning hypothesis: coaching adapted to the runner's goals, experience and schedule, supported by Denisa's experience. Establish exact delivery, access to the coach and distinctive benefits before making stronger claims. No performance or injury-prevention guarantees.
 
-Sources of truth: [brand](../docs/marketing/brand-guidelines.md), [voice](../docs/marketing/tone-of-voice.md), [audience](../docs/marketing/target-audience.md), [facts and unresolved offer](../docs/marketing/verified-facts.md), [decisions](../docs/marketing/decisions.md), [competition](../docs/marketing/competitor-analysis.md), [conversion workflow](../docs/marketing/conversion-strategy.md), [experiments](../docs/marketing/experiments.md). Existing site text and ACF data may differ; inspect the current page before changes.
+Sources of truth: [brand](../.docs/marketing/brand-guidelines.md), [voice](../.docs/marketing/tone-of-voice.md), [audience](../.docs/marketing/target-audience.md), [facts and unresolved offer](../.docs/marketing/verified-facts.md), [decisions](../.docs/marketing/decisions.md), [competition](../.docs/marketing/competitor-analysis.md), [conversion workflow](../.docs/marketing/conversion-strategy.md), [experiments](../.docs/marketing/experiments.md). Existing site text and ACF data may differ; inspect the current page before changes.
 
 Changelog: 2026-12-11 — initial draft from user positioning, theme and existing content checklist.

@@ -81,7 +81,7 @@ function academia_register_contact_fields() {
 
 				/* -------------------------------------------------- 2e. Date de contact */
 				academia_field_tab( 'contact', 'info', __( '2e. Date de contact reale', 'academia' ) ),
-				academia_field_text( '', 'contact_info_title', __( 'Titlu bloc contact direct', 'academia' ), __( 'Email-ul, telefonul, WhatsApp-ul și orașul de mai jos NU se editează aici - vin din „Date generale" (meniul Date generale din admin), ca să fie identice cu subsolul.', 'academia' ) ),
+				academia_field_text( '', 'contact_info_title', __( 'Titlu bloc contact direct', 'academia' ), __( 'Email-ul, telefonul și WhatsApp-ul de mai jos NU se editează aici - vin din „Date generale" (meniul Date generale din admin), ca să fie identice cu subsolul.', 'academia' ) ),
 				academia_field_image( 'contact', 'aside_photo', __( 'Date de contact - fotografie', 'academia' ), __( 'Fotografia de lângă formular. Dacă o lași goală, rămâne cea din design.', 'academia' ) ),
 				academia_field_text( 'contact', 'aside_photo_alt', __( 'Date de contact - fotografie, text alternativ', 'academia' ), __( 'Descrie fotografia pentru persoanele care nu o pot vedea (cititoare de ecran). Rescrie-l când înlocuiești fotografia de mai sus.', 'academia' ) ),
 

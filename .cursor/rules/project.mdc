@@ -38,11 +38,19 @@ Do not refer to items only by ID or group ("C053a–c", "the points about Denisa
 | `wp/wp-content/themes/academia/` | Theme: templates, `assets/css/`, `assets/js/`, Secure Custom Fields in `inc/fields/` |
 | `.docs/` | Runbook, integrations, secrets. Never commit or print `.docs/.env` or `.docs/wp-integrations.env` |
 | `.docs/deploy.md` | Files an agent changed that still need upload. Append a row on every theme or `wp/` code edit |
+| `.docs/marketing/` | Brand, voice, audience, verified facts, decisions, conversion workflow |
+| `.agents/` | `product-marketing.md` and the agent skills (`.agents/skills/`) |
 | `.scripts/` | `wpn` for this site. `deploy-old*` and `wpo` belong to the former site; do not point them at `wp/` |
 | `old/` | Former site. Content already transferred. Do not change |
 | `site-nou/` | Generated HTML sketch. Not the site |
 | `academia-de-alergare/` | Earlier pass. Photo and testimonial store |
 | `.ignore-archives/` | Retired |
+
+## Page copy and marketing
+
+To change text a visitor sees, load `.agents/skills/wp-page-content/SKILL.md` first. On the design pages the live copy is Secure Custom Fields in the database; `site-nou/` and, usually, the theme templates are not the source.
+
+Before marketing work, read `.agents/product-marketing.md` and the relevant files in `.docs/marketing/`, and load only the skills from `.agents/skills/` that apply. Follow the page-context workflow in `.docs/marketing/conversion-strategy.md`, respect `decisions.md`, and check every commercial claim against `verified-facts.md`. Keep effective copy and the visual design unless a change is requested, and explain significant content decisions briefly.
 
 ## Design
 
